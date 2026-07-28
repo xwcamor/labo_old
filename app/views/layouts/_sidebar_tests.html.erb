@@ -1,0 +1,511 @@
+<ul class="mainnav__menu nav flex-column">
+
+  <!-- INICIO ARRAY -->
+  <li class="nav-item has-sub">
+    <a href="#" class="mininav-toggle nav-link collapse collapsed 
+      <% if params[:lab_category_detail_id].present? && params[:lab_category_detail_id].to_i < 10 %>
+          active
+      <% end %> 
+
+    ">
+      <i class="fa-solid fa-bong  fs-5 me-2"></i>
+      <span class="nav-label ms-1">Fisico Quimico
+        <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+
+      </span>
+    </a>
+    <ul class="mininav-content nav collapse">
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> Número Ácido 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/1/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+          <li class="nav-item">
+            <a href="/pr_management/templates/patrons/1/edit" class="nav-link
+            ">Valores Constantes</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="/pr_management/templates/patron_tendences/1/edit" class="nav-link
+            ">Límite de Tendencias</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/1/tendences" class="nav-link
+            ">Tendencias</a>
+          </li>
+        </ul>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> Factor De Potencia 25º 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/2/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+          <li class="nav-item">
+            <a href="/pr_management/templates/patrons/2/edit" class="nav-link
+            ">Valores Constantes</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="/pr_management/templates/patron_tendences/2/edit" class="nav-link
+            ">Límite de Tendencias</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/2/tendences" class="nav-link
+            ">Tendencias</a>
+          </li>
+        </ul>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> Factor De Potencia 90º 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/26/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+          <li class="nav-item">
+            <a href="/pr_management/templates/patrons/26/edit" class="nav-link
+            ">Valores Constantes</a>
+          </li>
+
+        </ul>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> Factor De Potencia 100º 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/3/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+          <li class="nav-item">
+            <a href="/pr_management/templates/patrons/3/edit" class="nav-link
+            ">Valores Constantes</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="/pr_management/templates/patron_tendences/3/edit" class="nav-link
+            ">Límite de Tendencias</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/3/tendences" class="nav-link
+            ">Tendencias</a>
+          </li>
+        </ul>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> Rigidez Dieléctrica 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/4/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+          <li class="nav-item">
+            <a href="/pr_management/templates/patrons/4/edit" class="nav-link
+            ">Valores Constantes</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="/pr_management/templates/patron_tendences/4/edit" class="nav-link
+            ">Límite de Tendencias</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/4/tendences" class="nav-link
+            ">Tendencias</a>
+          </li>
+        </ul>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> Rigidez Dielectrica Electrodos planos 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/27/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+          <li class="nav-item">
+            <a href="/pr_management/templates/patrons/27/edit" class="nav-link
+            ">Valores Constantes</a>
+          </li>
+
+        </ul>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> Tensión Interfacial 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/5/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+          <li class="nav-item">
+            <a href="/pr_management/templates/patrons/5/edit" class="nav-link
+            ">Valores Constantes</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="/pr_management/templates/patron_tendences/5/edit" class="nav-link
+            ">Límite de Tendencias</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/5/tendences" class="nav-link
+            ">Tendencias</a>
+          </li>
+        </ul>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> Contenido de Agua 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/6/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="/pr_management/templates/patron_tendences/6/edit" class="nav-link
+            ">Límite de Tendencias</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/6/tendences" class="nav-link
+            ">Tendencias</a>
+          </li>
+        </ul>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> Color 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/7/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+
+        </ul>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> Condición Visual 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/8/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+
+        </ul>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> Densidad Relativa 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/9/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="/pr_management/templates/patron_tendences/9/edit" class="nav-link
+            ">Límite de Tendencias</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/9/tendences" class="nav-link
+            ">Tendencias</a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li class="nav-item has-sub">
+    <a href="#" class="mininav-toggle nav-link collapse collapsed">
+      <i class="fa-solid fa-syringe  fs-5 me-2"></i>
+      <span class="nav-label ms-1">Cromatografias
+        <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+
+      </span>
+    </a>
+    <ul class="mininav-content nav collapse">
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> Análisis Cromatográfico 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/10/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="/pr_management/templates/patron_tendences/10/edit" class="nav-link
+            ">Límite de Tendencias</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/10/tendences" class="nav-link
+            ">Tendencias</a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li class="nav-item has-sub">
+    <a href="#" class="mininav-toggle nav-link collapse collapsed">
+      <i class="fa-solid fa-flask-vial  fs-5 me-2"></i>
+      <span class="nav-label ms-1">Otros
+        <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+
+      </span>
+    </a>
+    <ul class="mininav-content nav collapse">
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> PCB 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/11/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+
+        </ul>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> Furanos 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/12/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+
+        </ul>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> Azufre 1275B 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/13/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+
+        </ul>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> Azufre 62535 (48 horas) 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/14/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+
+        </ul>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> Azufre 62535 (72 horas) 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/15/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+
+        </ul>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> Grado de Polimerización 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/16/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+
+        </ul>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> Viscocidad 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/17/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+
+        </ul>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> Partículas 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/18/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+
+        </ul>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> Metales en Aceite 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/19/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+
+        </ul>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> Inhibidor 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/20/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+
+        </ul>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> DBDS 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/21/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+
+        </ul>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> Sedimentos 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/22/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+
+        </ul>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> Fluidez 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/23/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+
+        </ul>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> Inflamación 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/24/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+
+        </ul>
+      </li>
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapse collapsed"> Pasivador 
+          <h5><span class="badge bg-danger rounded" style="display: none"></span></h5>
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item">
+            <a href="/pr_management/templates/lab_category_details/25/labs" class="nav-link
+            ">Muestras</a>
+          </li>
+
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <!-- FIN ARRAY -->  
+
+  <!-- INICIO Ajustes-->
+  <li class="nav-item has-sub">
+    <a href="#" class="mininav-toggle nav-link collapse collapsed">
+      <i class="fa-solid fa-flask-gear  fs-5 me-2"></i>
+      <span class="nav-label ms-1"> Ajustes Adicionales <span class="badge bg-info" title="Ajustes Adicionales">Admin</span>
+    </span>
+  </a>
+  <ul class="mininav-content nav collapse">
+    <li class="nav-item has-sub">
+      <a href="#" class="mininav-toggle nav-link collapsed"> Categorías de Módulos
+      </a>
+      <ul class="mininav-content nav collapse">
+        <li class="nav-item"><a href="/pr_management/configurations/category_detail_types" class="nav-link
+          "> Registros</a></li>
+        </ul>
+      </li>        
+      <li class="nav-item has-sub">
+        <a href="#" class="mininav-toggle nav-link collapsed"> Módulos
+        </a>
+        <ul class="mininav-content nav collapse">
+          <li class="nav-item"><a href="/pr_management/configurations/category_details" class="nav-link
+            "> Registros</a></li>
+          </ul>
+        </li>
+        <li class="nav-item has-sub">
+          <a href="#" class="mininav-toggle nav-link collapsed">Columnas de los Módulos
+          </a>
+          <ul class="mininav-content nav collapse">
+            <li class="nav-item"><a href="/pr_management/configurations/category_subdetails" class="nav-link
+              "> Registros</a></li>
+            </ul>
+          </li>  
+          <li class="nav-item has-sub">
+            <a href="#" class="mininav-toggle nav-link collapsed"> Tipos de Columnas
+            </a>
+            <ul class="mininav-content nav collapse">
+              <li class="nav-item"><a href="/pr_management/configurations/category_subdetail_types" class="nav-link
+                "> Registros</a></li>
+              </ul>
+            </li>                
+          </ul>
+        </li>
+        <!-- FIN Ajustes -->
+</ul>

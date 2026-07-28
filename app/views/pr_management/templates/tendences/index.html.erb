@@ -1,0 +1,16 @@
+<!-- BEGIN amchart -->
+<%= render :partial =>"layouts/app_amcharts" %>
+<!-- END amchart -->
+
+
+<% if params[:lab_category_detail_id].to_i < 10 %>
+<!-- BEGIN amchart -->
+<%= render partial: "pr_management/templates/tendences/partials/single_content" %> 
+<!-- END amchart -->
+<% end %>
+
+<% if params[:lab_category_detail_id].to_i == 10 %>
+<!-- BEGIN amchart -->
+<%= render partial: "pr_management/templates/tendences/partials/multi_content" %> 
+<!-- END amchart -->
+<% end %>

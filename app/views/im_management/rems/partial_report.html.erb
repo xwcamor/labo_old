@@ -1,0 +1,66 @@
+<html>
+ <head>
+   <meta charset="utf-8">
+ </head>
+ <body>
+
+	<table border="3">
+	 <thead>
+	  <tr bgcolor="D8D8D8" align="center">
+	  	<td rowspan="2">FECHA DE RECEPCIÓN</td>
+	  	<td rowspan="2">EXTRAIDO POR</td>
+	  	<td rowspan="2">Nº ORDEN DE SERVICIO </td>
+	    <td rowspan="2">CLIENTE</td>
+	  	<td colspan="3">ESTADO DE MUESTRAS</td>
+	  	<td rowspan="2">OBSERVACIONES</td>
+	  	<td colspan="2">PERSONAL QUE AUTORIZA EL INGRESO DE MUESTRA</td>
+	  	<td></td>
+	  </tr>		 	
+	  
+	  <tr bgcolor="D8D8D8" align="center">
+	  	<td></td>
+	  	<td></td>
+	  	<td></td>
+	  	<td></td>
+	  	<td>ENVASES ADECUADOS</td>
+	  	<td>VOLUMEN ADECUADOS</td>
+	  	<td>DATOS COMPLETOS</td>
+	  	<td></td>
+	    <td>Nombre </td>
+	  	<td>Firma</td>
+	  	<td></td>
+		 	
+	  </tr>	
+	 </thead>
+	 <tbody>
+	 	<tr align="center">
+	 	  <td><%= @main_model.str_date_received %></td>
+	 	  <td><%= @main_model.sampler.name.upcase %> </td>
+	 	  <td><%= @main_model.num_os %></td>	 	  
+	 	  <td><%= @main_model.customer.name.upcase rescue "" %> </td>
+	 	  <td><%= @main_model.str_ea_val_icon_text.upcase %></td>
+	 	  <td><%= @main_model.str_va_val_icon_text.upcase %></td>
+	 	  <td><%= @main_model.str_tc_val_icon_text.upcase %></td>
+	 	  <td><%= @main_model.observation.upcase %></td>
+	 	  <td><%= @main_model.rem_user_signature.name %> </td>
+	 	  <td>
+	        <% if @main_model.rem_user_signature.signature_url %>
+	        <%= image_tag(@main_model.rem_user_signature.signature_url, :size => "120x40") %>
+	        <% else %>
+
+	        <i class="fa fa-signature fa-2x"></i>
+
+	        <% end %>
+	 	  	
+
+	 	  </td>
+	 	 
+
+	 	</tr>
+	 	 
+	 	
+	 </tbody>
+
+	</table>
+  </body>
+</html>

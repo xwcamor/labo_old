@@ -1,0 +1,97 @@
+<!-- Begin Alert -->
+<%= flash_messages %>
+<!-- End Alert -->
+
+<!-- Begin Table -->
+<table class="table table-stripedx table-sm table-hove2r">
+  <thead>
+    <%= render partial: "im_management/rems/partials/search_ordering" %>
+  </thead>
+  <tbody>
+    <% @list_array.each_with_index do |array,index| %>
+    <!-- INICIO CACHE array -->
+    <%# cache [current_user.id, array ], expires_in: 1.hour do %>
+    <tr class="text-black text-center  " valign="middle">
+      <td><%= @list_array.offset + index + 1 %></td>
+
+      <td><%= array.str_date_received  %></td>
+
+      <td><%= array.str_date_deliver rescue "-" %></td>
+
+      <%#= array.try(:state) == 0 ? array.try(:days_remaining) : 'N/A' %>
+ 
+      <td class="<%= array.state == 0 ? array&.urgency_class : '' %>">
+        <%= array.state == 0 ? array&.days_remaining : '' %>
+      </td>
+
+      <td><%= array.sampler.name %></td>
+
+      <td>
+        <% if array.num_os.to_s == "" or array.num_os.blank? %>
+          <span class="badge bg-danger" title="Pendiente">Pendiente</span>
+        <% else %>
+          <%= array.num_os %>
+        <% end %>
+      </td>
+
+      <td><%= array.customer.name rescue "" %></td>
+
+      <td><%= array.rem_user_signature.name %></td>
+
+      <td><%= array.qty_num_test %></td> 
+
+      <td><%= array.str_series_done %></td>
+
+      <td><%= array.str_jobs_done %></td>
+
+      <td><%= array.str_datas_done %></td>
+
+      <td><%= array.str_reports_done %></td>
+
+      <td>
+        <% if array.is_urgent.to_i == 1 or ( array.days_remaining.present? && array.days_remaining <= 2 && array.state == 0)%>
+   
+        <i class="fa-thin fa-light-emergency-on fa-2xl fa-beat" style="color: #e63d3d;"></i><% end %>
+
+      </td>    
+
+      <td><%= array.str_state_report_alert %></td> 
+
+      <td>
+        <div class="text-nowrap text-center">
+          <% if @user_permission.include?(42) %>
+            <a href="/im_management/rems/<%= array.id %>" class="btn btn-xs bg-primary text-white" type="button" data-bs-toggle="popover" title="Mostrar Registro" data-bs-trigger="hover focus" data-bs-placement="left"><i class='fa fa-eye text-white'></i> </a>
+          <% end %>
+
+          <% if array.state.to_i == 0 %>
+            <% if @user_permission.include?(43) %>
+              <a href="/im_management/rems/<%= array.id %>/edit" class="btn btn-xs bg-secondary text-white" type="button" data-bs-toggle="popover" title="Editar Registro" data-bs-trigger="hover focus" data-bs-placement="bottom"><i class='fa fa-pencil text-white'></i> </a>
+            <% end %>  
+          <% end %>  
+
+          <% if @user_permission.include?(46) %>
+            <a href="/im_management/rems/<%= array.id %>/validate" class="btn btn-xs bg-dark  text-white" type="button" data-bs-toggle="popover" title="Bloquear/Desbloquear Registro" data-bs-trigger="hover focus" data-bs-placement="top" ><i class='fa fa-lock<%= '-open' if array.state == 0 %> text-white'></i> </a>
+          <% end %>  
+
+          <% if array.state.to_i == 0 %>
+            <% if @user_permission.include?(44) %>
+              <a href="/im_management/rems/<%= array.id %>/delete" class="btn btn-xs bg-danger  text-white" type="button" data-bs-toggle="popover" title="Eliminar Registro" data-bs-trigger="hover focus" data-bs-placement="top" ><i class='fa fa-trash text-white'></i> </a>
+            <% end %> 
+          <% end %>  
+        </div>
+      </td>        
+    </tr>
+    <%# end %>   
+    <!-- FIN CACHE array -->
+    <% end %>       
+  </tbody>
+</table>
+
+<div class="d-flex justify-content-center pt-2 gap-2">
+ 
+    <%= will_paginate @list_array, :params => params,:q => @query, :class => 'pagination', :previous_label=>"<i class='fa fa-arrow-left'></i>", :next_label => "<i class='fa fa-arrow-right'></i>",inner_window: 1, outer_window: 1  %>  
+    <%#= js_will_paginate @list_array, :params => params, :class => 'pagination', :previous_label=>"<i class='fa fa-arrow-left'></i>", :next_label => "<i class='fa fa-arrow-right'></i>",inner_window: 1, outer_window: 1  %>
+   
+</div>
+
+<%#= js_will_paginate @recipes %>

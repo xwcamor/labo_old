@@ -1,0 +1,72 @@
+<!-- Begin Alert -->
+<%= flash_messages %>
+<!-- End Alert -->
+<!-- Begin Table -->
+<table id="data-table-buttons-filterx" class="table  table-bordered  table-sm ">
+  <thead>
+    <tr class="text-center">
+      <th>Fecha de Recepción</th>
+      <th>Fecha de Emisión</th>
+      <th>Fecha de Entrega</th>
+      <th>Días Proyectados</th>
+      <th>Días Reales</th>
+      <th>O.T.D.</th>
+      <th>Nº Orden de Servicio</th>
+      <th>Cliente</th> 
+      
+    </tr>
+      
+  </thead>
+  <tbody>
+  <% @list_array.each do |array| %>
+    <tr class="text-black text-center" valign="middle">
+      <td data-sort='<%= array.date_rec %>' ><%= array.str_date_rec  %></td>
+      
+      <td data-sort='<%= array.date_emi %>' ><%= array.str_date_emi  %></td>
+
+      <td data-sort='<%= array.date_ent %>' ><%= array.str_date_ent  %></td>
+      
+      <td>
+          <% if array.date_ent && array.date_rec %>
+            <%= proyected_days = (array.date_ent - array.date_rec).to_i %>
+          <% else %>
+            N/A
+          <% end %>
+      </td>
+
+      <td>
+          <% if array.date_emi && array.date_rec %>
+            <%= real_days = (array.date_emi - array.date_rec).to_i %>
+          <% else %>
+            N/A
+          <% end %>
+      </td>
+
+      <td>
+          <% if proyected_days && real_days %>
+            <%= real_days - proyected_days %>
+          <% else %>
+            N/A
+          <% end %>
+      </td>      
+
+      <td>
+        <% if array.rem_correlative.rem.num_os.blank? %>
+          Pendiente
+        <% else %>
+          <%= array.rem_correlative.rem.num_os %>
+        <% end %>
+      </td>
+
+      <td><%= array.rem_correlative.rem.customer.name  rescue ""%></td>
+       
+ 
+   
+    </tr>
+  <% end %>                  
+  </tbody>
+</table>
+  
+<div class="d-flex justify-content-center pt-2 gap-2">
+  <%= will_paginate @list_array, :params => params,:q => @query, :class => 'pagination', :previous_label=>"<i class='fa fa-arrow-left'></i>", :next_label => "<i class='fa fa-arrow-right'></i>",inner_window: 1, outer_window: 1  %>  
+</div>

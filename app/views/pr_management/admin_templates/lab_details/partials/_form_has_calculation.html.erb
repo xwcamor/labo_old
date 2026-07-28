@@ -1,0 +1,7 @@
+<!-- START script Calculations-->
+<% @calculation_script = LabCategoryDetail.find(params[:lab_category_detail_id]) %>
+<% @constant_menu_option = LabCategorySubDetail.where("deleted=0 AND is_blur = 1 AND lab_category_detail_id = ?", params[:lab_category_detail_id] ) %>
+<% if @constant_menu_option.size > 0 %>     
+  <%= render :partial =>"pr_management/templates/lab_details/partials/calculation_script" %>
+<% end %>
+<!-- END script Calculations-->  

@@ -1,0 +1,40 @@
+<% title @secondary_name + " - Editar" %>
+<%= links  link_to @main_name, @main_url %> 
+
+<%= nested_form_for @main_model, :url => @main_url.to_s + "/" + @main_model.id.to_s,:html=>{:class=>"needs-validation",:autocomplete =>"off",'data-parsley-validate'=>"true"}, method: :put do |f| %> 
+
+<div class="content__wrap">
+  <section class="card mb-4">
+    <!-- begin alert --> 
+    <%= flash_messages %>
+    <!-- end alert -->        
+    <div class="card-body ">
+      <h2 class="text-black">Datos </h2>
+    
+      <div id="main_data" class="table-responsive-lg">
+        <%= render :partial => @main_url.to_s + '/partials/form_edit', :locals => {:f => f} %>
+      </div>  
+
+    </div>
+      <!-- Begin Footer -->
+      <div class="modal-footer text-center"> 
+        <a href="<%= @main_url %>" class="btn btn-secondary"type="button" title="Regresar">
+          <i class="fa-solid fa-arrow-left"></i> Regresar 
+        </a> 
+
+        <%= f.link_to_add "<i class='fa-solid fa-plus'></i> Agregar Opciones".html_safe, :lab_category_sub_detail_options, :data => { :target => "#nested_table" } ,:class=>"btn bg-dark text-white"%>  
+
+        <%= button_tag(:id=> "button_save", :class => "btn btn-primary",:title=>"Guardar") do %>
+          <i class='fa-solid fa-floppy-disk'></i> Guardar Información
+        <% end %>
+      </div>
+      <!-- End Footer -->    
+  </section>
+ 
+</div>
+<% end %> 
+
+<!-- START script-->
+<%= render :partial =>"layouts/form_select2" %>
+<%= render :partial =>"layouts/form_validation" %>
+<!-- END script-->

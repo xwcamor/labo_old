@@ -1,0 +1,27 @@
+<% @patron_details.each_with_index do |patron_detail,index| %>
+<td>
+
+  <input type="hidden" name="m_lab[m_lab_details_attributes][0][m_lab_detail_rows_attributes][<%= patron_detail.id %>][m_label_id]" id="col<%= index + 1 %>" value="<%= patron_detail.m_label_id %>">  
+
+<% if patron_detail.m_label.m_label_type_id.to_i == 1 %> <!-- TEXO-->
+  <% if patron_detail.m_label.is_blur.to_i == 1 %> <!-- TEXO SIN CALCULO-->
+  <input class="form-control text-black" data-parsley-required="true" placeholder="Requerido." required="required" type="text" name="m_lab[m_lab_details_attributes][0][m_lab_detail_rows_attributes][<%= patron_detail.id %>][name]" id="col<%= index + 1 %>" value="<%= patron_detail.name %>">
+  <% else %> <!-- TEXO CON CALCULO-->
+  <input class="form-control text-black" data-parsley-required="true" placeholder="Requerido." required="required" type="text" name="m_lab[m_lab_details_attributes][0][m_lab_detail_rows_attributes][<%= patron_detail.id %>][name]" id="col<%= index + 1 %>" value="<%= patron_detail.name %>" onblur="calculate()">
+  <% end %>
+<% elsif patron_detail.m_label.m_label_type_id.to_i == 2 %> <!-- NUMERO-->
+  <% if patron_detail.m_label.is_blur.to_i == 1 %> <!-- NUMERO SIN CALCULO-->
+  <input class="form-control text-black" data-parsley-required="true" placeholder="Requerido." required="required" type="text" name="m_lab[m_lab_details_attributes][0][m_lab_detail_rows_attributes][<%= patron_detail.id %>][name]" id="col<%= index + 1 %>" value="<%= patron_detail.name %>" data-parsley-type="number">
+  <% else %> <!-- NUMERO CON CALCULO-->
+  <input class="form-control text-black" data-parsley-required="true" placeholder="Requerido." required="required" type="text" name="m_lab[m_lab_details_attributes][0][m_lab_detail_rows_attributes][<%= patron_detail.id %>][name]" id="col<%= index + 1 %>" value="<%= patron_detail.name %>" data-parsley-type="number" onblur="calculate()">
+  <% end %>      
+<% else %> <!-- SELECT-->
+  <select class="text-black mt-2" name="m_lab[m_lab_details_attributes][0][m_lab_detail_rows_attributes][<%= patron_detail.id %>][name]">
+    <% patron_detail.m_label.m_label_details.where("deleted=0").each do |label_detail| %>
+    <option value="<%= label_detail.id %>"><%= label_detail.name %></option>
+    <% end%>
+  </select>
+<% end %>
+
+</td>
+<% end %>      

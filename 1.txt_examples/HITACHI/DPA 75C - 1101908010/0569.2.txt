@@ -1,0 +1,44 @@
+Protocolo de medición
+
+Ensayador disruptivo
+DPA 75C Versión:  1.07
+Número de serie: 1101908010
+11/02/2022 02:35
+_____________________________
+
+Información sobre el ensayo
+
+Nombre de protocolo:		.......................
+Número de muestra: 		0569.2
+Medición según norma: 		ASTM D1816:2004 2mm
+Forma de electrodos: 		Forma de seta
+Distancia entre electrodos: 		2 mm
+Frec. del ensayo: 	60 Hz
+
+_____________________________
+
+Config. según norma 
+
+Diámetro de los electrodos: 	36  mm
+
+_____________________________
+
+Valores de medición
+
+Temperatura: 		20 °C
+
+Medición 1:			72.1  kV
+Medición 2:			>75.0  kV
+Medición 3:			>75.0  kV
+Medición 4:			>75.0  kV
+Medición 5:			42.9  kV
+
+Valor medio:				68.0  kV
+Desviación estándar: 			14.1  kV
+Desviación estándar/val. medio:	20.7  %
+
+
+Ensayo correctamente realiz.
+
+
+Ensayo ejecutado por:	.......................

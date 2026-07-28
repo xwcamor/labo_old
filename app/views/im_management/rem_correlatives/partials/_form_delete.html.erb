@@ -1,0 +1,25 @@
+<!-- Begin form -->
+<%= form_for [ :im_management, @main_model ],:html=>{:class=>"needs-validation",:autocomplete =>"off",'data-parsley-validate'=>"true"}, method: :delete do |f| %> 
+ 
+<h1 class="text-center text-red"><b><i class="fa fa-info-circle"></i> Aviso Importante!</b></h1>
+<hr>
+<div class="note note-danger note-with-start-icon mb-2">
+  <div class="note-content text-start ">
+    <p><h2 class="modal-title">Eliminar: <%= @main_model.str_correlative_number %> </h2></p>
+    <p><h2>Se eliminará el registro.</h2></p>
+    <p><h2>¿Está realmente seguro?</h2></p>
+    <p>Escribe el motivo: <br><%= text_area_tag "comment",@comment , rows: 10, cols: 25,:required=> true %></p> 
+  </div>
+</div>
+<!-- Begin Footer -->
+<div class="modal-footer">
+  <a href="/im_management/rems/<%= @main_model.rem_id %>" class="btn btn-secondary"type="button" >
+    <i class="fa-solid fa-close"></i> Cerrar
+  </a>
+  <%= button_tag(:id=> "button_save", :class => "btn btn btn-danger",:'data-method' =>:delete,:'data-confirm' => "Se eliminará el registro, ¿Está realmente seguro de eliminar?") do %>
+  <i class='fa-solid fa-trash-can'></i> Eliminar
+  <% end %>       
+</div>
+<!-- End Footer -->
+<% end %> 
+<!-- End Form -->

@@ -1,0 +1,78 @@
+<table id="data-table-buttons-filter" class="table table-hover align-middle">
+  <thead>
+    <tr valign="middle" align="center">
+      <th>Posición</th>
+      <th>Nombre de la Columna</th>
+      <th>Tipo</th>
+      <th>Opciones a Seleccionar</th>
+      <th>Campo<br>Obligatorio</th>
+      <th>¿Tiene<br> Cálculo?</th>
+      <th>Bloquear <br>Edición</th>
+      <th>¿Es <br>Constante?</th>
+      <th>Valor de <br>la Constante</th>
+      <th>Importar</th>
+      <th>Parámetro<br> de Búsqueda</th>
+      <th>Quitar<br> Palabras</th>     
+      <th>Mostrar en Reporte</th>    
+    </tr>
+  </thead>
+  <tbody>
+    <% @main_model.lab_category_sub_details.order("num_pos ASC").each do |category_sub_detail| %>
+    <tr class="main_info text-black text-center" valign="middle">
+      <td>
+        <%= category_sub_detail.num_pos %>
+      </td>
+      <td>
+        <%= category_sub_detail.name %>
+      </td>
+      <td>
+        <%= category_sub_detail.lab_category_sub_detail_type.name %>
+      </td>
+      <td>
+        <% category_sub_detail.lab_category_sub_detail_options.each do |option| %>
+          <%= option.name %><br>
+        <% end %>
+      </td>
+      <td>
+        <% if category_sub_detail.is_required.to_i == 1 %>
+          <i class="fa-solid fa-check fa-beat"></i>
+        <% end %>
+      </td>
+      <td>
+        <% if category_sub_detail.is_blur.to_i == 1 %>
+          <i class="fa-solid fa-check fa-beat"></i>
+        <% end %>
+      </td>      
+      <td>
+        <% if category_sub_detail.is_blocked.to_i == 1 %>
+          <i class="fa-solid fa-check fa-beat"></i>
+        <% end %>
+      </td>  
+      <td>
+        <% if category_sub_detail.is_reuse.to_i == 1 %>
+          <i class="fa-solid fa-check fa-beat"></i>
+        <% end %>
+      </td>        
+      <td>
+        <%= category_sub_detail.reuse_value %>
+      </td>
+      <td>
+        <% if category_sub_detail.is_imported.to_i == 1 %>
+          <i class="fa-solid fa-check fa-beat"></i>
+        <% end %>
+      </td>        
+      <td>
+        <%= category_sub_detail.imported_value %>
+      </td>  
+      <td>
+        <%= category_sub_detail.imported_remove_value %>
+      </td>    
+      <td>
+        <% if category_sub_detail.report_use.to_i == 1 %>
+          <i class="fa-solid fa-check fa-beat"></i>
+        <% end %>
+      </td>                 
+    </tr>
+    <% end %>
+  </tbody>
+</table>

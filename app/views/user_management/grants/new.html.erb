@@ -1,0 +1,35 @@
+ <% title "Nuevo Sub Acceso" %>
+<%= links link_to 'Configuraciones', [:configuration_management,:configurations] %> 
+<%= links link_to 'Accesos', [:user_management,:accesses] %> 
+<%= links 'Nuevo Sub Acceso'  %> 
+ 
+<div class="content__wrap">
+  <div class="row">
+    <div class="col-xl-10">
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="card-title"> Menú de Opciones</h5>
+          <p>Los siguientes botones son de acceso rápido.</p>
+          <div class="d-flex mt-4 gap-3">
+            <a class="btn btn-lg btn-light" href="<%= user_management_access_path(@obj_grant) %>"><i class="fa fa-arrow-left"></i> Regresar</a>
+            <a class="btn btn-lg btn-secondary" href="mailto:sistemas.hitachipgtr@gmail.com?subject=Error En Accesos!"><i class="fa fa-envelope"></i> Reportar Problema</a>
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+  </div>
+ 
+  <section id="animations-tips" class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Formulario de Datos</h5>
+      <div>
+        <%= render partial: "user_management/grants/partials/form_new" %> 
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- START script-->
+<%= render :partial =>"layouts/form_validation" %>
+<!-- END script-->

@@ -1,0 +1,112 @@
+<div id="main_logo">
+  <%= render partial: "im_management/rem_reports/partials/report_logo_parcial", :locals => {:rem_report_detail => @rem_report_detail} %> 
+</div>
+
+<div id="main_info">
+  <%= render partial: "im_management/rem_reports/partials/report_main_info", :locals => {:rem_report_detail => @rem_report_detail} %> 
+</div>
+
+<div id="main_content" style="font-size: 10px;">
+  <div><b style="font-size: 12px;" >RESULTADOS DE ENSAYOS</b></div>
+   
+  <table class="table table-sm border border-dark">
+	<thead>
+	  <tr class="text-center"style="background-color: #E8E8E8">
+	    <td colspan="10" class="border border-dark"><b class="text-center" style="font-size: 14px;">ENSAYO DE PARTÍCULAS</b></td>	
+	  </tr>
+	  <tr class="text-center border border-dark">
+	    <th class="border border-dark">ITEM</th>
+	    <th class="border border-dark">NORMA</th>
+	    <th class="border border-dark">TAMAÑO DE PARTICULA</th>
+	    <th class="border border-dark">METODO</th>
+	    <th class="border border-dark">UNIDAD</th>
+	    <th class="border border-dark">RESULTADO</th>
+	  </tr>
+	</thead>		
+	<tbody>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center">1</td>
+		<td class="border border-dark text-center">ASTM D6786</td>
+		<td class="border border-dark text-center">CODIGO ISO</td>
+		<td class="border border-dark text-center">Conteo de partículas</td>
+		<td class="border border-dark text-center">Particulas >4 - >6 - >14 um</td> 
+		<td class="border border-dark text-center" style="background-color: #E8E8E8"><b><%= rem_report_detail.par_val %></b></td>
+	  </tr>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center">2</td>
+		<td class="border border-dark text-center">ASTM D6786</td>
+		<td class="border border-dark text-center">> 4 um</td>
+		<td class="border border-dark text-center">Conteo de partículas</td>
+		<td class="border border-dark text-center">Partículas/ml</td> 
+		<td class="border border-dark text-center" style="background-color: #E8E8E8"><b><%= rem_report_detail.par2_val %></b></td>
+	  </tr>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center">3</td>
+		<td class="border border-dark text-center">ASTM D6786</td>
+		<td class="border border-dark text-center">> 6 um</td>
+		<td class="border border-dark text-center">Conteo de partículas</td>
+		<td class="border border-dark text-center">Partículas/ml</td> 
+		<td class="border border-dark text-center" style="background-color: #E8E8E8"><b><%= rem_report_detail.par3_val %></b></td>
+	  </tr>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center">4</td>
+		<td class="border border-dark text-center">ASTM D6786</td>
+		<td class="border border-dark text-center">> 10 um</td>
+		<td class="border border-dark text-center">Conteo de partículas</td>
+		<td class="border border-dark text-center">Partículas/ml</td> 
+		<td class="border border-dark text-center" style="background-color: #E8E8E8"><b><%= rem_report_detail.par4_val %></b></td>
+	  </tr>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center">5</td>
+		<td class="border border-dark text-center">ASTM D6786</td>
+		<td class="border border-dark text-center">> 14 um</td>
+		<td class="border border-dark text-center">Conteo de partículas</td>
+		<td class="border border-dark text-center">Partículas/ml</td> 
+		<td class="border border-dark text-center" style="background-color: #E8E8E8"><b><%= rem_report_detail.par5_val %></b></td>
+	  </tr>	  	  	  	
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center">6</td>
+		<td class="border border-dark text-center">ASTM D6786</td>
+		<td class="border border-dark text-center">> 21 um</td>
+		<td class="border border-dark text-center">Conteo de partículas</td>
+		<td class="border border-dark text-center">Partículas/ml</td> 
+		<td class="border border-dark text-center" style="background-color: #E8E8E8"><b><%= rem_report_detail.par6_val %></b></td>
+	  </tr>	  
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center">7</td>
+		<td class="border border-dark text-center">ASTM D6786</td>
+		<td class="border border-dark text-center">> 38 um</td>
+		<td class="border border-dark text-center">Conteo de partículas</td>
+		<td class="border border-dark text-center">Partículas/ml</td> 
+		<td class="border border-dark text-center" style="background-color: #E8E8E8"><b><%= rem_report_detail.par7_val %></b></td>
+	  </tr>	 
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center">8</td>
+		<td class="border border-dark text-center">ASTM D6786</td>
+		<td class="border border-dark text-center">> 70 um</td>
+		<td class="border border-dark text-center">Conteo de partículas</td>
+		<td class="border border-dark text-center">Partículas/ml</td> 
+		<td class="border border-dark text-center" style="background-color: #E8E8E8"><b><%= rem_report_detail.par8_val %></b></td>
+	  </tr>	 	   	  	    
+    </tbody>
+  </table>
+
+  <br><br>
+  <table class="table-sm border border-dark" style="width:500px">
+    <tbody>
+	  <tr class="border border-dark">	
+	    <td class="border border-dark">Fecha de Análisis</td>
+		<td class="border border-dark"><%= rem_report_detail.str_par_date rescue "-" %></td>
+	  </tr>	 
+	</tbody>	
+  </table>
+  
+</div>
+
+
+
+ <br><br><br><br><br> 
+
+<div id="main_signature">
+  <%= render partial: "im_management/rem_reports/partials/report_main_signature", :locals => {:rem_report_detail => @rem_report_detail} %>
+</div>

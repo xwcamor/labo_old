@@ -1,0 +1,38 @@
+<div class="alert alert-warning" role="alert">
+ <b>Cuando se usa el Estado Bloqueado no se puede editar o eliminar, sólo puede ser cambiado por el Supervisor.</b>
+ <br><br>
+
+ <b>Cuando se usa el Estado Desbloqueado, se puede editar y eliminar el registro.</b>
+
+</div>
+
+<%= form_for @main_model, :url => {:action => "update_state"},:html=>{:class=>"needs-validation",:autocomplete =>"off",'data-parsley-validate'=>"true"},:method =>"post" do |f| %> 
+<%= f.hidden_field :is_urgent, :value=> 0 %>
+<br>
+<div class="form-group row text-black">
+  <label class="col-xl-4 col-form-label">Fecha Principal</label>
+  <div class="col-xl-8 col-form-label">
+  	<b><%= @main_model.str_date_received %></b>
+  </div>
+</div>
+
+<br>
+<div class="form-group row text-black">
+  <label class="col-xl-4 col-form-label">Estado</label>
+  <div class="col-xl-8 col-form-label">
+  	<%= f.select :state, [["Desbloqueado",0],["Bloqueado",1]],{},class: "form-control text-black",'data-parsley-required'=>"true",:id=>"select-required" %>
+  </div>
+</div>
+
+      <div class="modal-footer">
+       
+        <a href="/im_management/rems" class="btn btn-secondary"type="button"  title="Cerrar">
+          <i class="fa-solid fa-close"></i> Cerrar
+        </a>                          
+        <%= button_tag(:id=> "button_save", :class => "btn btn btn-primary" ) do %>
+          <i class='fa-solid fa-floppy-disk'></i>  Guardar Información
+        <% end %>         
+      </div>
+
+<% end %>
+ 

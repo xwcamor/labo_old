@@ -1,0 +1,76 @@
+<% @main_name = @lab_category_detail.name %>
+<% title "Tendencia - " + @main_name %>
+
+<% @patron_tendence = PatronTendence.find(params[:lab_category_detail_id])%>
+
+<div class="content__wrap">
+ 
+  <section class="card mb-4">
+    <div class="card-body">
+      <h1 class="text-center">Gráfica de Tendencia de  <%= @main_name %></h1>
+
+      <div class="row g-sm-1">
+      	<div class="col-1"></div>
+      	<div class="col-2">
+      		<div class="card bg-info text-white mb-3 mb-xl-1">
+      			<div class="p-3 text-center">
+      				<span class="display-6"><%= @patron_tendence.lci %></span>
+      				<p class="h5">LCI</p>
+      				<p class="h6">Límite de Control Inferior</p>
+      				 
+      			</div>
+      		</div>      		      		
+      	</div>
+      	<div class="col-2">
+      		<div class="card bg-success text-white mb-3 mb-xl-1">
+      			<div class="p-3 text-center">
+      				<span class="display-6"><%= @patron_tendence.lai %></span>
+      				<p class="h5">LAI</p>
+      				<p class="h6">Límite de Advertencia Inferior</p> 
+      			</div>
+      		</div>      		      		
+      	</div>
+       	<div class="col-2">
+      		<div class="card bg-danger text-white mb-3 mb-xl-1">
+      			<div class="p-3 text-center">
+      				<span class="display-6"><%= @patron_tendence.lc %></span>
+      				<p class="h5">LC</p>
+      				<p class="h6">Límite Central</p> 
+      			</div>
+      		</div>      		      		
+      	</div>
+      	<div class="col-2">
+      		<div class="card bg-success text-white mb-3 mb-xl-1">
+      			<div class="p-3 text-center">
+      				<span class="display-6"><%= @patron_tendence.las %></span>
+      				<p class="h5">LAS</p>
+      				<p class="h6">Límite de Advertencia Superior</p> 
+      			</div>
+      		</div>      		      		
+      	</div>
+      	<div class="col-2">
+      		<div class="card bg-info text-white mb-3 mb-xl-1">
+      			<div class="p-3 text-center">
+      				<span class="display-6"><%= @patron_tendence.lcs %></span>
+      				<p class="h5">LCS</p>
+      				<p class="h6">Límite de Control Superior</p>
+      				 
+      			</div>
+      		</div>      		      		
+      	</div>    
+		<div class="col-1"></div>      	  	
+      </div>
+
+
+ 
+
+       
+     
+      <div class="table-responsive">
+        <%= render partial: "pr_management/templates/tendences/partials/amcharts" %> 
+      </div>
+    </div>
+  </section>
+</div>
+
+

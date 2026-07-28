@@ -1,0 +1,81 @@
+<% title @secondary_name + " - Datos" %>
+<%= links  link_to @main_name, @main_url %> 
+
+<%= form_for @main_model, :url => @main_url,:html=>{:class=>"needs-validation",:autocomplete =>"off",'data-parsley-validate'=>"true"}, method: :get do |f| %>
+<div class="content__wrap">
+  <div class="row">
+    <div class="col-xl-6">
+      <div class="card mb-4">
+        <div class="card-body table-responsive">
+          <h5 class="card-title"> Menú de Opciones</h5>
+          <p>Los siguientes botones son para limpiar los filtros de búsqueda, nuevo registro y otro modo de vista.</p>
+          <div class="d-flex mt-4 gap-3">
+            <a class="btn btn-lg btn-secondary" href="<%= @main_url %>" title="Regresar"><i class="fa fa-arrow-left"></i> Regresar a Principal</a>
+            
+           
+             
+              <a href="<%= @main_url %>/<%= @main_model.id %>/edit" class="btn btn-lg btn-warning" type="button" title="Editar" ><i class="fa fa-pencil"></i> Editar Fecha</a> 
+               
+           
+            
+              <% if @main_model.state == 1 %>
+              <a href="<%= @main_url %>/<%= @main_model.id %>/validate" class="btn btn-lg btn-info" type="button" title="Validar" ><i class="fa fa-check-double"></i> Validar </a>
+              <% end %>
+            
+              <a href="<%= @main_url %>/<%= @main_model.id %>" class="btn btn-lg btn-dark" type="button" title="Vista Supervisor" ><i class="fa fa-user"></i> Vista Usuario </a>
+            
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3">
+      <div class="card mb-4">
+        <div class="card-body text-center">
+          <h2 class="text-black"><i class="fa-solid fa-clock"></i> Fecha de la Muestra</h2>
+         <p class="h6 display-6 text-primary"><%= @main_model.str_date_rehearsal %></p>
+       </div>
+     </div>
+   </div>    
+    <div class="col-xl-3">
+      <div class="card mb-4">
+        <div class="card-body text-center">
+          <h2 class="text-black"><i class="fa-solid fa-circle-info"></i> Estado</h2>
+         <p class="h6 display-6 text-primary"><%= @main_model.str_state %></p>
+       </div>
+     </div>
+   </div>    
+
+  </div>
+
+
+  <section class="card mb-4">
+    <!-- begin alert --> 
+    <%= flash_messages %>
+    <!-- end alert -->        
+    <div class="card-body">
+      <h2 class="text-black">Listado de Muestras
+        
+        <a href="<%= @nested_url %>/new" class="btn btn-lg btn-primary" type="button" title="Agregar Muestra" ><i class="fa fa-plus"></i> Agregar Muestras </a>
+        
+      </h2>  
+      <p>
+        Los siguientes botones son para ocultar o quitar los filtros de cada columna 
+        <span class="btn btn-xs btn-light display_filter_row">Mostrar Filtros</span>
+        <span class="btn btn-xs btn-light text-black fs-10px hide_filter_row">Quitar Filtros</span>
+      </p>      
+      <div id="nested_form" class="table-responsive">
+         <% if params[:lab_category_detail_id].to_i == 16 %>
+          <%= render :partial => 'pr_management/admin_templates/lab_details/partials/table_poli', :locals => {:f => f} %> 
+        <% else %>
+          <%= render :partial => 'pr_management/admin_templates/lab_details/partials/table', :locals => {:f => f} %> 
+        <% end %>          
+      </div>
+    </div>
+  </section>
+</div>
+<% end %>
+
+<!-- START script-->
+<%= render :partial =>"layouts/table_manage_buttons" %>
+<!-- END script--> 

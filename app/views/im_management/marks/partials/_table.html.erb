@@ -1,0 +1,114 @@
+<!-- Begin Alert -->
+<%= flash_messages %>
+<!-- End Alert -->
+<!-- Begin Table -->
+<table id="table_json" class="table  table-hover  ">
+  <thead>
+    <tr class="text-center">
+      <th>Nombre del Fabricante</th>    
+      <th data-orderable="false" class="sorting_disabled">Acciones</th>             
+    </tr>
+    <tr class="text-center filter_row">
+      <th>Buscar</th>    
+      <td></td>
+    </tr>      
+  </thead>
+  <tbody>                  
+  </tbody>
+</table>
+
+<!-- script -->
+<script>
+$(document).ready(function () {
+    // Setup - add a text input to each footer cell
+    $('#table_json thead tr:eq(1) th').each( function () {
+        var title = $(this).text();
+        $(this).html( ' <input type="text" placeholder="'+title+'" class="form-control column_search"  /> ' );
+    } );
+ 
+    // DataTable
+    var table_demo = $('#table_json').DataTable({
+      ajax: {
+        url: '<%= @url_json %>',
+        dataSrc: 'data'
+      },      
+      deferRender: true,
+      columns: [
+ 
+        { class: "text-black text-center", data: 'name' },
+        { class: "text-center", data: 'id', render: function (data) { // CRUD buttons
+          
+          return  '<div class="btn-group">'+
+          '<a class="btn btn-xs btn-success" type="button" title="Ver" href="<%= @url_html %>' + data + '"><i class="fa fa-eye"></i></a> ' +
+
+          '<a class="btn btn-xs btn-warning" type="button" title="Editar" href="<%= @url_html %>' + data + '/edit" ><i class="fa fa-pencil"></i></a> '+
+
+          '<a class="btn btn-xs btn-danger" type="button" title="Eliminar" href="<%= @url_html %>' + data + '/delete" ><i class="fa fa-trash"></i></a> ' + '</div>'
+           }
+        }
+      ],     
+      orderCellsTop: true,
+      fixedHeader: true,
+      allowClear: true,
+      responsive: false,
+      order: [[0, 'desc']],
+      dom: '<"row"<"col-xl-6 d-flex d-xl-block justify-content-center  text-start text-black"f><"col-xl-6 d-block d-sm-flex d-xl-block justify-content-center text-end"<"d-block d-lg-inline-flex me-0 me-md-3"l><"d-block d-lg-inline-flex "B>>>t<"row"<"col-md-5 text-black"i><"col-md-7 text-black"p>>',
+      language: {
+          url: "//cdn.datatables.net/plug-ins/1.10.16/i18n/Spanish.json", 
+          searchPlaceholder: 'Digitar la información a buscar',
+      },
+      buttons: [
+        {  extend: 'colvis', text: 'Mostrar/Ocultar Columnas', className: 'btn btn-outline-primary' , attr: { onclick: 'dtdisplaycols()' }  },        
+        { extend: 'copy', titleAttr:'Copiar', className: 'btn btn-outline-primary' , text: '<i class="fa-regular fa-copy"></i>',
+          exportOptions: { columns: ':not(:last-child)'}},
+        { extend: 'csv', titleAttr:'CSV', className: ' btn btn-outline-primary' , text: '<i class="fa-thin fa-file-csv bg-gray"></i>',
+          exportOptions: { columns: ':not(:last-child)'}},
+        { extend: 'excel', titleAttr:'Excel', className: 'btn btn-outline-primary' , text: '<i class="fa-thin fa-file-spreadsheet bg-green"></i>',
+          exportOptions: { columns: ':not(:last-child)'}},
+        { extend: 'pdf', titleAttr:'PDF', className: 'btn btn-outline-primary' , text: '<i class="fa-thin fa-file-pdf bg-red"></i> ',
+          exportOptions: { columns: ':not(:last-child)'}},
+        { extend: 'print', titleAttr:'Imprimir', className: 'btn btn-outline-primary', text: '<i class="fa-solid fa-print"></i>',
+          exportOptions: { columns: ':not(:last-child)'}}
+      ],
+      "lengthMenu": [ [10, 25, 50, -1], [10, 25, 50, "Todos"] ]
+    });
+   
+    // Toggle Columns
+    $('a.toggle-vis').on('click', function (e) {
+        e.preventDefault();
+ 
+        // Get the column API object
+        var column = table_demo.column($(this).attr('data-column'));
+ 
+        // Toggle the visibility
+        column.visible(!column.visible());
+    });
+
+    // Apply the search
+    $( '#table_json thead'  ).on( 'keyup', ".column_search",function () {
+   
+        table_demo
+            .column( $(this).parent().index() )
+            .search( this.value )
+            .draw();
+    } );
+
+    var buttons = new $.fn.dataTable.Buttons(table_demo, {
+      buttons: [
+        {  extend: 'colvis', text: 'Mostrar/Ocultar Columnas', className: 'btn btn-outline-primary' , attr: { onclick: 'dtdisplaycols()' }  },        
+        { extend: 'copy', titleAttr:'Copiar', className: 'btn btn-outline-primary' , text: '<i class="fa-regular fa-copy"></i>',
+          exportOptions: { columns: ':not(:last-child)'}},
+        { extend: 'csv', titleAttr:'CSV', className: ' btn btn-outline-primary' , text: '<i class="fa-thin fa-file-csv bg-gray"></i>',
+          exportOptions: { columns: ':not(:last-child)'}},
+        { extend: 'excel', titleAttr:'Excel', className: 'btn btn-outline-primary' , text: '<i class="fa-thin fa-file-spreadsheet bg-green"></i>',
+          exportOptions: { columns: ':not(:last-child)'}},
+        { extend: 'pdf', titleAttr:'PDF', className: 'btn btn-outline-primary' , text: '<i class="fa-thin fa-file-pdf bg-red"></i> ',
+          exportOptions: { columns: ':not(:last-child)'}},
+        { extend: 'print', titleAttr:'Imprimir', className: 'btn btn-outline-primary', text: '<i class="fa-solid fa-print"></i>',
+          exportOptions: { columns: ':not(:last-child)'}}
+      ],
+      "lengthMenu": [ [10, 25, 50, -1], [10, 25, 50, "Todos"] ]
+    }).container().appendTo($('#buttons'));
+});
+</script>
+<!-- script -->

@@ -1,0 +1,102 @@
+<%#= @rem_report_detail.rem_report_id %>
+<%= f.fields_for :rem_report_details  do |nested_form| %>
+
+<div class="row">
+  <div class="col-xl-6">
+    <table class="table  text-black   table-bordered text-center">
+        <tbody>
+          <tr class="bg-light text-black">
+            <td><b>Sedimentos Organicos</b></td>
+            <td><b>Sedimentos Inorganicos </b></td>
+            <td><b>Lodo Soluble </b></td>
+            <td><b>Total de Sedimentos</b></td>
+          </tr>
+          <tr>
+            <td>
+              <!-- Busca el id de la columna -->
+              <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.sed_lab_detail_id, lab_category_sub_detail_id: 147 ) %>
+              <% if @lab_sub_detail.nil? %>
+                <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Sedimentos - 1" ) %>
+              <% else %>              
+                <%= @lab_sub_detail.name rescue "" %> 
+                <% RemReportDetail.update(@rem_report_detail.id , sed_val: @lab_sub_detail.name) %>
+              <% end %>
+            </td> 
+            <td>
+              <!-- Busca el id de la columna -->
+              <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.sed_lab_detail_id, lab_category_sub_detail_id: 148 ) %>
+              <% if @lab_sub_detail.nil? %>
+                <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Sedimentos - 2" ) %>
+              <% else %>                        
+                <%= @lab_sub_detail.name rescue "" %> 
+                <% RemReportDetail.update(@rem_report_detail.id , sed2_val: @lab_sub_detail.name) %>
+              <% end %>
+            </td> 
+            <td>
+              <!-- Busca el id de la columna -->
+              <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.sed_lab_detail_id, lab_category_sub_detail_id: 149 ) %>
+              <% if @lab_sub_detail.nil? %>
+                <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Sedimentos - 3" ) %>
+              <% else %>                        
+                <%= @lab_sub_detail.name rescue "" %> 
+                <% RemReportDetail.update(@rem_report_detail.id , sed3_val: @lab_sub_detail.name) %>
+              <% end %>
+            </td> 
+            <td>
+              <!-- Busca el id de la columna -->
+              <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.sed_lab_detail_id, lab_category_sub_detail_id: 150 ) %>
+              <% if @lab_sub_detail.nil? %>
+                <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Sedimentos - 4" ) %>
+              <% else %>                        
+                <%= @sed_value = @lab_sub_detail.name rescue "" %> 
+                <% RemReportDetail.update(@rem_report_detail.id , sed4_val: @lab_sub_detail.name) %>
+              <% end %>
+            </td>                         
+          </tr>
+        </tbody>
+    </table>
+  </div>
+  <div class="col-xl-6">
+
+    <div class="row text-black">
+      <div class="col-xl-6">
+      <b>Fecha de Análisis </b>
+      <% if @rem_report_detail.sed_date.nil? %>
+      <input class="form-control text-black" data-parsley-required="true" value="<%=@rem_report_detail.sed_lab_detail.lab.date_rehearsal %>" type="date" name="rem_report[rem_report_details_attributes][0][sed_date]" >
+      <% else %>
+      <%= nested_form.date_field :sed_date, class: "form-control text-black",'data-parsley-required'=>"true" %>
+      <% end %>
+      </div>
+    </div>
+
+    <br>
+    <div class="row">
+      <p class="text-black"><b>Análisis de Resultado</b></p>
+      <textarea id="textarea_npsp7"rows="5" cols="50" class="form-control text-black" data-parsley-required="true"  required="required" name="rem_report[rem_report_details_attributes][0][sed_comment]" > 
+        <% if @rem_report_detail.sed_comment.nil? or @rem_report_detail.sed_comment == "" %>
+          <%= render partial: "im_management/rem_reports/partials/form_add_details_sedimentos_default_values" %>
+         <% else %>
+           <%= @rem_report_detail.sed_comment %>
+         <% end %>    
+      </textarea>
+    </div>
+    <br>
+    <button id="button_save" name="button" type="submit" class="btn btn-primary">
+      <i class="fa-solid fa-floppy-disk"></i> Guardar Valores Sedimentos
+    </button>        
+    <% end %>
+ 
+
+  </div>
+</div>
+
+<script>
+function rm7() {
+ var ta7 = document.getElementById("textarea_npsp7");
+ ta7.value = ta7.value.replace(/^\s*|\s*$/g,"");   
+}
+window.onload=rm7();
+</script>     
+
+
+

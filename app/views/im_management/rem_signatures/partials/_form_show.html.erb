@@ -1,0 +1,53 @@
+<!-- Begin Alert -->
+<%= flash_messages %>
+<!-- End Alert -->
+<!-- Begin Form -->
+<%= form_for [:im_management, @main_model],:html=>{:class=>"mt-4 needs-validation",:autocomplete =>"off",:novalidate=> :true} do |f| %> 
+<!-- begin Body -->
+<div class="col-md-12">
+ 
+  <div class="form-group row m-b-15">
+    <label class="col-md-2 col-sm-4 col-form-label text-black">Nombre Completo</label>
+    <div class="col-md-10 col-sm-8">
+      <%= f.text_field :name,  class: 'form-control text-black','data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true,:readonly=> true  %>
+      <div class="invalid-feedback">Requerido</div>
+    </div>
+  </div>    
+  <br>
+  <div class="form-group row m-b-15">
+    <label class="col-md-2 col-sm-4 col-form-label text-black">Nombre Completo</label>
+    <div class="col-md-10 col-sm-8">
+      <%= f.text_field :description,  class: 'form-control text-black','data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true,:readonly=> true  %>
+      <div class="invalid-feedback">Requerido</div>
+    </div>
+  </div>    
+
+  <br>
+  
+  <div class="form-group row m-b-15">
+    <label class="col-md-2 col-sm-4 col-form-label text-black">Firma</label>
+    <div class="col-md-10 col-sm-8">
+        <% if @main_model.signature_url %>
+        <%= image_tag(@main_model.signature_url, :size => "120x40") %>
+        <% else %>
+
+        <i class="fa fa-signature fa-2x"></i>
+
+        <% end %>     
+
+
+    </div>
+  </div> 
+  <br>
+</div>
+<!-- End Body -->
+<!-- Begin Footer -->
+<div class="modal-footer">
+  <a href="/im_management/rem_signatures" class="btn btn-secondary"type="button" >
+    <i class="fa-solid fa-close"></i> Cerrar
+  </a>
+      
+</div>
+<!-- End Footer -->
+<% end %>
+<!-- End form -->

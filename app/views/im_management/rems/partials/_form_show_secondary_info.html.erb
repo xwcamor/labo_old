@@ -1,0 +1,246 @@
+<div class="row text-black pt-1">
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b>Envase Adecuado</b></label>
+      <div class="col-md-8 col-form-label">
+         <%= @main_model.str_ea_val_icon %>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b>Volumen Adecuado</b></label>
+      <div class="col-md-8 col-form-label">
+         <%= @main_model.str_va_val_icon %>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b>Datos Completos</b></label>
+      <div class="col-md-8 col-form-label">
+         <%= @main_model.str_tc_val_icon %>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="col-xl-3 <% if @main_model.is_urgent.to_i == 1 %>bg-danger<% end %>">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b>Prioriad</b></label>
+      <div class="col-md-8 col-form-label">
+         <%=  @main_model.str_is_urgent %>
+      </div>
+    </div>
+  </div>
+</div> 
+
+<div class="row text-black pt-1">
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b>Total de Envases</b></label>
+      <div class="col-md-8 col-form-label">
+         <%= @main_model.qty_num_pack %>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b>Cantidad de Nº Correlativos</b></label>
+      <div class="col-md-8 col-form-label">
+         <b><%= @main_model.qty_num_test %></b>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b>Personal que autoriza el ingreso</b></label>
+      <div class="col-md-8 col-form-label">
+        <%= @main_model.rem_user_signature.name %> 
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b>Observación</b></label>
+      <div class="col-md-8 col-form-label">
+        <%= @main_model.observation %> 
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row text-black pt-0">
+  <% if @main_model.num_fiq.to_i > 0 %>
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b>Botella para FQ</b></label>
+      <div class="col-md-8 col-form-label">
+         <%= @main_model.num_fiq %>
+      </div>
+    </div>
+  </div>
+  <% end %>
+  
+  <% if @main_model.num_cro.to_i > 0 %>
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b>Jeringa</b></label>
+      <div class="col-md-8 col-form-label">
+         <%= @main_model.num_cro %>
+      </div>
+    </div>
+  </div>
+  <% end %>
+  
+  <% if @main_model.num_pcb.to_i > 0 %>
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b>Frascos PCB</b></label>
+      <div class="col-md-8 col-form-label">
+        <%= @main_model.num_pcb %> 
+      </div>
+    </div>
+  </div>
+  <% end %>
+  
+  <% if @main_model.num_fur.to_i > 0 %>
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b>Frascos Furanos</b></label>
+      <div class="col-md-8 col-form-label">
+        <%= @main_model.num_fur %> 
+      </div>
+    </div>
+  </div>
+  <% end %>
+  
+  <% if @main_model.num_azu.to_i > 0 %>
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b>Frascos Azufre</b></label>
+      <div class="col-md-8 col-form-label">
+         <%= @main_model.num_azu %>
+      </div>
+    </div>
+  </div>
+  <% end %>
+
+  <% if @main_model.num_pol.to_i > 0 %>
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b>Grado de Polimerización</b></label>
+      <div class="col-md-8 col-form-label">
+         <%= @main_model.num_pol %>
+      </div>
+    </div>
+  </div>
+  <% end %>
+
+  <% if @main_model.num_vis.to_i > 0 %>
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b>Frascos Viscocidad</b></label>
+      <div class="col-md-8 col-form-label">
+        <%= @main_model.num_vis %> 
+      </div>
+    </div>
+  </div>
+  <% end %>
+  
+  <% if @main_model.num_par.to_i > 0 %>
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b>Frascos Particulas</b></label>
+      <div class="col-md-8 col-form-label">
+        <%= @main_model.num_par %> 
+      </div>
+    </div>
+  </div>
+  <% end %>
+  
+  <% if @main_model.num_met.to_i > 0 %>
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b>Fracos Metales</b></label>
+      <div class="col-md-8 col-form-label">
+         <%= @main_model.num_met %>
+      </div>
+    </div>
+  </div>
+  <% end %>
+  
+  <% if @main_model.num_inh.to_i > 0 %>
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b>Frascos Inhibidor</b></label>
+      <div class="col-md-8 col-form-label">
+         <%= @main_model.num_inh %>
+      </div>
+    </div>
+  </div>
+  <% end %>
+  
+  <% if @main_model.num_dbd.to_i > 0 %>
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b>Frascos DBDS</b></label>
+      <div class="col-md-8 col-form-label">
+        <%= @main_model.num_dbd %> 
+      </div>
+    </div>
+  </div>
+  <% end %>
+  
+  <% if @main_model.num_sed.to_i > 0 %>
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b>Frascos Sedimentos</b></label>
+      <div class="col-md-8 col-form-label">
+        <%= @main_model.num_sed %> 
+      </div>
+    </div>
+  </div>
+  <% end %>
+  
+  <% if @main_model.num_flu.to_i > 0 %> 
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b>Fracos Fluidez</b></label>
+      <div class="col-md-8 col-form-label">
+         <%= @main_model.num_flu %>
+      </div>
+    </div>
+  </div>
+  <% end %>
+  
+  <% if @main_model.num_inf.to_i > 0 %> 
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b>Frascos Inflamante</b>	</label>
+      <div class="col-md-8 col-form-label">
+         <%= @main_model.num_inf %>
+      </div>
+    </div>
+  </div>
+  <% end %>
+  
+  <% if @main_model.num_pas.to_i > 0 %> 
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b>Frascos Pasivador</b></label>
+      <div class="col-md-8 col-form-label">
+        <%= @main_model.num_pas %> 
+      </div>
+    </div>
+  </div>
+  <% end %>
+
+  <div class="col-xl-3">    
+  </div>
+</div>

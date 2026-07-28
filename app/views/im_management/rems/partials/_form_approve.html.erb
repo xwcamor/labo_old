@@ -1,0 +1,361 @@
+<div class="alert alert-danger" role="alert">
+  Por favor confirmar la   <b class="alert-link  text-decoration-underline">Cantidad de Nº Correlativos </b>, no se podrá volver a modificar una vez confirmado. 
+</div>
+
+<%= form_for [:im_management, @main_model],:html=>{:class=>"needs-validation",:autocomplete =>"off",'data-parsley-validate'=>"true", data: {disable_redirect_on_back: true} } do |f| %> 
+
+<%= f.hidden_field :correlative_confirmed ,:value=> 1 %>
+<%= f.hidden_field :validity ,:value=> 1 %>
+<div class="row">
+  <div class="col-xl-6">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-sm-4 col-form-label">Fecha de Recepción</label>
+      <div class="col-md-8 col-sm-8">
+        <input type="text"  class="form-control-plaintext text-black" value="<%= @main_model.str_date_received %>" readonly="true">
+      </div>
+    </div>
+    <br>
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-sm-4 col-form-label">Cliente</label>
+      <div class="col-md-8 col-sm-8">
+        <input type="text"  class="form-control-plaintext text-black" value="<%= @main_model.customer.name %>" readonly="true">
+      </div>
+    </div>
+    <br>
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-sm-4 col-form-label">Muestra Extraida por</label>
+      <div class="col-md-8 col-sm-8">
+        <input type="text"  class="form-control-plaintext text-black" value="<%= @main_model.sampler.name %>" readonly="true">
+      </div>
+    </div>
+    <br>
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-sm-4 col-form-label">Nº Orden de Servicio </label>
+      <div class="col-md-8 col-sm-8">
+        <% if @main_model.num_os.to_s == "" or @main_model.num_os.blank? %>
+          <h4 class="bg-danger text-white" title="Pendiente"> OS Pendiente de Asignar</h4>
+        <% else %>
+          <%= @main_model.num_os %>
+        <% end %> 
+      </div>
+    </div>
+    <br>   
+    <div class="form-group row m-b-15">
+      <div class="row">
+        <label class="col-form-label">Estado de Muestras</label>
+      </div>  
+    </div>
+    <div class="row">
+      <div class="col-12">
+       <%= @main_model.str_ea_val  %> 
+      </div>
+    </div>
+    <div class="row pt-1">
+      <div class="col-12">
+       <%= @main_model.str_va_val  %> 
+      </div>
+    </div>
+    <div class="row pt-1">
+      <div class="col-12">
+       <%= @main_model.str_tc_val  %> 
+      </div>
+    </div>
+    <br>
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label">Observaciones</label>
+      <div class="col-md-9 col-sm-8">
+        <input type="text"  class="form-control-plaintext text-black" value="<%= @main_model.observation%>" readonly="true">
+      </div>
+    </div>    
+    <br>
+    <div class="form-group row m-b-15">
+      <label class="col-md-5 col-sm-4 col-form-label">Personal de Laboratorio que autoriza el ingreso de la muestra</label>
+      <div class="col-md-7 col-sm-8">
+        <input type="text"  class="form-control-plaintext text-black" value="<%= @main_model.rem_user_signature.name %>" readonly="true">
+      </div>
+    </div>    
+      
+    
+
+  </div>
+  <div class="col-xl-6">
+    <div class="row">
+      <div class="col-6">
+        <div class="row">
+          <div class="col-6">
+            <label class=" col-form-label"><b>Total de Envases</b></label>
+          </div>    
+          <div class="col-6">
+            <input type="text"  class="form-control-plaintext text-black" value="<%= @main_model.qty_num_pack %>" readonly="true">
+             
+          </div>
+
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="row bg-success">
+          <div class="col-6">
+            <label class=" col-form-label"><b>Cantidad de Nº Correlativos </b></label>
+          </div>    
+          <div class="col-6">
+            <input type="text"  class="form-control-plaintext text-black h2" value="<%= @main_model.qty_num_test %>" readonly="true">
+             
+          </div>
+
+        </div>
+      </div>      
+    </div>
+
+    <div class="row">
+      <% if @main_model.num_fiq.to_i > 0 %>
+      <div class="col-6">
+        <div class="row">
+          <div class="col-6">
+            <label class=" col-form-label">Botella para FQ</label>
+          </div>    
+          <div class="col-6">
+            <input type="text"  class="form-control-plaintext text-black" value="<%= @main_model.num_fiq %>" readonly="true">
+             
+          </div>
+
+        </div>
+      </div>
+      <% end %>
+
+      <% if @main_model.num_cro.to_i > 0 %>
+      <div class="col-6">
+        <div class="row">
+          <div class="col-6">
+            <label class=" col-form-label">Jeringas</label>
+          </div>    
+          <div class="col-6">
+            <input type="text"  class="form-control-plaintext text-black" value="<%= @main_model.num_cro %>" readonly="true">
+             
+          </div>
+
+        </div>
+      </div>
+      <% end %>  
+
+      <% if @main_model.num_pcb.to_i > 0 %>
+      <div class="col-6">
+        <div class="row">
+          <div class="col-6">
+            <label class=" col-form-label">Frascos PCB</label>
+          </div>    
+          <div class="col-6">
+            <input type="text"  class="form-control-plaintext text-black" value="<%= @main_model.num_pcb %>" readonly="true">
+             
+          </div>
+
+        </div>
+      </div>
+      <% end %>     
+
+      <% if @main_model.num_fur.to_i > 0 %>
+      <div class="col-6">
+        <div class="row">
+          <div class="col-6">
+            <label class=" col-form-label">Frascos Furanos</label>
+          </div>    
+          <div class="col-6">
+            <input type="text"  class="form-control-plaintext text-black" value="<%= @main_model.num_fur %>" readonly="true">
+             
+          </div>
+
+        </div>
+      </div>
+      <% end %>           
+
+      <% if @main_model.num_azu.to_i > 0 %>
+      <div class="col-6">
+        <div class="row">
+          <div class="col-6">
+            <label class=" col-form-label">Frascos Azufre</label>
+          </div>    
+          <div class="col-6">
+            <input type="text"  class="form-control-plaintext text-black" value="<%= @main_model.num_azu %>" readonly="true">
+          </div>
+        </div>
+      </div>
+      <% end %>  
+
+      <% if @main_model.num_pol.to_i > 0 %>
+      <div class="col-6">
+        <div class="row">
+          <div class="col-6">
+            <label class=" col-form-label">Grado de Polimerización</label>
+          </div>    
+          <div class="col-6">
+            <input type="text"  class="form-control-plaintext text-black" value="<%= @main_model.num_pol %>" readonly="true">
+          </div>
+        </div>
+      </div>
+      <% end %>  
+
+      <% if @main_model.num_vis.to_i > 0 %>
+      <div class="col-6">
+        <div class="row">
+          <div class="col-6">
+            <label class=" col-form-label">Frascos Viscocidad</label>
+          </div>    
+          <div class="col-6">
+            <input type="text"  class="form-control-plaintext text-black" value="<%= @main_model.num_vis %>" readonly="true">
+          </div>
+        </div>
+      </div>
+      <% end %>  
+
+      <% if @main_model.num_par.to_i > 0 %>
+      <div class="col-6">
+        <div class="row">
+          <div class="col-6">
+            <label class=" col-form-label">Frascos Particulas</label>
+          </div>    
+          <div class="col-6">
+            <input type="text"  class="form-control-plaintext text-black" value="<%= @main_model.num_par %>" readonly="true">
+          </div>
+        </div>
+      </div>
+      <% end %>  
+
+      <% if @main_model.num_met.to_i > 0 %>
+      <div class="col-6">
+        <div class="row">
+          <div class="col-6">
+            <label class=" col-form-label">Frascos Metales</label>
+          </div>    
+          <div class="col-6">
+            <input type="text"  class="form-control-plaintext text-black" value="<%= @main_model.num_met %>" readonly="true">
+          </div>
+        </div>
+      </div>
+      <% end %>  
+
+      <% if @main_model.num_inh.to_i > 0 %>
+      <div class="col-6">
+        <div class="row">
+          <div class="col-6">
+            <label class=" col-form-label">Frascos Inhibidor</label>
+          </div>    
+          <div class="col-6">
+            <input type="text"  class="form-control-plaintext text-black" value="<%= @main_model.num_inh %>" readonly="true">
+          </div>
+        </div>
+      </div>
+      <% end %> 
+
+      <% if @main_model.num_dbd.to_i > 0 %>
+      <div class="col-6">
+        <div class="row">
+          <div class="col-6">
+            <label class=" col-form-label">Frascos DBDS</label>
+          </div>    
+          <div class="col-6">
+            <input type="text"  class="form-control-plaintext text-black" value="<%= @main_model.num_dbd %>" readonly="true">
+          </div>
+        </div>
+      </div>
+      <% end %> 
+
+      <% if @main_model.num_sed.to_i > 0 %>
+      <div class="col-6">
+        <div class="row">
+          <div class="col-6">
+            <label class=" col-form-label">Frascos Sedimentos</label>
+          </div>    
+          <div class="col-6">
+            <input type="text"  class="form-control-plaintext text-black" value="<%= @main_model.num_sed %>" readonly="true">
+          </div>
+        </div>
+      </div>
+      <% end %> 
+
+      <% if @main_model.num_flu.to_i > 0 %>
+      <div class="col-6">
+        <div class="row">
+          <div class="col-6">
+            <label class=" col-form-label">Frascos Fluidez</label>
+          </div>    
+          <div class="col-6">
+            <input type="text"  class="form-control-plaintext text-black" value="<%= @main_model.num_flu %>" readonly="true">
+          </div>
+        </div>
+      </div>
+      <% end %> 
+
+      <% if @main_model.num_inf.to_i > 0 %>
+      <div class="col-6">
+        <div class="row">
+          <div class="col-6">
+            <label class=" col-form-label">Frascos Inflamantes</label>
+          </div>    
+          <div class="col-6">
+            <input type="text"  class="form-control-plaintext text-black" value="<%= @main_model.num_inf %>" readonly="true">
+          </div>
+        </div>
+      </div>
+      <% end %> 
+
+      <% if @main_model.num_pas.to_i > 0 %>
+      <div class="col-6">
+        <div class="row">
+          <div class="col-6">
+            <label class=" col-form-label">Frascos Pasivador</label>
+          </div>    
+          <div class="col-6">
+            <input type="text"  class="form-control-plaintext text-black" value="<%= @main_model.num_pas %>" readonly="true">
+          </div>
+        </div>
+      </div>
+      <% end %> 
+    </div>
+  </div>
+</div>
+<br>
+
+<div class="row bg-warning">
+ 
+  <div class="col-12">
+    <div class="form-check">
+      <input type="checkbox" name="checkoption" value="2" class="form-check-input"><label class="form-check-label h3">Comprendo que el Número de Correlativos no se pueden modificar.</label>
+    </div>
+  </div>  
+  
+</div>  
+
+ 
+
+<script>
+$('form input[type="checkbox"]').change(function(){
+  var allChecked = !!$('form input[type="checkbox"]:not(:checked)').length;
+  $('.toggle-disabled').prop('disabled', allChecked);
+})
+</script>
+
+<br>
+
+<div class="modal-footer" style="justify-content: center;">
+  <a href="/im_management/rems" class="btn btn-secondary"type="button" >
+    <i class="fa-solid fa-close"></i> Cerrar
+  </a>  
+ 
+  <a href="/im_management/rems/<%= @main_model.id %>/edit" class="btn btn-dark"type="button" >
+    <i class="fa-solid fa-pencil"></i> Cambiar Datos
+  </a>  
+ 
+
+  <%= button_tag(:id=> "button_save", :class => "btn btn btn-primary  toggle-disabled",:disabled =>"true",:'data-method' =>:delete,:'data-confirm' => "Se van a crear los Nº de Muestras Correlativos, ¿Está realmente seguro de Confirmar?") do %>
+  <i class='fa-solid fa-check-double'></i> Confirmar Correlativos
+  <% end %>      
+</div>
+<% end %>
+
+
+<!-- Disable multiple submit -->
+<script type="text/javascript">
+  $('form').on('submit', function() {
+   $(this).find(":submit").prop('disabled', true);
+
+ });; 
+</script>

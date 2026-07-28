@@ -1,0 +1,405 @@
+<!-- Styles -->
+<style>
+#chart_main_dio {
+  width: 100%;
+  height: 550px;
+  max-width: 100%;
+}
+</style>
+
+<!-- Resources -->
+ 
+
+<!-- Chart code -->
+<script>
+am5.ready(function func_main_dio() {
+ 
+// Create root element
+// https://www.amcharts.com/docs/v5/getting-started/#Root_element 
+var root = am5.Root.new("chart_main_dio");
+
+var exporting = am5plugins_exporting.Exporting.new(root, {
+  menu: am5plugins_exporting.ExportingMenu.new(root, {})
+});
+ 
+// Set themes
+// https://www.amcharts.com/docs/v5/concepts/themes/ 
+root.setThemes([
+  am5themes_Animated.new(root)
+]);
+
+// Set Traslattion
+// https://www.amcharts.com/docs/v5/concepts/locales/creating-translations/#Getting_started
+root.locale = {"Jan": "Ene","Apr": "Abr","Aug": "Ago","Sep": "Set","Dec": "Dic"};
+
+// Create chart
+// https://www.amcharts.com/docs/v5/charts/xy-chart/
+var chart = root.container.children.push(am5xy.XYChart.new(root, {
+  panX: true,
+  panY: true,
+  wheelX: "panX",
+  wheelY: "zoomX" 
+}));
+ 
+// Create axes
+// https://www.amcharts.com/docs/v5/charts/xy-chart/axes/
+var xAxis = chart.xAxes.push(am5xy.DateAxis.new(root, {
+  maxDeviation: 0.5,
+  baseInterval: {
+    timeUnit: "day",  // edited by CM
+    count: 1
+  },
+  renderer: am5xy.AxisRendererX.new(root, {}),
+  tooltip: am5.Tooltip.new(root, {})
+}));
+
+var yAxis = chart.yAxes.push(am5xy.ValueAxis.new(root, {
+   maxDeviation:1,
+   numberFormat: "#  '<%= @lab_category_detail.unit_name_amchart %>'",
+   tooltipNumberFormat: "#'%'",  
+  renderer: am5xy.AxisRendererY.new(root, {})
+}));
+
+// Add series
+// https://www.amcharts.com/docs/v5/charts/xy-chart/series/
+
+// INICIO PATRON CONTROL
+var series1 = chart.series.push(am5xy.LineSeries.new(root, {
+  name: "Patrón Control" ,
+  fill: am5.color(0x661aff),
+  stroke: am5.color(0x661aff),
+  xAxis: xAxis,
+  yAxis: yAxis,
+  valueYField: "value",
+  valueXField: "date",
+  legendValueText: "{valueY}",
+  tooltip: am5.Tooltip.new(root, {
+    pointerOrientation: "horizontal",
+    labelText: "Patrón Control = {valueY} <%= @lab_category_detail.unit_name_amchart %>"
+  })
+}));
+
+var data_gases1 = [
+   <% @lab_sub_detail_dio.each do |a| %>               
+   { 
+      date: new Date(<%= a.lab_detail.lab.date_rehearsal.year %>,<%= a.lab_detail.lab.date_rehearsal.month-1 %>,<%= a.lab_detail.lab.date_rehearsal.day %>).getTime(),
+      value: <%= a.name %>
+    },
+    <% end %>
+]   
+
+series1.data.setAll(data_gases1);
+series1.bullets.push(function() {
+    return am5.Bullet.new(root, {
+      locationY: 0,
+      sprite: am5.Circle.new(root, {
+        radius: 3,
+        stroke: root.interfaceColors.get("background"),
+        strokeWidth: 0,
+        fill: series1.get("fill")
+      })
+    });
+});
+// FIN PATRON CONTROL
+
+<% @patron_tendence = PatronTendence.find(params[:lab_category_detail_id])%>
+
+// INICIO LAS
+var series2 = chart.series.push(am5xy.SmoothedXLineSeries.new(root, {
+  name: "Límite de Advertencia Superior (LAS)" ,
+  fill: am5.color(0x095256),
+  stroke: am5.color(0x095256),
+  xAxis: xAxis,
+  yAxis: yAxis,
+  valueYField: "value",
+  valueXField: "date",
+  legendValueText: "{valueY}",
+  tooltip: am5.Tooltip.new(root, {
+    pointerOrientation: "horizontal",
+    labelText: "LAS = {valueY} <%= @lab_category_detail.unit_name_amchart %>"
+  })
+}));
+
+var data_gases2 = [
+   <% @lab_sub_detail_dio.each do |a| %>               
+   { 
+      date: new Date(<%= a.lab_detail.lab.date_rehearsal.year %>,<%= a.lab_detail.lab.date_rehearsal.month-1 %>,<%= a.lab_detail.lab.date_rehearsal.day %>).getTime(),
+      value: <%= @patron_tendence.dio_las %>
+    },
+    <% end %>
+]   
+
+series2.data.setAll(data_gases2);
+series2.bullets.push(function() {
+    return am5.Bullet.new(root, {
+      locationY: 0,
+      sprite: am5.Circle.new(root, {
+        radius: 0,
+        stroke: root.interfaceColors.get("background"),
+        strokeWidth: 0,
+        fill: series2.get("fill")
+      })
+    });
+});
+// FIN LAS
+
+
+// INICIO LAI
+var series3 = chart.series.push(am5xy.SmoothedXLineSeries.new(root, {
+  name: "Límite de Advertencia Inferior (LAI)" ,
+  fill: am5.color(0x095256),
+  stroke: am5.color(0x095256),  
+  xAxis: xAxis,
+  yAxis: yAxis,
+  valueYField: "value",
+  valueXField: "date",
+  legendValueText: "{valueY}",
+  tooltip: am5.Tooltip.new(root, {
+    pointerOrientation: "horizontal",
+    labelText: "LAI = {valueY} <%= @lab_category_detail.unit_name_amchart %>"
+  })
+}));
+
+var data_gases3 = [
+   <% @lab_sub_detail_dio.each do |a| %>               
+   { 
+      date: new Date(<%= a.lab_detail.lab.date_rehearsal.year %>,<%= a.lab_detail.lab.date_rehearsal.month-1 %>,<%= a.lab_detail.lab.date_rehearsal.day %>).getTime(),
+      value: <%= @patron_tendence.dio_lai %>
+    },
+    <% end %>
+]   
+
+series3.data.setAll(data_gases3);
+series3.bullets.push(function() {
+    return am5.Bullet.new(root, {
+      locationY: 0,
+      sprite: am5.Circle.new(root, {
+        radius: 0,
+        stroke: root.interfaceColors.get("background"),
+        strokeWidth: 0,
+        fill: series3.get("fill")
+      })
+    });
+});
+// FIN LAI
+
+// INICIO LC
+var series4 = chart.series.push(am5xy.SmoothedXLineSeries.new(root, {
+  name: "Límite Central (LC)" ,
+  fill: am5.color(0xcc0000),
+  stroke: am5.color(0xcc0000),  
+  xAxis: xAxis,
+  yAxis: yAxis,
+  valueYField: "value",
+  valueXField: "date",
+  legendValueText: "{valueY}",
+  tooltip: am5.Tooltip.new(root, {
+    pointerOrientation: "horizontal",
+    labelText: "LC = {valueY} <%= @lab_category_detail.unit_name_amchart %>"
+  })
+}));
+
+var data_gases4 = [
+   <% @lab_sub_detail_dio.each do |a| %>               
+   { 
+      date: new Date(<%= a.lab_detail.lab.date_rehearsal.year %>,<%= a.lab_detail.lab.date_rehearsal.month-1 %>,<%= a.lab_detail.lab.date_rehearsal.day %>).getTime(),
+      value: <%= @patron_tendence.dio_lc %>
+    },
+    <% end %>
+]   
+
+series4.data.setAll(data_gases4);
+series4.bullets.push(function() {
+    return am5.Bullet.new(root, {
+      locationY: 0,
+      sprite: am5.Circle.new(root, {
+        radius: 0,
+        stroke: root.interfaceColors.get("background"),
+        strokeWidth: 0,
+        fill: series4.get("fill")
+      })
+    });
+});
+// FIN LC
+
+// INICIO LCS
+var series5 = chart.series.push(am5xy.SmoothedXLineSeries.new(root, {
+  name: "Límite de Control Superior (LCS)" ,
+  fill: am5.color(0x3385ff),
+  stroke: am5.color(0x3385ff),  
+  xAxis: xAxis,
+  yAxis: yAxis,
+  valueYField: "value",
+  valueXField: "date",
+  legendValueText: "{valueY}",
+  tooltip: am5.Tooltip.new(root, {
+    pointerOrientation: "horizontal",
+    labelText: "LCS = {valueY} <%= @lab_category_detail.unit_name_amchart %>"
+  })
+}));
+
+var data_gases5 = [
+   <% @lab_sub_detail_dio.each do |a| %>               
+   { 
+      date: new Date(<%= a.lab_detail.lab.date_rehearsal.year %>,<%= a.lab_detail.lab.date_rehearsal.month-1 %>,<%= a.lab_detail.lab.date_rehearsal.day %>).getTime(),
+      value: <%= @patron_tendence.dio_lcs %>
+    },
+    <% end %>
+]   
+
+series5.data.setAll(data_gases5);
+series5.bullets.push(function() {
+    return am5.Bullet.new(root, {
+      locationY: 0,
+      sprite: am5.Circle.new(root, {
+        radius: 0,
+        stroke: root.interfaceColors.get("background"),
+        strokeWidth: 0,
+        fill: series5.get("fill")
+      })
+    });
+});
+// FIN LCS
+
+
+// INICIO LCI
+var series6 = chart.series.push(am5xy.SmoothedXLineSeries.new(root, {
+  name: "Límite de Control Inferior (LCI)" ,
+  fill: am5.color(0x3385ff),
+  stroke: am5.color(0x3385ff),  
+  xAxis: xAxis,
+  yAxis: yAxis,
+  valueYField: "value",
+  valueXField: "date",
+  legendValueText: "{valueY}",
+  tooltip: am5.Tooltip.new(root, {
+    pointerOrientation: "horizontal",
+    labelText: "LCI = {valueY} <%= @lab_category_detail.unit_name_amchart %>"
+  })
+}));
+
+var data_gases6 = [
+   <% @lab_sub_detail_dio.each do |a| %>               
+   { 
+      date: new Date(<%= a.lab_detail.lab.date_rehearsal.year %>,<%= a.lab_detail.lab.date_rehearsal.month-1 %>,<%= a.lab_detail.lab.date_rehearsal.day %>).getTime(),
+      value: <%= @patron_tendence.dio_lci %>
+    },
+    <% end %>
+]   
+
+series6.data.setAll(data_gases6);
+series6.bullets.push(function() {
+    return am5.Bullet.new(root, {
+      locationY: 0,
+      sprite: am5.Circle.new(root, {
+        radius: 0,
+        stroke: root.interfaceColors.get("background"),
+        strokeWidth: 0,
+        fill: series5.get("fill")
+      })
+    });
+});
+// FIN LCS
+
+series1.strokes.template.setAll({
+  strokeWidth: 2,
+  strokeDasharray: [10,2]
+}); 
+
+series2.strokes.template.setAll({
+  strokeWidth: 3 
+});
+
+series3.strokes.template.setAll({
+  strokeWidth: 3 
+});
+
+series4.strokes.template.setAll({
+  strokeWidth: 4 
+});
+
+
+series5.strokes.template.setAll({
+  strokeWidth: 3,
+  strokeDasharray: [10,5]
+}); 
+
+series6.strokes.template.setAll({
+  strokeWidth: 3,
+  strokeDasharray: [10,5]
+}); 
+
+// Add cursor
+// https://www.amcharts.com/docs/v5/charts/xy-chart/cursor/
+var cursor = chart.set("cursor", am5xy.XYCursor.new(root, {
+  behavior: "none"
+}));
+cursor.lineY.set("visible", false);
+
+// Add scrollbar
+// https://www.amcharts.com/docs/v5/charts/xy-chart/scrollbars/
+chart.set("scrollbarX", am5.Scrollbar.new(root, {
+  orientation: "horizontal"
+}));
+
+chart.set("scrollbarY", am5.Scrollbar.new(root, {
+  orientation: "vertical"
+}));
+
+// Add legend
+// https://www.amcharts.com/docs/v5/charts/xy-chart/legend-xy-series/
+var legend = chart.rightAxesContainer.children.push(am5.Legend.new(root, {
+  width: 270,
+  paddingLeft: 3,
+  height: am5.percent(100)
+}));
+
+// When legend item container is hovered, dim all the series except the hovered one
+legend.itemContainers.template.events.on("pointerover", function(e) {
+  var itemContainer = e.target;
+
+  // As series list is data of a legend, dataContext is series
+  var series = itemContainer.dataItem.dataContext;
+
+  chart.series.each(function(chartSeries) {
+    if (chartSeries != series) {
+      chartSeries.strokes.template.setAll({
+        strokeOpacity: 0.15,
+        stroke: am5.color(0x00000)
+      });
+    } else {
+      chartSeries.strokes.template.setAll({
+        strokeWidth: 3
+      });
+    }
+  })
+})
+
+// When legend item container is unhovered, make all series as they are
+legend.itemContainers.template.events.on("pointerout", function(e) {
+  var itemContainer = e.target;
+  var series = itemContainer.dataItem.dataContext;
+
+  chart.series.each(function(chartSeries) {
+    chartSeries.strokes.template.setAll({
+      strokeOpacity: 1,
+      strokeWidth: 1,
+      stroke: chartSeries.get("fill")
+    });
+  });
+})
+
+legend.itemContainers.template.set("width", am5.p100);
+legend.valueLabels.template.setAll({
+  width: am5.p100,
+  textAlign: "right"
+});
+
+// It's is important to set legend data after all the events are set on template, otherwise events won't be copied
+legend.data.setAll(chart.series.values);
+
+}); // end am5.ready()
+</script>
+
+<!-- HTML -->
+<div id="chart_main_dio"  class="bg-white"></div>

@@ -1,0 +1,111 @@
+<div id="main_logo">
+  <%= render partial: "im_management/rem_reports/partials/report_logo_main", :locals => {:rem_report_detail => @rem_report_detail} %> 
+</div>
+
+<div id="main_info">
+  <%= render partial: "im_management/rem_reports/partials/report_main_info", :locals => {:rem_report_detail => @rem_report_detail} %> 
+</div>
+
+<div id="main_content" style="font-size: 10px;">
+  <div><b style="font-size: 12px;" >RESULTADOS DE ENSAYOS</b></div>
+  <% if rem_report_detail.azu_display.to_i == 1 %>
+  <table class="table table-sm border border-dark">
+	<thead>
+	  <tr class="text-center"style="background-color: #E8E8E8">
+	    <td colspan="3" class="border border-dark"><b class="text-center" style="font-size: 14px;">AZUFRE 1275B</b></td>	
+	  </tr>
+	  <tr class="text-center border border-dark">
+	    <th class="border border-dark">ITEM</th>
+	    <th class="border border-dark">NORMA</th>
+	    <th class="border border-dark">RESULTADO</th>
+	  </tr>
+	</thead>
+    <tbody>
+	  <tr class="text-center border border-dark">
+	    <td class="border border-dark">1</td>
+	    <td class="border border-dark">ASTM 1275 - Cu<sup>(A)</sup></td>
+	    <td class="border border-dark"><%= rem_report_detail.azu_val %></td>
+	  </tr>	 
+	  <tr class="text-center border border-dark">
+	    <td class="border border-dark">2</td>
+	    <td class="border border-dark">ASTM D130</td>
+	    <td class="border border-dark"><%= rem_report_detail.azu2_val %></td>
+	  </tr>	  	   
+    </tbody>
+  </table>
+  <% end %>
+
+  <% if rem_report_detail.azu48_display.to_i == 1 %>
+  <table class="table table-sm border border-dark">
+	<thead>
+	  <tr class="text-center"style="background-color: #E8E8E8">
+	    <td colspan="3" class="border border-dark"><b class="text-center" style="font-size: 14px;">AZUFRE 62535 (48 Horas)</b></td>	
+	  </tr>
+	  <tr class="text-center border border-dark">
+	    <th class="border border-dark">ITEM</th>
+	    <th class="border border-dark">NORMA</th>
+	    <th class="border border-dark">RESULTADO</th>
+	  </tr>
+	</thead>
+    <tbody>
+	  <tr class="text-center border border-dark">
+	    <td class="border border-dark">1</td>
+	    <td class="border border-dark">IEC 62535</td>
+	    <td class="border border-dark"><%= rem_report_detail.azu48_val %></td>
+	  </tr>	 
+	  <tr class="text-center border border-dark">
+	    <td class="border border-dark">2</td>
+	    <td class="border border-dark">ASTM D130</td>
+	    <td class="border border-dark"><%= rem_report_detail.azu482_val %></td>
+	  </tr>	  	   
+    </tbody>
+  </table>
+  <% end %>
+
+  <% if rem_report_detail.azu72_display.to_i == 1 %>
+  <table class="table table-sm border border-dark">
+	<thead>
+	  <tr class="text-center"style="background-color: #E8E8E8">
+	    <td colspan="3" class="border border-dark"><b class="text-center" style="font-size: 14px;">AZUFRE 62535 (72 Horas)</b></td>	
+	  </tr>
+	  <tr class="text-center border border-dark">
+	    <th class="border border-dark">ITEM</th>
+	    <th class="border border-dark">NORMA</th>
+	    <th class="border border-dark">RESULTADO</th>
+	  </tr>
+	</thead>
+    <tbody>
+	  <tr class="text-center border border-dark">
+	    <td class="border border-dark">1</td>
+	    <td class="border border-dark">IEC 62535</td>
+	    <td class="border border-dark"><%= rem_report_detail.azu72_val %></td>
+	  </tr>	 
+    </tbody>
+  </table>
+  <% end %>
+
+
+(A)Acreditado<br>
+<small>
+<i>Esta prueba está acreditada bajo la acreditación del laboratorio ISO/IEC 17025 emitida por la Junta Nacional de Acreditación ANSI-ASQ. Consulte el certificado y el alcance de la acreditación AT-2596.<br>
+This test is accredited under the laboratory’s ISO/IEC 17025 accreditation issued by the ANSI-ASQ National Accreditation Board. Refer to certificate and scope of accreditation AT-2596.</i></small>
+
+  <br><br>
+  <table class="table-sm border border-dark" style="width:500px">
+    <tbody>
+	  <tr class="border border-dark">	
+	    <td class="border border-dark">Fecha de Análisis</td>
+		<td class="border border-dark"><%= rem_report_detail.str_azu_date rescue "-" %></td>
+	  </tr>	 
+	</tbody>	
+  </table>
+
+</div>
+
+
+ <br><br><br><br><br> 
+
+<div id="main_signature">
+  <%= render partial: "im_management/rem_reports/partials/report_main_signature", :locals => {:rem_report_detail => @rem_report_detail} %>
+</div>
+ 

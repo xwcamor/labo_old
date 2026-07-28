@@ -1,0 +1,111 @@
+<%= flash_messages %>
+ 
+<table id="data-table-buttons-filter" class="table table-hover align-middle">
+  <thead>
+    <tr valign="middle" align="center" class="text-center">
+      <th>Fecha </th>
+      <th>Tipo</th>
+      <% @lab_category_sub_details.each do |label| %>
+      <th><%= simple_format(label.name) %></th>
+      <% end %>
+      <th>Creado Por</th> 
+      <th>Estado</th> 
+      <th data-orderable="false" class="sorting_disabled">Acciones</th>   
+    </tr>
+    <tr valign="middle" align="center" class="filter_row">
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <% @lab_category_sub_details.each do |label| %>
+      <th>Buscar</th>
+      <% end %>      
+      <th>Buscar</th>      
+      <th>Buscar</th>    
+      <td></td> 
+    </tr>    
+  </thead>
+  <tbody>
+  <% @list_array.each do |array|%>
+    <tr class="main_info text-black text-center  border border-dark" valign="middle">
+      <td data-sort='<%= array.str_date_rehearsal_table %>'> 
+         <%= array.str_date_rehearsal %>
+      </td> 
+      <td> </td>
+      <% @lab_category_sub_details.each do |label| %>
+      <td> </td>
+      <% end %>   
+      <td><%= array.user.str_complete_name %></td>
+      <td><%= array.str_state %></td> 
+      <td data-orderable="false" class="sorting_disabled">
+        <div class="btn-group">
+         
+          <% if User.authentication(session[:user_id],35) %>
+          <a href="<%= @main_url %>/<%= array.id %>" class="btn btn-xs bg-success text-white" type="button" title="Ver" ><i class='fa fa-eye text-white'></i>    </a>
+          <% end %>
+          
+        <% if array.state != 0 %>
+          <% if User.authentication(session[:user_id],36) %>
+          <a href="<%= @main_url %>/<%= array.id %>/edit" class="btn btn-xs bg-warning text-white" type="button" title="Editar" ><i class='fa fa-trash text-white'></i> </a>
+          <% end %> 
+
+          <% if User.authentication(session[:user_id],37) %>
+          <a href="<%= @main_url %>/<%= array.id %>/delete" class="btn btn-xs bg-danger text-white" type="button" title="Eliminar" ><i class='fa fa-trash text-white'></i> </a>
+          <% end %> 
+        <% end %>
+ 
+        </div>    
+    </tr>
+    
+    <% array.lab_details.where("deleted=0").each do |lab_detail| %>
+    <tr class="sub_info text-black text-center bg-gray" valign="middle">
+      <td data-sort='<%= array.str_date_rehearsal_table %>'>
+        <div style="display: none;"><%= array.str_date_rehearsal %></div>
+      </td>
+      <td class="border border-dark">
+        <%= lab_detail.lab_detail_type.name %>
+      </td>
+
+      <% @lab_sub_details = LabSubDetail.joins(:lab_category_sub_detail).where("lab_category_sub_details.deleted=0 AND lab_sub_details.deleted=0 AND lab_detail_id = ?",lab_detail.id ).order("lab_category_sub_details.num_pos")%>
+      <% @lab_sub_details.each do |sub_detail|%>
+      <td class="border border-dark">
+        <% @html_tag = sub_detail.lab_category_sub_detail.lab_category_sub_detail_type_id %>
+        <!-- HTML TAGS: INPUT =1,2   SELECT: 3     DATE: 4 -->
+        <% if @html_tag.to_i == 1 or @html_tag.to_i == 2 %>
+          <%= sub_detail.name %>
+        <% elsif @html_tag.to_i == 3 %>
+          <% @option = LabCategorySubDetailOption.find(sub_detail.name) rescue "" %>
+          <%= @option.name rescue ""  %>
+        <% end %>
+          
+      </td>
+      <% end %>
+ 
+          
+      <td class="border border-dark"><%= lab_detail.user.str_complete_name %></td>
+      <td></td>           
+      <td data-orderable="false" class="sorting_disabled"></td>        
+    </tr>
+    <% end %>
+
+  <% end %>
+
+
+  </tbody>
+</table>
+
+<script>
+$(document).ready(function() {
+  $('tr.sub_info').hide();
+
+  $('tr.main_info').click(function() {
+    $(this).find('span').text(function(_, value) {
+      return value == '-' ? '+' : '-'
+    });
+    
+    $(this).nextUntil('tr.main_info').slideToggle(100, function() {});
+  });
+});
+</script>
+
+
+<!-- Bloquear registros cuya fecha sea menor a la fecha actual para que no creen registros en fechas incorrectas -->
+<%= @auto_block = Lab.where("date_rehearsal > Date.today").to_sql %>

@@ -1,0 +1,49 @@
+<% title "Auditoría" %>
+
+<div class="content__wrap">
+  <div class="border border-dark bg-white">
+    <div class="accordion-header">
+      <button class="accordion-buttona bg-dark text-white" type="button" data-bs-toggle="collapse" data-bs-target="#job1" aria-expanded="false"><i class='fa fa-filter'></i> Filtros de Búsqueda y Exportación
+      </button>
+  
+      <a href="/audit_management/audits" class="btn btn-xs bg-warning text-white text-center" title="Limpiar">
+        <i class='fa fa-broom'></i> Limpiar Filtros de Búsqueda
+      </a> 
+
+    </div>
+    <div id="job1" class="accordion-collapse collapse <% if params[:_usec] %>show<% end %>">
+      <div class="accordion-body">
+        <%= render partial: "audit_management/audits/partials/search_filters" %>
+      </div>
+    </div>
+    <br>
+  </div>
+
+  <div class="border border-dark bg-white mt-2">  
+    <div class="accordion-header">
+      <button class="accordion-buttona bg-dark text-white" type="button" data-bs-toggle="collapse" data-bs-target="#job2" aria-expanded="true"><i class='fa fa-table'></i> Resultados de la Búsqueda ( Total:  <b class="counter-count2"><%= @export_results_count %></b> )
+      </button>
+
+      <% if @search_user.present?  %>
+      <%= link_to "<i class='fa fa-download'></i> Descargar Datos en Formato Excel".html_safe,{:action => "index" ,:format=>"xls", search_user:  params[:search_user] , search_parameters:  params[:search_parameters] , search_date_ini:  params[:search_date_ini] , search_date_end:  params[:search_date_end], :page => params[:page] } ,{class: "btn btn-xs btn-success text-white", title: "Exportar Excel"} %>
+      <% else %>
+      <%= link_to "<i class='fa fa-download'></i> Descargar Datos en Formato Excel".html_safe,{ :format=>"xls" ,:page => params[:page] } ,{class: "btn btn-xs btn-success text-white", title: "Exportar Excel"}   %>
+      <% end %>   
+
+    </div>
+    <div id="job2" class="accordion-collapse collapse show">
+      <div class="accordion-body">
+        <div class="table-responsive">
+          <div id="table_ajax">
+            <%= render partial: "audit_management/audits/partials/search_results" %>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+  </div>
+</div>
+
+<!-- START script--> 
+<%= render :partial =>"layouts/form_select2" %>
+<!-- END script-->

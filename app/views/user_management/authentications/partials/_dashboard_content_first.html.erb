@@ -1,0 +1,103 @@
+<div class="row"> 
+  <div class="col-xl-3 pb-1">
+    <a href="/im_management/rems?num_os=1" style="text-decoration:none" >
+      <div class="card  text-black mb-1 mb-xl-1 border border-dark">
+        <div class="p-3 text-center"> 
+          <span class="display-5 counter-count"><%= @rem_num_os_correlative_confirmed.first.count_num_os %></span>
+          <p><i class="fa-regular fa-triangle-exclamation"></i> Órdenes de Servicio</p>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="col-xl-3 pb-1">
+    <a href="/im_management/rems?num_correlative=1" style="text-decoration:none" >
+      <div class="card text-black mb-1 mb-xl-1 border border-dark">
+        <div class="p-3 text-center">
+          <span class="display-5 counter-count"><%= @rem_num_os_correlative_confirmed.first.count_correlative_confirmed %></span>
+          <p><i class="fa-regular fa-triangle-exclamation"></i> Confirmar Nº de Correlativos</p>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="col-xl-3 pb-1">
+    <a href="/im_management/rems?num_serie=1" style="text-decoration:none" >
+      <div class="card text-black mb-1 mb-xl-1 border border-dark">
+        <div class="p-3 text-center">
+          <span class="display-5 counter-count"><%= @rem_correlative_pending_tr_tk_va.first.count_pending_tr %></span>
+          <p><i class="fa-regular fa-triangle-exclamation"></i> Nº Serie de Transformadores</p>
+        </div>
+      </div>
+    </a>   
+  </div>
+
+  <div class="col-xl-3 pb-1">
+    <a href="/im_management/rems?num_task=1" style="text-decoration:none" >
+      <div class="card text-black mb-1 mb-xl-1 border border-dark">
+        <div class="p-3 text-center">
+          <span class="display-5 counter-count"><%= @rem_correlative_pending_tr_tk_va.first.count_pending_tk %></span>
+          <p><i class="fa-regular fa-triangle-exclamation"></i> Pruebas a Realizar</p>
+        </div>
+      </div>
+    </a> 
+  </div>
+</div>  
+
+<div class="row"> 
+  <div class="col-xl-3 pb-1">
+    <a href="/im_management/rems?num_test=1" style="text-decoration:none" >
+      <div class="card text-black mb-1 mb-xl-1 border border-dark">
+        <div class="p-3 text-center">
+          <span class="display-5 counter-count"><%= @rem_correlative_pending_tr_tk_va.first.count_pending_va %></span>
+          <p><i class="fa-regular fa-triangle-exclamation"></i> Resultado de Muestras</p>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="col-xl-3 pb-1">
+    <%# @count_task = RemCorrelative.joins(:rem).where("rems.deleted=0 AND rem_correlatives.deleted=0 AND rem_correlatives.is_urgent = 1 AND rem_correlatives.pending_va = 1")%>
+    <a href="/im_management/rems?num_priority=1" style="text-decoration:none" >
+      <div class="card text-black mb-1 mb-xl-1 border border-dark">
+        <div class="p-3 text-center">
+          <span class="display-5 counter-countx">
+
+            <%#= @count_task.size %>
+            <% if @days_in_red_count.present? && @days_in_red_count > 0 %>
+              <span class="badge bg-danger" role="alert">
+                Vencidos: <strong><%= @days_in_red_count %></strong>
+              </span>
+            <% end %>              
+
+            </span>
+          <p><i class="fa-regular fa-triangle-exclamation"></i> Alta Prioridad de Muestreo </p>
+        </div>
+      </div>
+    </a> 
+  </div>
+
+  <div class="col-xl-3 pb-1">
+    <a href="/im_management/rems?num_report_pending=1" style="text-decoration:none" >
+      <div class="card text-black mb-1 mb-xl-1 border-dark">
+        <div class="p-3 text-center">
+          <span class="display-5 counter-count"><%= @pending_report.first.count_report_pendings %></span>
+          <p><i class="fa-regular fa-triangle-exclamation"></i> Pendiente de Reporte</p>
+        </div>
+      </div>
+    </a>   
+  </div>
+
+  <div class="col-xl-3 pb-1">
+    <a href="/im_management/rems?num_report_state=1" style="text-decoration:none" >
+      <div class="card text-black mb-1 mb-xl-1 border border-dark">
+        <div class="p-3 text-center">
+          <span class="display-5 counter-count"><%= @pending_report_state.first.count_report_pending_states %></span>
+          <p><i class="fa-regular fa-triangle-exclamation"></i> Reportes sin Bloquear</p>
+        </div>
+      </div>
+    </a>  
+  </div>
+
+</div>  
+

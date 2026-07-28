@@ -1,0 +1,23 @@
+<!-- Begin form -->
+<%= form_for [ :im_management, @main_model ], method: :delete do |f| %> 
+<h1 class="text-center text-red"><b><i class="fa fa-info-circle"></i> Aviso Importante!</b></h1>
+<hr>
+<div class="note note-danger note-with-start-icon mb-2">
+  <div class="note-content text-start text-white">
+    <p><h2 class="modal-title">Eliminar: <%= @main_model.name.upcase %> </h2></p>
+    <p><h2>Se eliminará el registro.</h2></p>
+    <p><h2>¿Está realmente seguro?</h2></p>
+  </div>
+</div>
+<!-- Begin Footer -->
+<div class="modal-footer">
+  <a href="/im_management/transformer_points" class="btn btn-secondary"type="button" >
+    <i class="fa-solid fa-close"></i> Cerrar
+  </a>
+  <%= button_tag(:id=> "button_save", :class => "btn btn btn-danger",:'data-method' =>:delete,:'data-confirm' => "Se eliminará el registro, ¿Está realmente seguro de eliminar?") do %>
+  <i class='fa-solid fa-trash-can'></i> Eliminar
+  <% end %>       
+</div>
+<!-- End Footer -->
+<% end %> 
+<!-- End Form -->

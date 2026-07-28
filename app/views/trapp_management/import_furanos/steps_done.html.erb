@@ -1,0 +1,22 @@
+<% title "Completado" %>
+<%= links 'Completado' %> 
+
+<!-- Modal View -->
+<div class="modal" id="modal-form" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog modal-fullscreen">
+    <div class="modal-content ">
+      <div class="modal-header">
+        <h5 class="modal-title"><b class="text-primary"> Importar Furanos al TR APP</b> <br>Paso 4: Completado</h5>
+        <a href="/user_management/authentications" class="btn-close" type="button" ></a>
+      </div>
+      <div class="modal-body text-black">
+        <%= render partial: "trapp_management/import_furanos/partials/form_steps_done" %> 
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- START Popup View-->
+ <%= render partial: "layouts/popup_view" %> 
+<!-- END Popup View-->

@@ -1,0 +1,161 @@
+<!-- Begin Alert -->
+<%= flash_messages %>
+<!-- End Alert -->
+<!-- Begin Table -->
+<table id="data-table-buttons-filter" class="table  table-bordered  table-sm ">
+  <thead>
+    <tr class="text-center">
+      <th>Fecha de Recepción</th>
+      <th>Muestra <br> Extraida por</th>
+      <th>Nº Orden <br> de Servicio</th>
+      <th>Cliente</th>
+      <th class="verticalh" width="1%" >Botella para FQ</th>
+      <th class="verticalh" width="1%">Jeringa</th>
+      <th class="verticalh" width="1%">Frascos PCB</th>
+      <th class="verticalh" width="1%">Frascos Furanos</th>
+      <th class="verticalh" width="1%">Frascos Azufre</th>
+      <th class="verticalh" width="1%">Grado de <br> Polimerización</th>
+      <th class="verticalh" width="1%">Frascos Viscocidad</th>
+      <th class="verticalh" width="1%">Frascos Partículas</th>            
+      <th class="verticalh" width="1%">Frascos Metales</th>            
+      <th class="verticalh" width="1%">Frascos Inhibidor</th>     
+      <th class="verticalh" width="1%">Frascos DBDS</th>            
+      <th class="verticalh" width="1%">Frascos Sedimentos</th>      
+      <th class="verticalh" width="1%">Frascos Fluidez</th>     
+      <th class="verticalh" width="1%">Frascos Inflamante</th>            
+      <th class="verticalh" width="1%">Frascos Pasivador</th>                 
+      <th>Envase Adecuado</th>
+      <th>Volumen Adecuado</th>
+      <th>Datos Completos</th>
+      <th>Observaciones</th>
+      <th>Personal de Laboratorio que autoriza el ingreso de la muestra</th>
+      <th>Total de Envases</th>
+      <th>Total de Muestras Generadas</th>
+      <th>Muestras Generadas</th>
+      <th>Nº Series Asignados</th>
+      <th>Pruebas Asignadas</th>
+      <th>Valores Asignados</th>      
+      <th>Prioridad</th>     
+      <th data-orderable="false" class="sorting_disabled">Acciones</th>             
+    </tr>
+    <tr  class="text-center filter_row">
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>     
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>         
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>               
+      <th>Buscar</th>  
+      <td></td>
+    </tr>      
+  </thead>
+  <tbody>
+  <% @list_array.each do |array| %>
+    <tr class="text-black text-center" valign="middle">
+      <td data-sort='<%= array.str_date_received_table %>' ><%= array.str_date_received  %></td>
+      <td><%= array.sampler.name %></td>
+      <td>
+        <% if array.num_os.to_s == "" or array.num_os.blank? %>
+          <span class="badge bg-danger" title="Pendiente">Pendiente</span>
+        <% else %>
+          <%= array.num_os %>
+        <% end %>
+      </td>
+      <td><%= array.customer.name rescue "" %></td>
+      <td width="1%"><%= array.num_fiq.to_i %></td>
+      <td width="1%"><%= array.num_cro.to_i %></td>
+      <td width="1%"><%= array.num_pcb.to_i %></td>
+      <td width="1%"><%= array.num_fur.to_i %></td>
+      <td width="1%"><%= array.num_azu.to_i %></td>
+      <td width="1%"><%= array.num_pol.to_i %></td>
+      <td width="1%"><%= array.num_vis.to_i %></td>
+      <td width="1%"><%= array.num_par.to_i %></td>
+      <td width="1%"><%= array.num_met.to_i %></td>
+      <td width="1%"><%= array.num_inh.to_i %></td>
+      <td width="1%"><%= array.num_dbd.to_i %></td>
+      <td width="1%"><%= array.num_sed.to_i %></td>   
+      <td width="1%"><%= array.num_flu.to_i %></td>
+      <td width="1%"><%= array.num_inf.to_i %></td>
+      <td width="1%"><%= array.num_pas.to_i %></td>           
+      <td><%= array.str_ea_val_icon %><p style="display: none"><%= array.str_ea_val_icon_text %></p></td>
+      <td><%= array.str_va_val_icon %><p style="display: none"><%= array.str_va_val_icon_text %></p></td>
+      <td><%= array.str_tc_val_icon %><p style="display: none"><%= array.str_tc_val_icon_text %></p></td>
+      <td><%= array.observation %></td>
+      <td><%= array.rem_user_signature.name %></td>
+      <td><%= array.qty_num_pack %></td>
+      <td><%= array.qty_num_test %></td> 
+      <td><%= array.str_correlative_icon %><p style="display: none"><%= array.str_correlative_icon_text %></p></td>
+
+      <td>
+        <% if array.correlative_confirmed.to_i == 1 %>
+          <%= array.str_tr_icon %><p style="display: none"><%= array.str_tr_icon_text %></p>
+        <% else %>
+          <%= array.str_correlative_icon %><p style="display: none"><%= array.str_correlative_icon_text %></p>
+        <% end %>
+      </td>
+
+      <td>
+        <% if array.correlative_confirmed.to_i == 1 %>
+          <%= array.str_tk_icon %><p style="display: none"><%= array.str_tk_icon_text %></p>
+        <% else %>
+          <%= array.str_correlative_icon %><p style="display: none"><%= array.str_correlative_icon_text %></p>          
+        <% end %>
+      </td>
+
+      <td>
+        <% if array.correlative_confirmed.to_i == 1 %>
+          <%= array.str_va_icon %><p style="display: none"><%= array.str_va_icon_text %></p>
+        <% else %>
+          <%= array.str_correlative_icon %><p style="display: none"><%= array.str_correlative_icon_text %></p>          
+        <% end %>
+      </td> 
+
+      <td><% if array.is_urgent.to_i == 0 %><span class="badge bg-dark">Normal</span><% else %><span class="badge bg-danger">Urgente</span><% end %></td>  
+
+      <td data-orderable="false" class="sorting_disabled">
+        
+          <div class="btn-group">
+            <% if User.authentication(session[:user_id],42) %>   
+              <a href="/im_management/rems/<%= array.id %>" class="btn btn-xs bg-success text-white" type="button" title="Ver" ><i class='fa fa-eye text-white'></i>   </a>
+            <% end %>
+
+            <% if User.authentication(session[:user_id],43) %> 
+              <a href="/im_management/rems/<%= array.id %>/edit" class="btn btn-xs bg-warning text-white" type="button" title="Editar" ><i class='fa fa-pencil text-white'></i>   </a>
+            <% end %>  
+
+            <% if User.authentication(session[:user_id],44) %>
+              <a href="/im_management/rems/<%= array.id %>/delete" class="btn btn-xs bg-danger  text-white" type="button" title="Eliminar" ><i class='fa fa-trash text-white'></i>   </a>
+            <% end %>  
+            
+          </div>
+        
+      </td>        
+    </tr>
+  <% end %>                  
+  </tbody>
+</table>
+  

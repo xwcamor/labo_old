@@ -1,0 +1,47 @@
+<% @main_url = "/conditions_management/cromas/" + @main_model.id.to_s %>
+
+<%= form_for @main_model, :url => @main_url ,:html=>{:class=>"needs-validation",:autocomplete =>"off",'data-parsley-validate'=>"true"}, method: :patch do |f| %> 
+   
+  <% if params[:hid_display].to_i == 1 %>
+  <%= render partial: "conditions_management/cromas/partials/hid_conditions" %> 
+  <% end %>
+
+  <% if params[:oxi_display].to_i == 1 %>
+  <%= render partial: "conditions_management/cromas/partials/oxi_conditions" %> 
+  <% end %>
+
+  <% if params[:nit_display].to_i == 1 %>
+  <%= render partial: "conditions_management/cromas/partials/nit_conditions" %> 
+  <% end %>
+
+  <% if params[:met_display].to_i == 1 %>
+  <%= render partial: "conditions_management/cromas/partials/met_conditions" %> 
+  <% end %>
+
+  <% if params[:mon_display].to_i == 1 %>
+  <%= render partial: "conditions_management/cromas/partials/mon_conditions" %> 
+  <% end %>
+
+  <% if params[:dio_display].to_i == 1 %>
+  <%= render partial: "conditions_management/cromas/partials/dio_conditions" %> 
+  <% end %>
+
+  <% if params[:eti_display].to_i == 1 %>
+  <%= render partial: "conditions_management/cromas/partials/eti_conditions" %> 
+  <% end %>
+
+  <% if params[:eta_display].to_i == 1 %>
+  <%= render partial: "conditions_management/cromas/partials/eta_conditions" %> 
+  <% end %>
+
+  <% if params[:ace_display].to_i == 1 %>
+  <%= render partial: "conditions_management/cromas/partials/ace_conditions" %> 
+  <% end %>  
+ 
+<% end %> 
+
+
+<script>
+  $('.radiogroup').on('change', function() { $('#save_value').val( this.value ); });
+  $('input[type=radio]').on('change', function() { $(this).closest("form").submit(); });
+</script>

@@ -1,0 +1,215 @@
+<% @total_fiq = @aci_error.to_i + @f25_error.to_i + @f90_error.to_i + @f100_error.to_i + @rig_error.to_i + @rigep_error.to_i + @ten_error.to_i + @agu_error.to_i + @col_error.to_i    %>
+ 
+<% if @aci_error.to_i == 1 %><% @par1 = "número ácido (acidez)"%><% end %>
+<% if @f25_error.to_i == 1 %><% @par2 = "factor de potencia 25º"%><% end %>
+<% if @f90_error.to_i == 1 %><% @par3 = "factor de potencia 90º"%><% end %>
+<% if @f100_error.to_i == 1 %><% @par4 = "factor de potencia 100º"%><% end %>
+<% if @rig_error.to_i == 1 %><% @par5 = "rigidez dieléctrica"%><% end %>
+<% if @rigep_error.to_i == 1 %><% @par6 = "rigidez dieléctrica electrodos planos"%><% end %>
+<% if @ten_error.to_i == 1 %><% @par7 = "tensión interfacial"%><% end %>
+<% if @agu_error.to_i == 1 %><% @par8 = "contenido de agua"%><% end %>
+<% if @col_error.to_i == 1 %><% @par9 = "color"%><% end %>
+ 
+				
+
+<%#  TIPO DE TRANSFORMADOR
+     potencia = 1 
+     distri= 2 
+     horno = 3
+     corriente = 4
+     voltaje = 5
+     instrumento = 6
+     bushing = 7
+     cables = 8
+     interruptor = 9
+     conmutador = 10
+     reactor = 11
+     termovacio = 12
+     transformador = 13
+     rectificador = 14
+     trafomix = 15
+     NULO = 16
+     AUTOTRANSFORMADOR = 17
+     Electrobomba = 18
+     Magneto = 19
+     Intercambiador = 20
+%>
+
+<%# INICIO ACEITE MINERAL %>   
+<% if @aceite == 1 %>
+  <%# INICIO TIPO: POTENCIA-DISTRIBUCION-HORNO %>  
+  <% if @tipo < 12 or @tipo == 13 %>
+    <%# INICIO MINERAL todo ok %>
+    <% if @total_fiq == 0 %>
+• Los resultados obtenidos de las pruebas de <% if @aci_error.to_i == 0 && @rem_report_detail.aci_display.to_i == 1 %>número ácido (acidez), <% end %><% if @f25_error.to_i == 0 && @rem_report_detail.f25_display.to_i == 1 %>factor de potencia 25º, <% end %><% if @f90_error.to_i == 0 && @rem_report_detail.f90_display.to_i == 1 %>factor de potencia 90º, <% end %><% if @f100_error.to_i == 0 && @rem_report_detail.f100_display.to_i == 1 %>factor de potencia 100º, <% end %><% if @rig_error.to_i == 0 && @rem_report_detail.rig_display.to_i == 1 %>rigidez dieléctrica, <% end %><% if @rigep_error.to_i == 0 && @rem_report_detail.rigep_display.to_i == 1 %>rigidez dieléctrica electrodos planos, <% end %><% if @ten_error.to_i == 0 && @rem_report_detail.ten_display.to_i == 1 %>tensión interfacial, <% end %><% if @agu_error.to_i == 0 && @rem_report_detail.agu_display.to_i == 1 %>contenido de agua, <% end %> están dentro de los valores sugeridos por la Norma IEEE C57.106-2015.
+    <% end %>
+    <%# FIN MINERAL todo ok %>
+
+    <%# INICIO MINERAL 1 gas mal%>
+    <% if @total_fiq == 1 %>
+• Los resultados obtenidos de las pruebas de <% if @aci_error.to_i == 0 && @rem_report_detail.aci_display.to_i == 1 %>número ácido (acidez), <% end %><% if @f25_error.to_i == 0 && @rem_report_detail.f25_display.to_i == 1 %>factor de potencia 25º, <% end %><% if @f90_error.to_i == 0 && @rem_report_detail.f90_display.to_i == 1 %>factor de potencia 90º, <% end %><% if @f100_error.to_i == 0 && @rem_report_detail.f100_display.to_i == 1 %>factor de potencia 100º, <% end %><% if @rig_error.to_i == 0 && @rem_report_detail.rig_display.to_i == 1 %>rigidez dieléctrica, <% end %><% if @rigep_error.to_i == 0 && @rem_report_detail.rigep_display.to_i == 1 %>rigidez dieléctrica electrodos planos, <% end %><% if @ten_error.to_i == 0 && @rem_report_detail.ten_display.to_i == 1 %>tensión interfacial, <% end %><% if @agu_error.to_i == 0 && @rem_report_detail.agu_display.to_i == 1 %>contenido de agua<% end %>, están dentro de los valores sugeridos por la Norma IEEE C57.106-2015.
+
+• La cantidad de <%= @par1 %><%= @par2 %><%= @par3 %><%= @par4 %><%= @par5 %><%= @par6 %><%= @par7 %><%= @par8 %><%= @par9 %> está fuera del valor sugerido por la Norma IEEE C57.106-2015. 
+    <% end %>
+    <%# FIN MINERAL 1 gas mal%>
+    
+    <%# INICIO MINERAL 2 a + gases mal %>
+    <% if @total_fiq > 1 %>
+ • Los resultados obtenidos de las pruebas de <% if @aci_error.to_i == 0 && @rem_report_detail.aci_display.to_i == 1 %>número ácido (acidez), <% end %><% if @f25_error.to_i == 0 && @rem_report_detail.f25_display.to_i == 1 %>factor de potencia 25º, <% end %><% if @f90_error.to_i == 0 && @rem_report_detail.f90_display.to_i == 1 %>factor de potencia 90º, <% end %><% if @f100_error.to_i == 0 && @rem_report_detail.f100_display.to_i == 1 %>factor de potencia 100º, <% end %><% if @rig_error.to_i == 0 && @rem_report_detail.rig_display.to_i == 1 %>rigidez dieléctrica, <% end %><% if @rigep_error.to_i == 0 && @rem_report_detail.rigep_display.to_i == 1 %>rigidez dieléctrica electrodos planos, <% end %><% if @ten_error.to_i == 0 && @rem_report_detail.ten_display.to_i == 1 %>tensión interfacial, <% end %><% if @agu_error.to_i == 0 && @rem_report_detail.agu_display.to_i == 1 %>contenido de agua, <% end %> están dentro de los valores sugeridos por la Norma IEEE C57.106-2015.
+
+• La cantidad de <% if @aci_error.to_i == 1 && @rem_report_detail.aci_display.to_i == 1 %>número ácido (acidez), <% end %><% if @f25_error.to_i == 1 && @rem_report_detail.f25_display.to_i == 1 %>factor de potencia 25º, <% end %><% if @f90_error.to_i == 1 && @rem_report_detail.f90_display.to_i == 1 %>factor de potencia 90º, <% end %><% if @f100_error.to_i == 1 && @rem_report_detail.f100_display.to_i == 1 %>factor de potencia 100º, <% end %><% if @rig_error.to_i == 1 && @rem_report_detail.rig_display.to_i == 1 %>rigidez dieléctrica, <% end %><% if @rigep_error.to_i == 1 && @rem_report_detail.rigep_display.to_i == 1 %>rigidez dieléctrica electrodos planos, <% end %><% if @ten_error.to_i == 1 && @rem_report_detail.ten_display.to_i == 1 %>tensión interfacial, <% end %><% if @agu_error.to_i == 1 && @rem_report_detail.agu_display.to_i == 1 %>contenido de agua, <% end %><% if @col_error.to_i == 1 && @rem_report_detail.col_display.to_i == 1 %>color, <% end %>están fuera del valor sugerido por la Norma IEEE C57.106-2015. 
+    <% end %>
+    <%# FIN MINERAL 2 a + gases mal %>
+  <% end %>
+  <%# FIN TIPO: POTENCIA-DISTRIBUCION-HORNO %>  
+
+  <%# INICIO TIPO: OTROS %> 
+  <% if @tipo > 13 or @tipo == 12 %>  
+  <%# if @tipo > 10 %>
+(*) Norma de diagnóstico:  IEC 60599-2022.
+No se tiene referencia de valores típicos.
+  <% end %>
+  <%# FIN TIPO: OTROS %>   
+<% end %>
+<%# FIN ACEITE MINERAL %>   
+
+<%###################################### %>
+
+<% if @aceite == 2 #ESTER SINTETICO %> 
+No se tiene referencia de valores típicos.
+<% end %>
+
+<%###################################### %>
+
+<% if @aceite == 3 #ESTER NATURAL  %> 
+No se tiene referencia de valores típicos.
+<% end %>
+
+<%###################################### %>
+
+<%# INICIO ACEITE SILICONA %>   
+<% if @aceite == 4 %>
+  <%# INICIO TIPO: POTENCIA-DISTRIBUCION-HORNO %>  
+  <% if @tipo < 12 or @tipo == 13 %>
+    <%# INICIO SILICONA todo ok %>
+    <% if @total_fiq == 0 %>
+• Los resultados obtenidos de las pruebas de <% if @aci_error.to_i == 0 && @rem_report_detail.aci_display.to_i == 1 %>número ácido (acidez), <% end %><% if @f25_error.to_i == 0 && @rem_report_detail.f25_display.to_i == 1 %>factor de potencia 25º, <% end %><% if @f90_error.to_i == 0 && @rem_report_detail.f90_display.to_i == 1 %>factor de potencia 90º, <% end %><% if @f100_error.to_i == 0 && @rem_report_detail.f100_display.to_i == 1 %>factor de potencia 100º, <% end %><% if @rig_error.to_i == 0 && @rem_report_detail.rig_display.to_i == 1 %>rigidez dieléctrica, <% end %><% if @rigep_error.to_i == 0 && @rem_report_detail.rigep_display.to_i == 1 %>rigidez dieléctrica electrodos planos, <% end %><% if @ten_error.to_i == 0 && @rem_report_detail.ten_display.to_i == 1 %>tensión interfacial, <% end %><% if @agu_error.to_i == 0 && @rem_report_detail.agu_display.to_i == 1 %>contenido de agua, <% end %> están dentro de los valores sugeridos por la Norma IEEE C57.111-1989(R2009).
+    <% end %>
+    <%# FIN SILICONA todo ok %>
+
+    <%# INICIO SILICONA 1 gas mal%>
+    <% if @total_fiq == 1 %>
+• Los resultados obtenidos de las pruebas de <% if @aci_error.to_i == 0 && @rem_report_detail.aci_display.to_i == 1 %>número ácido (acidez), <% end %><% if @f25_error.to_i == 0 && @rem_report_detail.f25_display.to_i == 1 %>factor de potencia 25º, <% end %><% if @f90_error.to_i == 0 && @rem_report_detail.f90_display.to_i == 1 %>factor de potencia 90º, <% end %><% if @f100_error.to_i == 0 && @rem_report_detail.f100_display.to_i == 1 %>factor de potencia 100º, <% end %><% if @rig_error.to_i == 0 && @rem_report_detail.rig_display.to_i == 1 %>rigidez dieléctrica, <% end %><% if @rigep_error.to_i == 0 && @rem_report_detail.rigep_display.to_i == 1 %>rigidez dieléctrica electrodos planos, <% end %><% if @ten_error.to_i == 0 && @rem_report_detail.ten_display.to_i == 1 %>tensión interfacial, <% end %><% if @agu_error.to_i == 0 && @rem_report_detail.agu_display.to_i == 1 %>contenido de agua<% end %>, están dentro de los valores sugeridos por la Norma IEEE C57.111-1989(R2009).
+
+• La cantidad de <%= @par1 %><%= @par2 %><%= @par3 %><%= @par4 %><%= @par5 %><%= @par6 %><%= @par7 %><%= @par8 %><%= @par9 %> está fuera del valor sugerido por la Norma IEEE C57.111-1989(R2009). 
+    <% end %>
+    <%# FIN SILICONA 1 gas mal%>
+    
+    <%# INICIO SILICONA 2 a + gases mal %>
+    <% if @total_fiq > 1 %>
+ • Los resultados obtenidos de las pruebas de <% if @aci_error.to_i == 0 && @rem_report_detail.aci_display.to_i == 1 %>número ácido (acidez), <% end %><% if @f25_error.to_i == 0 && @rem_report_detail.f25_display.to_i == 1 %>factor de potencia 25º, <% end %><% if @f90_error.to_i == 0 && @rem_report_detail.f90_display.to_i == 1 %>factor de potencia 90º, <% end %><% if @f100_error.to_i == 0 && @rem_report_detail.f100_display.to_i == 1 %>factor de potencia 100º, <% end %><% if @rig_error.to_i == 0 && @rem_report_detail.rig_display.to_i == 1 %>rigidez dieléctrica, <% end %><% if @rigep_error.to_i == 0 && @rem_report_detail.rigep_display.to_i == 1 %>rigidez dieléctrica electrodos planos, <% end %><% if @ten_error.to_i == 0 && @rem_report_detail.ten_display.to_i == 1 %>tensión interfacial, <% end %><% if @agu_error.to_i == 0 && @rem_report_detail.agu_display.to_i == 1 %>contenido de agua, <% end %> están dentro de los valores sugeridos por la Norma IEEE C57.111-1989(R2009).
+
+• La cantidad de <% if @aci_error.to_i == 1 && @rem_report_detail.aci_display.to_i == 1 %>número ácido (acidez), <% end %><% if @f25_error.to_i == 1 && @rem_report_detail.f25_display.to_i == 1 %>factor de potencia 25º, <% end %><% if @f90_error.to_i == 1 && @rem_report_detail.f90_display.to_i == 1 %>factor de potencia 90º, <% end %><% if @f100_error.to_i == 1 && @rem_report_detail.f100_display.to_i == 1 %>factor de potencia 100º, <% end %><% if @rig_error.to_i == 1 && @rem_report_detail.rig_display.to_i == 1 %>rigidez dieléctrica, <% end %><% if @rigep_error.to_i == 1 && @rem_report_detail.rigep_display.to_i == 1 %>rigidez dieléctrica electrodos planos, <% end %><% if @ten_error.to_i == 1 && @rem_report_detail.ten_display.to_i == 1 %>tensión interfacial, <% end %><% if @agu_error.to_i == 1 && @rem_report_detail.agu_display.to_i == 1 %>contenido de agua, <% end %><% if @col_error.to_i == 1 && @rem_report_detail.col_display.to_i == 1 %>color, <% end %>están fuera del valor sugerido por la Norma IEEE C57.111-1989(R2009). 
+    <% end %>
+    <%# FIN SILICONA 2 a + gases mal %>
+  <% end %>
+  <%# FIN TIPO: POTENCIA-DISTRIBUCION-HORNO %>  
+   
+
+  <%# INICIO TIPO: OTROS %> 
+  <% if @tipo > 13 or @tipo == 12 %>  
+  <%# if @tipo > 10 %>
+(*) Norma de diagnóstico:  IEEE C57.111-1989(R2009).
+No se tiene referencia de valores típicos.
+  <% end %>
+  <%# FIN TIPO: OTROS %>   
+<% end %>
+<%# FIN ACEITE SILICONA %>   
+
+<%###################################### %>
+
+<%# INICIO ACEITE VEGETAL %>   
+<% if @aceite == 5 or @aceite == 7 or @aceite == 6 or @aceite == 9%>
+  <%# INICIO TIPO: POTENCIA-DISTRIBUCION-HORNO %>  
+  <% if @tipo < 12 or @tipo == 13 %>
+    <%# INICIO VEGETAL todo ok %>
+    <% if @total_fiq == 0 %>
+• Los resultados obtenidos de las pruebas de <% if @aci_error.to_i == 0 && @rem_report_detail.aci_display.to_i == 1 %>número ácido (acidez), <% end %><% if @f25_error.to_i == 0 && @rem_report_detail.f25_display.to_i == 1 %>factor de potencia 25º, <% end %><% if @f90_error.to_i == 0 && @rem_report_detail.f90_display.to_i == 1 %>factor de potencia 90º, <% end %><% if @f100_error.to_i == 0 && @rem_report_detail.f100_display.to_i == 1 %>factor de potencia 100º, <% end %><% if @rig_error.to_i == 0 && @rem_report_detail.rig_display.to_i == 1 %>rigidez dieléctrica, <% end %><% if @rigep_error.to_i == 0 && @rem_report_detail.rigep_display.to_i == 1 %>rigidez dieléctrica electrodos planos, <% end %><% if @ten_error.to_i == 0 && @rem_report_detail.ten_display.to_i == 1 %>tensión interfacial, <% end %><% if @agu_error.to_i == 0 && @rem_report_detail.agu_display.to_i == 1 %>contenido de agua, <% end %> están dentro de los valores sugeridos por la Norma IEC 610203-2025.
+    <% end %>
+    <%# FIN VEGETAL todo ok %>
+
+    <%# INICIO VEGETAL 1 gas mal%>
+    <% if @total_fiq == 1 %>
+• Los resultados obtenidos de las pruebas de <% if @aci_error.to_i == 0 && @rem_report_detail.aci_display.to_i == 1 %>número ácido (acidez), <% end %><% if @f25_error.to_i == 0 && @rem_report_detail.f25_display.to_i == 1 %>factor de potencia 25º, <% end %><% if @f90_error.to_i == 0 && @rem_report_detail.f90_display.to_i == 1 %>factor de potencia 90º, <% end %><% if @f100_error.to_i == 0 && @rem_report_detail.f100_display.to_i == 1 %>factor de potencia 100º, <% end %><% if @rig_error.to_i == 0 && @rem_report_detail.rig_display.to_i == 1 %>rigidez dieléctrica, <% end %><% if @rigep_error.to_i == 0 && @rem_report_detail.rigep_display.to_i == 1 %>rigidez dieléctrica electrodos planos, <% end %><% if @ten_error.to_i == 0 && @rem_report_detail.ten_display.to_i == 1 %>tensión interfacial, <% end %><% if @agu_error.to_i == 0 && @rem_report_detail.agu_display.to_i == 1 %>contenido de agua<% end %>, están dentro de los valores sugeridos por la Norma IEC 610203-2025.
+
+• La cantidad de <%= @par1 %><%= @par2 %><%= @par3 %><%= @par4 %><%= @par5 %><%= @par6 %><%= @par7 %><%= @par8 %><%= @par9 %> está fuera del valor sugerido por la Norma IEC 610203-2025. 
+    <% end %>
+    <%# FIN VEGETAL 1 gas mal%>
+    
+    <%# INICIO VEGETAL 2 a + gases mal %>
+    <% if @total_fiq > 1 %>
+ • Los resultados obtenidos de las pruebas de <% if @aci_error.to_i == 0 && @rem_report_detail.aci_display.to_i == 1 %>número ácido (acidez), <% end %><% if @f25_error.to_i == 0 && @rem_report_detail.f25_display.to_i == 1 %>factor de potencia 25º, <% end %><% if @f90_error.to_i == 0 && @rem_report_detail.f90_display.to_i == 1 %>factor de potencia 90º, <% end %><% if @f100_error.to_i == 0 && @rem_report_detail.f100_display.to_i == 1 %>factor de potencia 100º, <% end %><% if @rig_error.to_i == 0 && @rem_report_detail.rig_display.to_i == 1 %>rigidez dieléctrica, <% end %><% if @rigep_error.to_i == 0 && @rem_report_detail.rigep_display.to_i == 1 %>rigidez dieléctrica electrodos planos, <% end %><% if @ten_error.to_i == 0 && @rem_report_detail.ten_display.to_i == 1 %>tensión interfacial, <% end %><% if @agu_error.to_i == 0 && @rem_report_detail.agu_display.to_i == 1 %>contenido de agua, <% end %> están dentro de los valores sugeridos por la Norma IEC 610203-2025.
+
+• La cantidad de <% if @aci_error.to_i == 1 && @rem_report_detail.aci_display.to_i == 1 %>número ácido (acidez), <% end %><% if @f25_error.to_i == 1 && @rem_report_detail.f25_display.to_i == 1 %>factor de potencia 25º, <% end %><% if @f90_error.to_i == 1 && @rem_report_detail.f90_display.to_i == 1 %>factor de potencia 90º, <% end %><% if @f100_error.to_i == 1 && @rem_report_detail.f100_display.to_i == 1 %>factor de potencia 100º, <% end %><% if @rig_error.to_i == 1 && @rem_report_detail.rig_display.to_i == 1 %>rigidez dieléctrica, <% end %><% if @rigep_error.to_i == 1 && @rem_report_detail.rigep_display.to_i == 1 %>rigidez dieléctrica electrodos planos, <% end %><% if @ten_error.to_i == 1 && @rem_report_detail.ten_display.to_i == 1 %>tensión interfacial, <% end %><% if @agu_error.to_i == 1 && @rem_report_detail.agu_display.to_i == 1 %>contenido de agua, <% end %><% if @col_error.to_i == 1 && @rem_report_detail.col_display.to_i == 1 %>color, <% end %>están fuera del valor sugerido por la Norma IEC 610203-2025. 
+    <% end %>
+    <%# FIN VEGETAL 2 a + gases mal %>
+  <% end %>
+  <%# FIN TIPO: POTENCIA-DISTRIBUCION-HORNO %>  
+
+  <%# INICIO TIPO: OTROS %> 
+  <% if @tipo > 13 or @tipo == 12 %>  
+  <%# if @tipo > 10 %>
+(*) Norma de diagnóstico: IEC 610203-2025.
+No se tiene referencia de valores típicos.
+  <% end %>
+  <%# FIN TIPO: OTROS %>   
+<% end %>
+<%# FIN ACEITE VEGETAL %>   
+
+<%###################################### %>
+
+<%# INICIO ACEITE MIDEL ERA EL 7 PERO LE PUSE 17 PARA IMITIR NO SE QUE PUEDA MALOGRAR %>   
+<% if @aceite == 17 %>
+  <%# INICIO TIPO: POTENCIA-DISTRIBUCION-HORNO %>  
+  <% if @tipo < 12 or @tipo == 13 %>
+    <%# INICIO MIDEL todo ok %>
+    <% if @total_fiq == 0 %>
+• Los resultados obtenidos de las pruebas de <% if @aci_error.to_i == 0 && @rem_report_detail.aci_display.to_i == 1 %>número ácido (acidez), <% end %><% if @f25_error.to_i == 0 && @rem_report_detail.f25_display.to_i == 1 %>factor de potencia 25º, <% end %><% if @f90_error.to_i == 0 && @rem_report_detail.f90_display.to_i == 1 %>factor de potencia 90º, <% end %><% if @f100_error.to_i == 0 && @rem_report_detail.f100_display.to_i == 1 %>factor de potencia 100º, <% end %><% if @rig_error.to_i == 0 && @rem_report_detail.rig_display.to_i == 1 %>rigidez dieléctrica, <% end %><% if @rigep_error.to_i == 0 && @rem_report_detail.rigep_display.to_i == 1 %>rigidez dieléctrica electrodos planos, <% end %><% if @ten_error.to_i == 0 && @rem_report_detail.ten_display.to_i == 1 %>tensión interfacial, <% end %><% if @agu_error.to_i == 0 && @rem_report_detail.agu_display.to_i == 1 %>contenido de agua, <% end %> están dentro de los valores sugeridos por la Norma IEC 61203:1992.
+    <% end %>
+    <%# FIN MIDEL todo ok %>
+
+    <%# INICIO MIDEL 1 gas mal%>
+    <% if @total_fiq == 1 %>
+• Los resultados obtenidos de las pruebas de <% if @aci_error.to_i == 0 && @rem_report_detail.aci_display.to_i == 1 %>número ácido (acidez), <% end %><% if @f25_error.to_i == 0 && @rem_report_detail.f25_display.to_i == 1 %>factor de potencia 25º, <% end %><% if @f90_error.to_i == 0 && @rem_report_detail.f90_display.to_i == 1 %>factor de potencia 90º, <% end %><% if @f100_error.to_i == 0 && @rem_report_detail.f100_display.to_i == 1 %>factor de potencia 100º, <% end %><% if @rig_error.to_i == 0 && @rem_report_detail.rig_display.to_i == 1 %>rigidez dieléctrica, <% end %><% if @rigep_error.to_i == 0 && @rem_report_detail.rigep_display.to_i == 1 %>rigidez dieléctrica electrodos planos, <% end %><% if @ten_error.to_i == 0 && @rem_report_detail.ten_display.to_i == 1 %>tensión interfacial, <% end %><% if @agu_error.to_i == 0 && @rem_report_detail.agu_display.to_i == 1 %>contenido de agua<% end %>, están dentro de los valores sugeridos por la Norma IEC 61203:1992.
+
+• La cantidad de <%= @par1 %><%= @par2 %><%= @par3 %><%= @par4 %><%= @par5 %><%= @par6 %><%= @par7 %><%= @par8 %><%= @par9 %> está fuera del valor sugerido por la Norma IEC 61203:1992. 
+    <% end %>
+    <%# FIN MIDEL 1 gas mal%>
+    
+    <%# INICIO MIDEL 2 a + gases mal %>
+    <% if @total_fiq > 1 %>
+ • Los resultados obtenidos de las pruebas de <% if @aci_error.to_i == 0 && @rem_report_detail.aci_display.to_i == 1 %>número ácido (acidez), <% end %><% if @f25_error.to_i == 0 && @rem_report_detail.f25_display.to_i == 1 %>factor de potencia 25º, <% end %><% if @f90_error.to_i == 0 && @rem_report_detail.f90_display.to_i == 1 %>factor de potencia 90º, <% end %><% if @f100_error.to_i == 0 && @rem_report_detail.f100_display.to_i == 1 %>factor de potencia 100º, <% end %><% if @rig_error.to_i == 0 && @rem_report_detail.rig_display.to_i == 1 %>rigidez dieléctrica, <% end %><% if @rigep_error.to_i == 0 && @rem_report_detail.rigep_display.to_i == 1 %>rigidez dieléctrica electrodos planos, <% end %><% if @ten_error.to_i == 0 && @rem_report_detail.ten_display.to_i == 1 %>tensión interfacial, <% end %><% if @agu_error.to_i == 0 && @rem_report_detail.agu_display.to_i == 1 %>contenido de agua, <% end %> están dentro de los valores sugeridos por la Norma IEC 61203:1992.
+
+• La cantidad de <% if @aci_error.to_i == 1 && @rem_report_detail.aci_display.to_i == 1 %>número ácido (acidez), <% end %><% if @f25_error.to_i == 1 && @rem_report_detail.f25_display.to_i == 1 %>factor de potencia 25º, <% end %><% if @f90_error.to_i == 1 && @rem_report_detail.f90_display.to_i == 1 %>factor de potencia 90º, <% end %><% if @f100_error.to_i == 1 && @rem_report_detail.f100_display.to_i == 1 %>factor de potencia 100º, <% end %><% if @rig_error.to_i == 1 && @rem_report_detail.rig_display.to_i == 1 %>rigidez dieléctrica, <% end %><% if @rigep_error.to_i == 1 && @rem_report_detail.rigep_display.to_i == 1 %>rigidez dieléctrica electrodos planos, <% end %><% if @ten_error.to_i == 1 && @rem_report_detail.ten_display.to_i == 1 %>tensión interfacial, <% end %><% if @agu_error.to_i == 1 && @rem_report_detail.agu_display.to_i == 1 %>contenido de agua, <% end %><% if @col_error.to_i == 1 && @rem_report_detail.col_display.to_i == 1 %>color, <% end %>están fuera del valor sugerido por la Norma IEC 61203:1992. 
+    <% end %>
+    <%# FIN MIDEL 2 a + gases mal %>
+  <% end %>
+  <%# FIN TIPO: POTENCIA-DISTRIBUCION-HORNO %>  
+
+  <%# INICIO TIPO: OTROS %> 
+  <% if @tipo > 13 or @tipo == 12 %>  
+  <%# if @tipo > 10 %>
+(*) Norma de diagnóstico:  IEC 61203:1992.
+No se tiene referencia de valores típicos.
+  <% end %>
+  <%# FIN TIPO: OTROS %>   
+<% end %>
+<%# FIN ACEITE MIDEL %>   
+
+
+<%###################################### %>
+
+
+<% if @aceite == 8 #- %> 
+No se tiene referencia de valores típicos.
+<% end %>

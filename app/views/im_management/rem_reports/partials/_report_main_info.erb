@@ -1,0 +1,117 @@
+<div class="container">
+  <div class="row text-center pt-1 pb-0" style="background-color: #E8E8E8">
+    <div class="col-12"><b>INFORME DE RESULTADOS <%= @main_model.num_report rescue "-" %></b></div>
+  </div>
+</div>
+
+<div class="pt-2">
+  <b style="font-size: 12px;">INFORMACIÓN DEL CLIENTE </b>
+</div>
+
+<div class="container" style="font-size: 10px;">
+  <div class="row">
+  	<table class="table table-sm border border-dark">
+  	  <tbody>
+  	  <tr>
+  	    <td class="border border-dark"><b>Cliente</b></td>
+  	    <td class="border border-dark"><%= @main_model.rem_correlative.rem.customer.name  rescue ""%></td>
+  	    <td class="border border-dark" width="19%"><b>Nº Orden Servicio</b></td>
+  	    <td class="border border-dark"><%= @main_model.rem_correlative.rem.num_os rescue "-" %></td>
+  	  </tr>
+  	  <tr>
+  	    <td class="border border-dark"><b>Dirección</b></td>
+  	    <td class="border border-dark"><%= @main_model.rem_correlative.rem.customer.address rescue "" %></td>
+  	    <td class="border border-dark" width="19%"><b>Fecha de Recepción (dd-mm-yy)</b></td>
+  	    <td class="border border-dark"><%= @main_model.str_date_rec rescue "-" %></td>
+  	  </tr>
+      <tr>
+        <td class="border border-dark"><b>Contacto</b></td>
+        <td class="border border-dark"><%= @main_model.contact_info rescue "" %></td>
+        <td class="border border-dark" width="19%"><b>Muestra Extraida por</b></td>
+        <td class="border border-dark"><%= @main_model.sampler.name rescue "-" %></td>
+      </tr>       
+  	  <tr>
+  	    <td class="border border-dark"><b>Usuario Final</b></td>
+  	    <td class="border border-dark"><%= @main_model.end_user rescue "-" %></td>
+  	    <td class="border border-dark" width="19%"><b>Fecha de Emisión (dd-mm-yy)</b></td>
+  	    <td class="border border-dark"><%= @main_model.str_date_emi rescue "-" %></td>
+  	  </tr>
+  	  <tr>
+  	    <td class="border border-dark"><b>Descripción Muestra</b></td>
+  	    <td class="border border-dark" colspan="3"><%= @main_model.description %></td>
+  	  </tr>  	    	    	  
+  	  </tbody>
+  	</table>
+  </div>
+</div>
+
+<div>
+  <b style="font-size: 12px;">INFORMACIÓN DEL EQUIPO (DATOS PROPORCIONADOS POR EL CLIENTE)</b>
+</div>
+
+<div class="container" style="font-size: 10px;">
+  <div class="row">
+    <table class="table table-sm border border-dark">
+      <tbody>
+        <tr>
+          <td class="border border-dark"><b>Serie</b></td>
+          <td class="border border-dark"><%= @main_model.transformer.num_serie rescue "-" %></td>
+          <td class="border border-dark"><b>Tensión (Kv)</b></td>
+          <td class="border border-dark"><%= @main_model.num_ten rescue "-" %></td> 
+          <td class="border border-dark"><b>Fecha de muestreo</b></td>
+          <td class="border border-dark"><%= @main_model.str_date_mue rescue "-" %></td>  
+        </tr>
+        <tr>
+          <td class="border border-dark"><b>Código de cliente / TAG</b></td>
+          <td class="border border-dark"><%= @main_model.num_tag rescue "-" %></td>
+          <td class="border border-dark"><b>Potencia (MVA)</b></td>
+          <td class="border border-dark"><%= @main_model.num_pot rescue "-" %></td> 
+          <td class="border border-dark"><b>Punto de Muestreo</b></td>
+          <td class="border border-dark"><%= @main_model.transformer_point.name rescue "-" %></td>  
+        </tr>       
+        <tr>
+          <td class="border border-dark"><b>Locación</b></td>
+          <td class="border border-dark"><%= @main_model.location rescue "-" %></td>
+          <td class="border border-dark"><b>Sistema de Expansión </b></td>
+          <td class="border border-dark"><%= @main_model.transformer_preservation.name rescue "-" %></td>  
+          <td class="border border-dark"><b>Razón de Muestreo</b></td>
+          <td class="border border-dark"><%= @main_model.rem_report_reason.name rescue "-" %></td>  
+        </tr>   
+        <tr>
+          <td class="border border-dark"><b>Tipo de Equipo </b></td>
+          <td class="border border-dark"><%= @main_model.transformer_type.name rescue "-"%></td>
+          <td class="border border-dark"><b>Tipo de Aceite</b></td>
+          <td class="border border-dark"><%= @main_model.oil_type.name rescue "-"%></td>
+          <td class="border border-dark"><b>Temp. Aceite Transform. (°C) </b></td>
+          <td class="border border-dark"><% if @main_model.oil_temp.to_i == 0%>-<%else %><%= @main_model.oil_temp.to_f.round(2) %><% end %></td> 
+        </tr> 
+        <tr>
+          <td class="border border-dark"><b>Fabricante</b></td>
+          <td class="border border-dark"><%= @main_model.mark.name rescue "-" %></td>
+          <td class="border border-dark"><b>Marca de aceite</b></div>
+          <td class="border border-dark"><%= @main_model.transformer_oil_mark.name rescue "-" %></td>
+          <td class="border border-dark"><b>Temp. Aceite campo(°C)</b></td>
+          <td class="border border-dark"><% if @main_model.tra_temp.to_i == 0%>-<%else %><%= @main_model.tra_temp.to_f.round(2) rescue "-" %><% end %></td>  
+        </tr> 
+        <tr>
+          <td class="border border-dark"><b>Año de Fabricación</b></td>
+          <td class="border border-dark"><% if @main_model.age.to_i ==0 %>-<%else %><%= @main_model.age rescue "-" %><% end %></td>
+          <td class="border border-dark"><b>Cant. de Aceite </b></td>
+          <td class="border border-dark"><% if @main_model.oil_qty.to_i == 0%>-<%else %><%= @main_model.oil_qty %> <%= @main_model.transformer_oil_unit.name rescue "-" %><% end %></td>  
+          <td class="border border-dark"><b>Temp. Amb. campo(°C)</b></td>
+          <td class="border border-dark"><% if @main_model.amb_temp.to_i == 0%>-<%else %><%= @main_model.amb_temp.to_f.round(2) rescue "-" %><% end %></td>  
+        </tr> 
+        <tr>
+          <td class="border border-dark"><b>Conmutador</b></td>
+          <td class="border border-dark"><%= @main_model.conmutation_type.name rescue "-" %></td>
+          <td class="border border-dark"><b>En operación</b></td>
+          <td class="border border-dark"><%= @main_model.str_operation rescue "-"%></td>  
+          <td class="border border-dark"><b>Hum. Relat. campo(%HR)</b></td>
+          <td class="border border-dark"><% if @main_model.hum_rel.to_i == 0%>-<%else %><%= @main_model.hum_rel.to_f.round(2) rescue "-" %><% end %></td> 
+        </tr> 
+
+
+      </tbody>
+    </table>
+  </div>      
+</div>

@@ -1,0 +1,47 @@
+<!-- Begin Alert -->
+<%= flash_messages %>
+<!-- End Alert -->
+<!-- Begin Table -->
+<table id="data-table-buttons-filterx" class="table  table-bordered  table-sm ">
+  <thead>
+    <tr class="text-center">
+      <th>Fecha de Recepción</th>
+      <th>Muestra <br> Extraida por</th>
+      <th>Nº Orden <br> de Servicio</th>
+      <th>Cliente</th>
+      <th>Observaciones</th>
+      <th>Personal de Laboratorio que autoriza el ingreso de la muestra</th>
+      <th>Total de Envases</th>
+    </tr>
+    
+  </thead>
+  <tbody>
+  <% @list_array.each do |array| %>
+    <tr class="text-black text-center" valign="middle">
+      <td data-sort='<%= array.str_date_received_table %>' ><%= array.str_date_received  %></td>
+      <td><%= array.sampler.name %></td>
+      <td>
+        <% if array.num_os.to_s == "" or array.num_os.blank? %>
+          <span class="badge bg-danger" title="Pendiente">Pendiente</span>
+        <% else %>
+          <%= array.num_os %>
+        <% end %>
+      </td>
+
+      <td><%= array.customer.name rescue "" %></td>
+       
+   
+      <td><%= array.observation %></td>
+
+      <td><%= array.rem_user_signature.name %></td>
+
+      <td><%= array.qty_num_pack %></td>
+   
+    </tr>
+  <% end %>                  
+  </tbody>
+</table>
+
+<div class="d-flex justify-content-center pt-2 gap-2">
+  <%= will_paginate @list_array, :params => params,:q => @query, :class => 'pagination', :previous_label=>"<i class='fa fa-arrow-left'></i>", :next_label => "<i class='fa fa-arrow-right'></i>",inner_window: 1, outer_window: 1  %>  
+</div>

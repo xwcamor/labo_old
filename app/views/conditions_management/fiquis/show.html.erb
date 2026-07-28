@@ -1,0 +1,14 @@
+<html>
+    <head>
+    </head>
+    <body onload="window.close();">
+    </body>
+</html>
+
+
+<script>
+   window.onunload = refreshParent;
+    function refreshParent() {
+        window.opener.location.reload();
+    }
+</script>

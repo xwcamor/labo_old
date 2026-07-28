@@ -1,0 +1,217 @@
+<% @total_cro = @hid_error.to_i + @met_error.to_i + @mon_error.to_i + @dio_error.to_i + @eti_error.to_i + @eta_error.to_i + @ace_error.to_i  %>
+ 
+<% if @hid_error.to_i == 1 %><% @gas1 = "hidrógeno"%><% end %>
+<% if @met_error.to_i == 1 %><% @gas2 = "metano"%><% end %>
+<% if @mon_error.to_i == 1 %><% @gas3 = "monóxido de carbono"%><% end %>
+<% if @dio_error.to_i == 1 %><% @gas4 = "dióxido de carbono"%><% end %>
+<% if @eti_error.to_i == 1 %><% @gas5 = "etileno"%><% end %>
+<% if @eta_error.to_i == 1 %><% @gas6 = "etano"%><% end %>
+<% if @ace_error.to_i == 1 %><% @gas7 = "acetileno"%><% end %>
+
+				
+
+<%#  TIPO DE TRANSFORMADOR
+     potencia = 1 
+     distri= 2 
+     horno = 3
+     corriente = 4
+     voltaje = 5
+     instrumento = 6
+     bushing = 7
+     cables = 8
+     interruptor = 9
+     conmutador = 10
+     reactor = 11
+     termovacio = 12
+     transformador = 13
+     rectificador = 14
+     trafomix = 15
+     NULO = 16
+     AUTOTRANSFORMADOR = 17
+     Electrobomba = 18
+     Magneto = 19
+     Intercambiador = 20
+%>
+
+<%# INICIO ACEITE MINERAL %>   
+<% if @aceite == 1 %>
+  <%# INICIO TIPO: POTENCIA-DISTRIBUCION-HORNO %>  
+  <% if @tipo == 1 or @tipo == 2 or @tipo == 3 or @tipo == 4 or @tipo == 5 or @tipo == 6 or @tipo == 7 or @tipo == 8 or @tipo == 11    %>
+    <%# INICIO MINERAL todo ok %>
+    <% if @total_cro == 0 %>
+• Las cantidades de gases detectados se encuentran dentro de los valores típicos dados por la Norma IEC 60599-2022.
+    <% end %>
+    <%# FIN MINERAL todo ok %>
+
+    <%# INICIO MINERAL 1 gas mal%>
+    <% if @total_cro == 1 %>
+• La cantidad de <%= @gas1 %><%= @gas2 %><%= @gas3 %><%= @gas4 %><%= @gas5 %><%= @gas6 %><%= @gas7 %> detectado se encuentra por encima del valor típico dado por la Norma IEC 60599-2022.
+    <% end %>
+    <%# FIN MINERAL 1 gas mal%>
+    
+    <%# INICIO MINERAL 2 a + gases mal %>
+    <% if @total_cro > 1 %>
+• Las cantidades de <% if @hid_error.to_i == 1 %>hidrógeno, <% end %><% if @met_error.to_i == 1 %>metano, <% end %><% if @mon_error.to_i == 1 %>monóxido de carbono, <% end %><% if @dio_error.to_i == 1 %>dióxido de carbono, <% end %><% if @eti_error.to_i == 1 %>etileno, <% end %><% if @eta_error.to_i == 1 %>etano, <% end %><% if @ace_error.to_i == 1 %>acetileno<% end %> se encuentran por encima de los valores típicos dados por la Norma IEC 60599-2022.
+    <% end %>
+    <%# FIN MINERAL 2 a + gases mal %>
+  <% end %>
+  <%# FIN TIPO: POTENCIA-DISTRIBUCION-HORNO %>  
+  
+  <%# INICIO TIPO: CONMUTADOR %> 
+  <% if @tipo == 10 %>
+(*) Norma de diagnóstico: IEC 60599-2022, para el aceite del conmutador no se tiene referencia de valores típicos.
+  <% end %>
+  <%# FIN TIPO: CONMUTADOR %> 
+
+  <%# INICIO TIPO: OTROS %> 
+  <% if @tipo > 11 or @tipo == 9 %>
+(*) Norma de diagnóstico: IEC 60599-2022.
+No se tiene referencia de valores típicos.
+  <% end %>
+  <%# FIN TIPO: OTROS %>   
+<% end %>
+<%# FIN ACEITE MINERAL %>  
+
+<%###################################### %>
+
+<% if @aceite == 2 #ESTER SINTETICO %> 
+No se tiene referencia de valores típicos.
+<% end %>
+
+<%###################################### %>
+
+<% if @aceite == 3 #ESTER NATURAL  %> 
+No se tiene referencia de valores típicos.
+<% end %>
+
+<%###################################### %>
+
+<%# INICIO ACEITE SILICONA %>   
+<% if @aceite == 4 %>
+  <%# INICIO TIPO: POTENCIA-DISTRIBUCION-HORNO %>  
+  <% if @tipo == 1 or @tipo == 2 or @tipo == 3 or @tipo == 4 or @tipo == 5 or @tipo == 6 or @tipo == 7 or @tipo == 8 or @tipo == 11 or @tipo == 10 %>
+    <%# INICIO SILICONA todo ok %>
+    <% if @total_cro == 0 %>
+• Las cantidades de gases detectados se encuentran dentro de los valores típicos dados por la Norma IEEE Std C57.146-2005.
+    <% end %>
+    <%# FIN SILICONA todo ok %>
+
+    <%# INICIO SILICONA 1 gas mal%>
+    <% if @total_cro == 1 %>
+• La cantidad de <%= @gas1 %><%= @gas2 %><%= @gas3 %><%= @gas4 %><%= @gas5 %><%= @gas6 %><%= @gas7 %> detectado se encuentra por encima del valor típico dado por la Norma IEEE Std C57.146-2005.
+    <% end %>
+    <%# FIN SILICONA 1 gas mal%>
+    
+    <%# INICIO SILICONA 2 a + gases mal %>
+    <% if @total_cro > 1 %>
+• Las cantidades de <% if @hid_error.to_i == 1 %>hidrógeno, <% end %><% if @met_error.to_i == 1 %>metano, <% end %><% if @mon_error.to_i == 1 %>monóxido de carbono, <% end %><% if @dio_error.to_i == 1 %>dióxido de carbono, <% end %><% if @eti_error.to_i == 1 %>etileno, <% end %><% if @eta_error.to_i == 1 %>etano, <% end %><% if @ace_error.to_i == 1 %>acetileno<% end %> se encuentran por encima de los valores típicos dados por la Norma IEEE Std C57.146-2005.
+    <% end %>
+    <%# FIN SILICONA 2 a + gases mal %>
+  <% end %>
+  <%# FIN TIPO: POTENCIA-DISTRIBUCION-HORNO %>  
+  
+  <%# INICIO TIPO: CONMUTADOR %> 
+  <%# if @tipo == 10 %>
+<%#(*) Norma de diagnóstico:  IEEE Std C57.146-2005, para el aceite del conmutador no se tiene referencia de valores típicos.%>
+  <%# end %>
+  <%# FIN TIPO: CONMUTADOR %> 
+
+  <%# INICIO TIPO: OTROS %> 
+  <% if @tipo > 11 or @tipo == 9 %>
+(*) Norma de diagnóstico:  IEEE Std C57.146-2005.
+No se tiene referencia de valores típicos.
+  <% end %>
+  <%# FIN TIPO: OTROS %>   
+<% end %>
+<%# FIN ACEITE SILICONA %>  
+
+<%###################################### %>
+
+<%# INICIO ACEITE MIDEL %>   
+<% if @aceite == 7 %>
+  <%# INICIO TIPO: POTENCIA-DISTRIBUCION-HORNO %>  
+  <% if @tipo == 1 or @tipo == 2 or @tipo == 3 or @tipo == 4 or @tipo == 5 or @tipo == 6 or @tipo == 7 or @tipo == 8 or @tipo == 11    %>
+    <%# INICIO MIDEL todo ok %>
+    <% if @total_cro == 0 %>
+• Las cantidades de gases detectados se encuentran dentro de los valores típicos dados por la Norma IEEE Std C57.155-2014.
+    <% end %>
+    <%# FIN MIDEL todo ok %>
+
+    <%# INICIO MIDEL 1 gas mal%>
+    <% if @total_cro == 1 %>
+• La cantidad de <%= @gas1 %><%= @gas2 %><%= @gas3 %><%= @gas4 %><%= @gas5 %><%= @gas6 %><%= @gas7 %> detectado se encuentra por encima del valor típico dado por la Norma IEEE Std C57.155-2014.
+    <% end %>
+    <%# FIN MIDEL 1 gas mal%>
+    
+    <%# INICIO MIDEL 2 a + gases mal %>
+    <% if @total_cro > 1 %>
+• Las cantidades de <% if @hid_error.to_i == 1 %>hidrógeno, <% end %><% if @met_error.to_i == 1 %>metano, <% end %><% if @mon_error.to_i == 1 %>monóxido de carbono, <% end %><% if @dio_error.to_i == 1 %>dióxido de carbono, <% end %><% if @eti_error.to_i == 1 %>etileno, <% end %><% if @eta_error.to_i == 1 %>etano, <% end %><% if @ace_error.to_i == 1 %>acetileno<% end %> se encuentran por encima de los valores típicos dados por la Norma IEEE Std C57.155-2014.
+    <% end %>
+    <%# FIN MIDEL 2 a + gases mal %>
+  <% end %>
+  <%# FIN TIPO: POTENCIA-DISTRIBUCION-HORNO %>  
+  
+  <%# INICIO TIPO: CONMUTADOR %> 
+  <% if @tipo == 10 %>
+(*) Norma de diagnóstico: IEEE Std C57.155-2014, para el aceite del conmutador no se tiene referencia de valores típicos.
+  <% end %>
+  <%# FIN TIPO: CONMUTADOR %> 
+
+  <%# INICIO TIPO: OTROS %> 
+  <% if @tipo > 11 or @tipo == 9 %>
+(*) Norma de diagnóstico:  IEEE Std C57.155-2014.
+No se tiene referencia de valores típicos.
+  <% end %>
+  <%# FIN TIPO: OTROS %>   
+<% end %>
+<%# FIN ACEITE MIDEL %>  
+
+<%###################################### %>
+ 
+<%# INICIO ACEITE VEGETAL %>   
+<% if @aceite == 5 or  @aceite == 6 or  @aceite == 9 %> 
+  <%# INICIO TIPO: POTENCIA-DISTRIBUCION-HORNO %>  
+  <% if @tipo == 1 or @tipo == 2 or @tipo == 3 or @tipo == 4 or @tipo == 5 or @tipo == 6 or @tipo == 7 or @tipo == 8 or @tipo == 11    %>
+    <%# INICIO VEGETAL todo ok %>
+    <% if @total_cro == 0 %>
+• Las cantidades de gases detectados se encuentran dentro de los valores típicos dados por la Norma IEEE Std C57.155-2014.
+    <% end %>
+    <%# FIN VEGETAL todo ok %>
+
+    <%# INICIO VEGETAL 1 gas mal%>
+    <% if @total_cro == 1 %>
+• La cantidad de <%= @gas1 %><%= @gas2 %><%= @gas3 %><%= @gas4 %><%= @gas5 %><%= @gas6 %><%= @gas7 %> detectado se encuentra por encima del valor típico dado por la Norma IEEE Std C57.155-2014.
+    <% end %>
+    <%# FIN VEGETAL 1 gas mal%>
+    
+    <%# INICIO VEGETAL 2 a + gases mal %>
+    <% if @total_cro > 1 %>
+• Las cantidades de <% if @hid_error.to_i == 1 %>hidrógeno, <% end %><% if @met_error.to_i == 1 %>metano, <% end %><% if @mon_error.to_i == 1 %>monóxido de carbono, <% end %><% if @dio_error.to_i == 1 %>dióxido de carbono, <% end %><% if @eti_error.to_i == 1 %>etileno, <% end %><% if @eta_error.to_i == 1 %>etano, <% end %><% if @ace_error.to_i == 1 %>acetileno<% end %> se encuentran por encima de los valores típicos dados por la Norma IEEE Std C57.155-2014.
+    <% end %>
+    <%# FIN VEGETAL 2 a + gases mal %>
+  <% end %>
+  <%# FIN TIPO: POTENCIA-DISTRIBUCION-HORNO %>  
+  
+  <%# INICIO TIPO: CONMUTADOR %> 
+  <% if @tipo == 10 %>
+(*) Norma de diagnóstico: IEEE Std C57.155-2014, para el aceite del conmutador no se tiene referencia de valores típicos.
+  <% end %>
+  <%# FIN TIPO: CONMUTADOR %> 
+
+  <%# INICIO TIPO: OTROS %> 
+  <% if @tipo > 11 or @tipo == 9 %>
+(*) Norma de diagnóstico: IEEE Std C57.155-2014.
+No se tiene referencia de valores típicos.
+  <% end %>
+  <%# FIN TIPO: OTROS %>   
+<% end %>
+<%# FIN ACEITE VEGETAL %>  
+
+
+
+<%###################################### %>
+
+
+<% if @aceite == 8 #- %> 
+No se tiene referencia de valores típicos.
+<% end %>

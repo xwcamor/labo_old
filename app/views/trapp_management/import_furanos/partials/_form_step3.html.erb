@@ -1,0 +1,90 @@
+<div class="card-header bg-info bg-opacity-75" >
+  <!-- Step progress -->
+  <ul class="step-progress my-4">
+    <li>
+      <span class="step-label text-muted"><i class='fa fa-buildings'></i> Cliente</span>
+    </li>
+    <li>
+      <span class="step-label text-muted"><i class='fa fa-transformer-bolt'></i> Transformadores</span>
+    </li>
+    <li class="active">
+      <span class="step-label"><i class='fa-solid fa-check'></i> Confirmación</span>
+    </li>
+    <li>
+      <span class="step-label text-muted"><i class='fa fa-check-double'></i> Completado</span>
+    </li>
+  </ul>
+  <!-- END : Step progress -->
+</div>
+
+<br>
+<%= form_for @query, url: step4_trapp_management_import_furanos_path(transformer_series: params[:transformer_series]), html: { method: 'post'}  do %> 
+<!-- Begin Responsive -->
+<div class="table-responsive">
+  <!-- Begin Table -->
+  <table class="table  table-bordered">
+    <thead>
+      <tr class="text-center">
+        <th>Nº</th>
+        <th>CLIENTE</th>
+        <th>TIPO</th>
+        <th>Nº SERIE</th>   
+        <th>FECHA DE MUESTREO</th>
+        <th>2-Furfuraldehido</th>      
+        <th>5-Hidroxi-Metil-Furfuraldehido</th>      
+        <th>2-Acetilfurano</th>      
+        <th>5-Metil-2-Furfuraldehido</th>      
+        <th>2-Furfuril Alcohol</th>      
+        <th>Grado de Polimerización</th>    
+      </tr>
+    </thead>
+    <tbody>
+    <% @list_array.each_with_index do |array,index| %>
+      <tr class="text-black text-center" valign="middle">
+        <td><%= index + 1 %></td>
+        <td><%= array.transformer.customer.name rescue "-" %></td>  
+        <td><%= array.transformer.transformer_type.str_transformer_type_trapp rescue "-" %></td>      
+        <td><%= array.transformer.num_serie rescue "-" %></td>
+        <td><%= array.str_date_mue rescue "-" rescue "-" %></td>
+        <td><%= array.rem_report_details.first.fur_val rescue "-" %></td>
+        <td><%= array.rem_report_details.first.fur2_val rescue "-" %></td>
+        <td><%= array.rem_report_details.first.fur3_val rescue "-" %></td>
+        <td><%= array.rem_report_details.first.fur4_val rescue "-" %></td>
+        <td><%= array.rem_report_details.first.fur5_val rescue "-" %></td>
+        <td><%= array.rem_report_details.first.fur6_val rescue "-" %></td>
+      </tr>
+    <% end %>                  
+    </tbody>
+  </table>
+  <!-- End Table -->
+</div>
+<!-- End Responsive -->  
+  
+
+</div><!-- trick to froze footer -->
+
+<!-- Begin Footer -->
+<div class="modal-footer" style="justify-content: center;">
+  <a href="/user_management/authentications" class="btn btn-secondary"type="button" >
+    <i class="fa-solid fa-xmark"></i> Cerrar
+  </a>
+
+  <a href="/trapp_management/import_furanos/step1" class="btn btn-dark"type="button" >
+    <i class="fa-solid fa-buildings"></i> Selección de Cliente
+  </a> 
+
+  <a href="/trapp_management/import_furanos/step2?search_customer=<%= params[:search_customer] %>" class="btn btn-dark"type="button" >
+    <i class="fa-solid fa-transformer-bolt"></i> Selección de Transformadores
+  </a>
+
+  <%= button_tag(:id=> "button_save", :class => "btn btn-primary") do %>
+  <i class='fa-solid fa-upload'></i> Subir Datos al TR APP
+  <% end %>
+</div>
+<!-- End Footer -->
+<% end %>
+
+
+<!-- BEGIN Style for form steps -->
+<link rel="stylesheet" href="/assets/vendors/zangdar/zangdar.min.css">
+<!-- END Style for form steps -->

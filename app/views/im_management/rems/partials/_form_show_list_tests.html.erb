@@ -1,0 +1,173 @@
+<h4 class="">
+  <i class='fa fa-table'></i>
+  Listado de Nº de Muestras ( Total:  <b class="counter-count2"><%= @main_model.qty_num_test %></b> registros )
+
+<% if @user_permission.include?(48) %>
+  <a href="/im_management/rems/<%= @main_model.id %>/admin" class="btn btn-xs bg-dark text-white" type="button" title="Cambiar"><i class="fa fa-person text-white"></i> Vista Admin</a>
+<% end %>
+
+<a href="/im_management/rems/<%= @main_model.id %>/automates/new" class="btn btn-xs bg-secondary text-white" type="button" title="Forzar a cambiar todas las pruebas"><i class="fa fa-gear text-white"></i> Forzar Pruebas</a>
+</h4>
+
+
+
+<div class="table-responsive">
+  <div id="table_ajax">
+    <!-- Begin Alert -->
+    <%= flash_messages %>
+    <!-- End Alert --> 
+    <table id="data-table-buttons-filter" class="table table-striped table-sm table-hove2r">
+      <thead>
+       	<tr  class="text-center">
+          <th>Fecha de Ingreso</th>           
+          <th>F.Entrega</th>  
+          <th>Nº de Muestra</th>  
+       	  <th>Nº Serie del Transformador</th>	  	  
+       	  <th>Pruebas </th>	
+          <th>Prioridad  / F. Estimada</th> 
+          <th>Reporte</th> 
+       	</tr>
+        <tr  class="text-center">
+          <th>Buscar</th>  
+          <th>Buscar</th>  
+          <th>Buscar</th>  
+          <th>Buscar</th>  
+          <th>Buscar</th>   
+          <th>Buscar</th>  
+          <th>Buscar</th>  
+        </tr>    
+      </thead>	
+      <tbody>
+       	<% @list_correlatives.each do |array| %>
+        <%# cache array do %>
+        <tr class="text-black">
+            <td class="text-center">
+              <%#= array.str_created_at %><%= @main_model.str_date_received %> 
+            </td>
+
+          <td class="text-center"><%= @main_model.str_date_deliver rescue "-" %></td>
+
+          <td class="text-center">
+            <a class="btn btn-xs bg-primary text-white text-start" data-bs-toggle="popover" title="Imprimir Sticker:" data-bs-content="Impresión de Sticker para las muestras" data-bs-trigger="hover focus" data-bs-placement="bottom" href="/im_management/rem_correlatives/<%= array.id %>/print_correlative" target="popup" onclick="window.open('/im_management/rem_correlatives/<%= array.id %>/print_correlative','popup','width=600,height=400'); return false;"><i class="fa-regular fa-print"></i> </a>   
+
+            <span data-bs-toggle="popover" title="Copiar Nº de Muestra:" data-bs-content="Copiar temporalmente el Número de Muestra" data-bs-trigger="hover focus" data-bs-placement="top"  onclick="myFunction<%= array.id %>()"><%= array.str_correlative_number %></span>
+
+            <input type="text" class="text-black form-control-plaintext" value="<%= array.str_correlative_number %>" id="myInput<%= array.id %>" readonly="true" style="display: none">
+
+            <script>
+              function myFunction<%= array.id %>() {
+              // Get the text field
+              var copyText = document.getElementById("myInput<%= array.id %>");
+              // Select the text field
+              copyText.select();
+              copyText.setSelectionRange(0, 99999); // For mobile devices
+              // Copy the text inside the text field
+              navigator.clipboard.writeText(copyText.value);
+              // Alert the copied text
+              //alert("Texto Copiado: " + copyText.value);
+              }  
+            </script>
+            </td>
+
+            <td class="text-start">
+              <% if array.transformer_id.nil? %>
+                <a href="/im_management/rem_correlatives/<%= array.id %>/edit" class="btn btn-xs bg-warning text-white text-start" type="button" data-bs-toggle="popover" title="Alerta:" data-bs-content="No hay Nº de Serie Asignado" data-bs-trigger="hover focus" data-bs-placement="left"><i class='fa-solid fa-transformer-bolt text-white'></i> 
+                  Pendiente
+                </a>
+              <% else%>
+                <a href="/im_management/rem_correlatives/<%= array.id %>/edit" class="btn btn-xs bg-primary text-white text-start" type="button" data-bs-toggle="popover" title="Cambiar Nº de Serie:" data-bs-content="Cambia el Nº de Serie Asignado" data-bs-trigger="hover focus" data-bs-placement="left"><i class='fa fa-transformer-bolt text-white'></i></a>
+                <%= array.transformer.num_serie %>  
+              <% end %> 
+            </td>
+
+
+
+            <td>
+              <% @rem_count_jobs = array.rem_jobs.where("deleted = 0 AND state = 1").size %>
+              <% @rem_count_jobs_pending = array.rem_jobs.where("deleted = 0 AND state = 1 AND lab_detail_id IS NULL").size %>
+               
+              <% if @rem_count_jobs > 0 %>
+                <a href="/im_management/rem_correlatives/<%= array.id %>/edit_jobs" class="btn btn-xs bg-primary text-white text-start" type="button" data-bs-toggle="popover" title="Cambiar Pruebas:" data-bs-content="Cambia las pruebas asignadas" data-bs-trigger="hover focus" data-bs-placement="left"><i class="fa-solid fa-flask-vial"></i><span class=" me-2">  Pruebas</span> <%= @rem_count_jobs %> </a>
+                <% if @rem_count_jobs_pending > 0 %>
+                  <a id="btn_toggle_<%= array.id %>" data-bs-toggle="popover" title="Alerta:" data-bs-content="Se ha detectado que hay Valores Pendientes de Asignación" data-bs-trigger="hover focus" data-bs-placement="top" class="btn btn-xs btn-warning"> <i class="fa-thin fa-circle-exclamation fa-beat"></i> </a>
+                <% else %>
+                  <a id="btn_toggle_<%= array.id %>" data-bs-toggle="popover" title="Mostrar / Ocultar Pruebas" data-bs-trigger="hover focus" data-bs-placement="top" class="btn btn-xs btn-primary"> <i class="fa-solid fa-expand"></i> </a>       
+                <% end %>
+                <script>
+                  $(function () {
+                    $('#btn_toggle_<%= array.id %>').click(function(){  //Adds click event listener  
+                      $('#data_toggle_<%= array.id %>').toggle('fast'); // Toggles visibility.  Use the 'slow' parameter to add a nice effect.
+                     });
+                  });
+                </script>
+
+                <br><br>
+                <div id="data_toggle_<%= array.id %>" <% if @rem_count_jobs_pending == 0 %>style="display:none;overflow-x: visible; overflow-y: visible;"<% end %> >
+                <% array.rem_jobs.includes(:lab_detail,:lab_category_detail).where("deleted=0 AND state=1").each  do |rem_job| %>
+                  <%# cache [current_user.id, rem_job ], expires_in: 1.hour do %>
+                  <div class="pt-1">
+                    <% if rem_job.lab_detail_id.to_i > 0 %>
+                      <a href="/pr_management/templates/lab_category_details/<%= rem_job.lab_category_detail_id %>/labs/<%= rem_job.lab_detail.lab_id rescue ""%>?lab_detail_id=<%= rem_job.lab_detail_id  rescue "" %>" target="_blank" class="text-white" title="<%= rem_job.lab_category_detail.name %>" style="text-decoration:none"><i class="fa-thin fa-circle-check" style="color: #5e8763;"></i></a>
+                          <%= rem_job.lab_category_detail.name %>
+                    <% else %>
+                      <a href="/pr_management/templates/lab_category_details/<%= rem_job.lab_category_detail_id %>/labs" target="_blank" class="text-white" title="<%= rem_job.lab_category_detail.name %>"style="text-decoration:none"><i class="fa-thin fa-circle-exclamation fa-beat" style="color: #df722a;"></i></a>
+                          <%= rem_job.lab_category_detail.name %>
+                    <% end %>   
+                  </div>
+                  <%# end %>  
+                <% end %>
+                </div>
+
+                <% if array.rem_jobs.where("deleted = 0 AND state = 1 AND task_done = 0").size > 0%>
+                  <% RemCorrelative.where("id = ?",array.id).update_all(pending_va: 1) %>
+                <% else %>
+                  <% RemCorrelative.where("id = ?",array.id).update_all(pending_va: 0) %>
+                <% end %>        
+              <% else %>
+                <a href="/im_management/rem_correlatives/<%= array.id %>/edit_jobs" class="btn btn-xs bg-warning text-white text-start" type="button" data-bs-toggle="popover" title="Alerta:" data-bs-content="Pruebas Pendientes de Asignación" data-bs-trigger="hover focus" data-bs-placement="left" ><i class="fa-solid fa-flask-vial"></i> Pendiente </a>
+                <% RemCorrelative.where("id = ?",array.id).update_all(pending_va: 1) %>
+              <% end %>
+            </td>
+                
+            <td class="text-center">       
+              <a href="/im_management/rem_correlatives/<%= array.id %>/add_details" class="btn btn-xs bg-primary text-white" data-bs-toggle="popover" title="Prioridad:" data-bs-content="Marcar como urgente y asignar fecha estimada" data-bs-trigger="hover focus" data-bs-placement="left" ><i class='fa-solid fa-star text-white'></i> Prioridad </a>
+              <br><br>
+              <% if array.pending_va == 1 %>
+                <% if array.is_urgent.to_i == 1 %>
+                  <h3><span class="badge bg-danger" title="Alta Prioridad">Máxima Prioridad</span></h3>
+                <% end %>
+                <% if array.date_urgent != nil %>
+                  <h3><span class="badge bg-danger"><%= array.str_date_urgent %></span></h3>
+                <% end %>
+              <% end %>
+            </td>
+                
+            <td class="text-start">
+
+              <% if @rem_count_jobs > 0 %>
+               
+                <% if @rem_count_jobs_pending > 0 %>
+                  <h5><span class="badge bg-warning" data-bs-toggle="popover" title="Alerta:" data-bs-content="Reporte Pendiente de Creación" data-bs-trigger="hover focus" data-bs-placement="left"><i class='fa-regular fa-memo-circle-info text-white'></i> Pendiente</span> </h5>
+                <% else %>
+                  <%#= array.rem_reports.where("deleted=0").size %>
+                  <% if array.rem_reports.where(" deleted=0").size > 0 %>
+                    <a   href="/im_management/rem_reports/new?transformer_id=<%= array.transformer_id %>&rem_correlative_id=<%= array.id %>" class="btn btn-xs bg-primary text-white" type="button" data-bs-toggle="popover" title="Crear Reporte Adicional" data-bs-trigger="hover focus" data-bs-placement="left"><i class='fa-regular fa-memo-circle-info text-white'></i> Crear Adicional</a>
+
+                    <!-- <a  data-bs-toggle="popover" title="Descargar Último Reporte" data-bs-trigger="hover focus" data-bs-placement="bottom" class="btn btn-xs btn-light" href="/im_management/rem_reports/<%#= array.rem_reports.where("deleted=0").last.id %>.pdf"  download="descarga"> <i class="fa-solid fa-download"></i> -->
+                  <% else %>
+                    <a   href="/im_management/rem_reports/new?transformer_id=<%= array.transformer_id %>&rem_correlative_id=<%= array.id %>" class="btn btn-xs bg-warning text-white" type="button" data-bs-toggle="popover" title="Alerta:" data-bs-content="Reporte Pendiente de Creación" data-bs-trigger="hover focus" data-bs-placement="left"><i class='fa-regular fa-memo-circle-info text-white'></i> Pendiente</a>    
+                  <% end %>
+                <% end %>
+              <% else %>
+                 <h5><span class="badge bg-warning" data-bs-toggle="popover" title="Alerta:" data-bs-content="Reporte Pendiente de Creación" data-bs-trigger="hover focus" data-bs-placement="left"><i class='fa-regular fa-memo-circle-info text-white'></i> Pendiente</span> </h5>
+
+              <% end %>
+
+            </td>
+        </tr>
+        <%# end %>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

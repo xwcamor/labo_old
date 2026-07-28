@@ -1,0 +1,22 @@
+<div class="form-group row text-black">
+  <label class="col-xl-2 col-form-label mt-3">Seleccion el Tipo de Muestra</label>
+  <div class="col-xl-4 col-form-label">
+    <%= f.select :lab_detail_type_id, @lab_detail_types.collect { |t| [t.name,t.id]},{},class: "form-select  text-black",'data-parsley-required'=>"true",:required=> true  %>
+  </div>
+   
+</div>  
+
+<table class="table table-striped" id="nested_table">
+<thead>
+  <tr class="text-center">
+    <% @lab_category_sub_details.each do |lab_category_sub_detail| %>
+    <th><%= simple_format(lab_category_sub_detail.name) %></th>
+    <% end %>
+  </tr>   
+</thead>
+<tbody>
+  <tr class="fields">
+    <%= render :partial => 'pr_management/templates/lab_details/partials/form_edit_nested', :locals => {:f => f} %> 
+  </tr>
+</tbody>
+</table> 

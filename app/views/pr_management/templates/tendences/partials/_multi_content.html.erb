@@ -1,0 +1,542 @@
+<% @main_name = @lab_category_detail.name %>
+<% title "Tendencia - " + @main_name %>
+
+<% @patron_tendence = PatronTendence.find(params[:lab_category_detail_id])%>
+
+<div class="content__wrap">
+ 
+  <section class="card mb-4">
+    <div class="card-body">
+      <h1 class="text-center">Gráfica de Tendencia -  Hidrógeno (H2)</h1>
+      <div class="row g-sm-1">
+      	<div class="col-1"></div>
+      	<div class="col-2">
+      		<div class="card bg-info text-white mb-3 mb-xl-1">
+      			<div class="p-3 text-center">
+      				<span class="display-6"><%= @patron_tendence.lci %></span>
+      				<p class="h5">LCI</p>
+      				<p class="h6">Límite de Control Inferior</p>
+      			</div>
+      		</div>      		      		
+      	</div>
+      	<div class="col-2">
+      		<div class="card bg-success text-white mb-3 mb-xl-1">
+      			<div class="p-3 text-center">
+      				<span class="display-6"><%= @patron_tendence.lai %></span>
+      				<p class="h5">LAI</p>
+      				<p class="h6">Límite de Advertencia Inferior</p> 
+      			</div>
+      		</div>      		      		
+      	</div>
+       	<div class="col-2">
+      		<div class="card bg-danger text-white mb-3 mb-xl-1">
+      			<div class="p-3 text-center">
+      				<span class="display-6"><%= @patron_tendence.lc %></span>
+      				<p class="h5">LC</p>
+      				<p class="h6">Límite Central</p> 
+      			</div>
+      		</div>      		      		
+      	</div>
+      	<div class="col-2">
+      		<div class="card bg-success text-white mb-3 mb-xl-1">
+      			<div class="p-3 text-center">
+      				<span class="display-6"><%= @patron_tendence.las %></span>
+      				<p class="h5">LAS</p>
+      				<p class="h6">Límite de Advertencia Superior</p> 
+      			</div>
+      		</div>      		      		
+      	</div>
+      	<div class="col-2">
+      		<div class="card bg-info text-white mb-3 mb-xl-1">
+      			<div class="p-3 text-center">
+      				<span class="display-6"><%= @patron_tendence.lcs %></span>
+      				<p class="h5">LCS</p>
+      				<p class="h6">Límite de Control Superior</p>
+      			</div>
+      		</div>      		      		
+      	</div>    
+		    <div class="col-1"></div>      	  	
+      </div>
+     
+      <div class="table-responsive">
+        <%= render partial: "pr_management/templates/tendences/partials/amcharts_hid" %> 
+      </div>
+    </div>
+  </section>
+
+  <section class="card mb-4">
+    <div class="card-body">
+      <h1 class="text-center">Gráfica de Tendencia -  Oxígeno (O2)</h1>
+      <div class="row g-sm-1">
+        <div class="col-1"></div>
+        <div class="col-2">
+          <div class="card bg-info text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.oxi_lci %></span>
+              <p class="h5">LCI</p>
+              <p class="h6">Límite de Control Inferior</p>
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-success text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.oxi_lai %></span>
+              <p class="h5">LAI</p>
+              <p class="h6">Límite de Advertencia Inferior</p> 
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-danger text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.oxi_lc %></span>
+              <p class="h5">LC</p>
+              <p class="h6">Límite Central</p> 
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-success text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.oxi_las %></span>
+              <p class="h5">LAS</p>
+              <p class="h6">Límite de Advertencia Superior</p> 
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-info text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.oxi_lcs %></span>
+              <p class="h5">LCS</p>
+              <p class="h6">Límite de Control Superior</p>
+            </div>
+          </div>                    
+        </div>    
+        <div class="col-1"></div>           
+      </div>
+     
+      <div class="table-responsive">
+        <%= render partial: "pr_management/templates/tendences/partials/amcharts_oxi" %> 
+      </div>
+    </div>
+  </section>
+
+  <section class="card mb-4">
+    <div class="card-body">
+      <h1 class="text-center">Gráfica de Tendencia -  Nitrógeno (N2)</h1>
+      <div class="row g-sm-1">
+        <div class="col-1"></div>
+        <div class="col-2">
+          <div class="card bg-info text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.nit_lci %></span>
+              <p class="h5">LCI</p>
+              <p class="h6">Límite de Control Inferior</p>
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-success text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.nit_lai %></span>
+              <p class="h5">LAI</p>
+              <p class="h6">Límite de Advertencia Inferior</p> 
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-danger text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.nit_lc %></span>
+              <p class="h5">LC</p>
+              <p class="h6">Límite Central</p> 
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-success text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.nit_las %></span>
+              <p class="h5">LAS</p>
+              <p class="h6">Límite de Advertencia Superior</p> 
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-info text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.nit_lcs %></span>
+              <p class="h5">LCS</p>
+              <p class="h6">Límite de Control Superior</p>
+            </div>
+          </div>                    
+        </div>    
+        <div class="col-1"></div>           
+      </div>
+     
+      <div class="table-responsive">
+        <%= render partial: "pr_management/templates/tendences/partials/amcharts_nit" %> 
+      </div>
+    </div>
+  </section>
+
+  <section class="card mb-4">
+    <div class="card-body">
+      <h1 class="text-center">Gráfica de Tendencia -  Metano (CH4)</h1>
+      <div class="row g-sm-1">
+        <div class="col-1"></div>
+        <div class="col-2">
+          <div class="card bg-info text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.met_lci %></span>
+              <p class="h5">LCI</p>
+              <p class="h6">Límite de Control Inferior</p>
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-success text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.met_lai %></span>
+              <p class="h5">LAI</p>
+              <p class="h6">Límite de Advertencia Inferior</p> 
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-danger text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.met_lc %></span>
+              <p class="h5">LC</p>
+              <p class="h6">Límite Central</p> 
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-success text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.met_las %></span>
+              <p class="h5">LAS</p>
+              <p class="h6">Límite de Advertencia Superior</p> 
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-info text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.met_lcs %></span>
+              <p class="h5">LCS</p>
+              <p class="h6">Límite de Control Superior</p>
+            </div>
+          </div>                    
+        </div>    
+        <div class="col-1"></div>           
+      </div>
+     
+      <div class="table-responsive">
+        <%= render partial: "pr_management/templates/tendences/partials/amcharts_met" %> 
+      </div>
+    </div>
+  </section>
+
+  <section class="card mb-4">
+    <div class="card-body">
+      <h1 class="text-center">Gráfica de Tendencia -  Monóxido de Carbono (CO)</h1>
+      <div class="row g-sm-1">
+        <div class="col-1"></div>
+        <div class="col-2">
+          <div class="card bg-info text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.mon_lci %></span>
+              <p class="h5">LCI</p>
+              <p class="h6">Límite de Control Inferior</p>
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-success text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.mon_lai %></span>
+              <p class="h5">LAI</p>
+              <p class="h6">Límite de Advertencia Inferior</p> 
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-danger text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.mon_lc %></span>
+              <p class="h5">LC</p>
+              <p class="h6">Límite Central</p> 
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-success text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.mon_las %></span>
+              <p class="h5">LAS</p>
+              <p class="h6">Límite de Advertencia Superior</p> 
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-info text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.mon_lcs %></span>
+              <p class="h5">LCS</p>
+              <p class="h6">Límite de Control Superior</p>
+            </div>
+          </div>                    
+        </div>    
+        <div class="col-1"></div>           
+      </div>
+     
+      <div class="table-responsive">
+        <%= render partial: "pr_management/templates/tendences/partials/amcharts_mon" %> 
+      </div>
+    </div>
+  </section>
+
+  <section class="card mb-4">
+    <div class="card-body">
+      <h1 class="text-center">Gráfica de Tendencia -  Dióxido de Carbono (CO2)</h1>
+      <div class="row g-sm-1">
+        <div class="col-1"></div>
+        <div class="col-2">
+          <div class="card bg-info text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.dio_lci %></span>
+              <p class="h5">LCI</p>
+              <p class="h6">Límite de Control Inferior</p>
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-success text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.dio_lai %></span>
+              <p class="h5">LAI</p>
+              <p class="h6">Límite de Advertencia Inferior</p> 
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-danger text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.dio_lc %></span>
+              <p class="h5">LC</p>
+              <p class="h6">Límite Central</p> 
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-success text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.dio_las %></span>
+              <p class="h5">LAS</p>
+              <p class="h6">Límite de Advertencia Superior</p> 
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-info text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.dio_lcs %></span>
+              <p class="h5">LCS</p>
+              <p class="h6">Límite de Control Superior</p>
+            </div>
+          </div>                    
+        </div>    
+        <div class="col-1"></div>           
+      </div>
+     
+      <div class="table-responsive">
+        <%= render partial: "pr_management/templates/tendences/partials/amcharts_dio" %> 
+      </div>
+    </div>
+  </section>
+
+  <section class="card mb-4">
+    <div class="card-body">
+      <h1 class="text-center">Gráfica de Tendencia - Etileno (C2H4)</h1>
+      <div class="row g-sm-1">
+        <div class="col-1"></div>
+        <div class="col-2">
+          <div class="card bg-info text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.eti_lci %></span>
+              <p class="h5">LCI</p>
+              <p class="h6">Límite de Control Inferior</p>
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-success text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.eti_lai %></span>
+              <p class="h5">LAI</p>
+              <p class="h6">Límite de Advertencia Inferior</p> 
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-danger text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.eti_lc %></span>
+              <p class="h5">LC</p>
+              <p class="h6">Límite Central</p> 
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-success text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.eti_las %></span>
+              <p class="h5">LAS</p>
+              <p class="h6">Límite de Advertencia Superior</p> 
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-info text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.eti_lcs %></span>
+              <p class="h5">LCS</p>
+              <p class="h6">Límite de Control Superior</p>
+            </div>
+          </div>                    
+        </div>    
+        <div class="col-1"></div>           
+      </div>
+     
+      <div class="table-responsive">
+        <%= render partial: "pr_management/templates/tendences/partials/amcharts_eti" %> 
+      </div>
+    </div>
+  </section>
+
+  <section class="card mb-4">
+    <div class="card-body">
+      <h1 class="text-center">Gráfica de Tendencia -  Etano (C2H6)</h1>
+      <div class="row g-sm-1">
+        <div class="col-1"></div>
+        <div class="col-2">
+          <div class="card bg-info text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.eta_lci %></span>
+              <p class="h5">LCI</p>
+              <p class="h6">Límite de Control Inferior</p>
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-success text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.eta_lai %></span>
+              <p class="h5">LAI</p>
+              <p class="h6">Límite de Advertencia Inferior</p> 
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-danger text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.eta_lc %></span>
+              <p class="h5">LC</p>
+              <p class="h6">Límite Central</p> 
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-success text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.eta_las %></span>
+              <p class="h5">LAS</p>
+              <p class="h6">Límite de Advertencia Superior</p> 
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-info text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.eta_lcs %></span>
+              <p class="h5">LCS</p>
+              <p class="h6">Límite de Control Superior</p>
+            </div>
+          </div>                    
+        </div>    
+        <div class="col-1"></div>           
+      </div>
+     
+      <div class="table-responsive">
+        <%= render partial: "pr_management/templates/tendences/partials/amcharts_eta" %> 
+      </div>
+    </div>
+  </section>
+
+  <section class="card mb-4">
+    <div class="card-body">
+      <h1 class="text-center">Gráfica de Tendencia -  Acetileno (C2H2)</h1>
+      <div class="row g-sm-1">
+        <div class="col-1"></div>
+        <div class="col-2">
+          <div class="card bg-info text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.ace_lci %></span>
+              <p class="h5">LCI</p>
+              <p class="h6">Límite de Control Inferior</p>
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-success text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.ace_lai %></span>
+              <p class="h5">LAI</p>
+              <p class="h6">Límite de Advertencia Inferior</p> 
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-danger text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.ace_lc %></span>
+              <p class="h5">LC</p>
+              <p class="h6">Límite Central</p> 
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-success text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.ace_las %></span>
+              <p class="h5">LAS</p>
+              <p class="h6">Límite de Advertencia Superior</p> 
+            </div>
+          </div>                    
+        </div>
+        <div class="col-2">
+          <div class="card bg-info text-white mb-3 mb-xl-1">
+            <div class="p-3 text-center">
+              <span class="display-6"><%= @patron_tendence.ace_lcs %></span>
+              <p class="h5">LCS</p>
+              <p class="h6">Límite de Control Superior</p>
+            </div>
+          </div>                    
+        </div>    
+        <div class="col-1"></div>           
+      </div>
+     
+      <div class="table-responsive">
+        <%= render partial: "pr_management/templates/tendences/partials/amcharts_ace" %> 
+      </div>
+    </div>
+  </section>
+
+
+</div>
+
+

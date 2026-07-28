@@ -1,0 +1,21 @@
+<% title "Ver Fabricante" %>
+
+<!-- Modal View -->
+<div class="modal" id="modal-form" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="staticBackdropLabel">Ver Fabricante</h5>
+        <a href="/im_management/marks" class="btn-close" type="button" ></a>
+      </div>
+      <div class="modal-body">
+        <%= render partial: "im_management/marks/partials/form_show" %> 
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- START Popup View-->
+ <%= render partial: "layouts/popup_view" %> 
+<!-- END Popup View--> 

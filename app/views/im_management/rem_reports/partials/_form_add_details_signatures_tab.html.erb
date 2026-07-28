@@ -1,0 +1,16 @@
+  <%= nested_form_for @main_model, :url => {:action => "update_data"},:html=>{:class=>"needs-validation",:autocomplete =>"off",'data-parsley-validate'=>"true"}, :method =>"post" do |f| %> 
+    <%= f.hidden_field :deleted %>
+     
+    <h5>Firma del Reporte</h5>
+
+    <div class="row pb-2">
+      <div class="col-xl-12">
+	    <%= f.select :rem_signature_id, @rem_signatures.collect { |t| [t.name,t.id]},{},class: "form-select default-select2 text-black",'data-parsley-required'=>"true", :style=>"width: 100%",:required=> true   %>    		
+      </div>
+    </div>
+    
+     <button id="button_save" name="button" type="submit" class="btn btn-primary">
+        <i class="fa-solid fa-floppy-disk"></i> Guardar Firma
+     </button>              
+      
+  <% end %>

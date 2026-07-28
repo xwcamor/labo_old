@@ -1,0 +1,65 @@
+<% title "Configuración" %>
+<%= links  link_to 'Configuraciones', [:configuration_management,:configurations] %> 
+
+
+<div class="content__wrap">
+
+  <div class="row">
+
+    <div class="col-xl-3">
+      <!--Tile-->
+      <div class="card bg-dark text-white mb-3 mb-xl-1">
+        <div class="p-3 text-center">
+          <span class="display-6"><i class="fa fa-flag"></i> Paises</span>
+          <p>Listado de Paises</p>
+          <%= link_to "Mostrar",[:configuration_management, :countries] %> 
+        </div>
+      </div>
+      <!--END : Tile-->
+    </div>
+
+    <% if @user_permission.include?(2) %>
+    <div class="col-xl-3">
+      <!--Tile-->
+      <div class="card bg-success text-white mb-3 mb-xl-1">
+        <div class="p-3 text-center">
+          <span class="display-6"><i class="fa fa-user"></i> Usuarios</span>
+          <p>Usuarios del sistema</p>
+          <%= link_to "Mostrar",[:user_management, :users] %> 
+        </div>
+      </div>
+      <!--END : Tile-->
+    </div>
+    <% end %>
+
+    <% if @user_permission.include?(9) %>
+    <div class="col-xl-3">
+      <!--Tile-->
+      <div class="card bg-secondary text-white mb-3 mb-xl-1">
+        <div class="p-3 text-center">
+          <span class="display-6"><i class="fa-solid fa-user-tie-hair"></i> Perfiles</span>
+          <p>Tipo de Perfil</p>
+          <%= link_to "Mostrar",[:user_management, :profiles] %> 
+        </div>
+      </div>
+      <!--END : Tile-->
+    </div>
+    <% end %>
+    
+    <% if @user_permission.include?(15) %>
+    <div class="col-xl-3">
+      <!--Tile-->
+      <div class="card bg-warning text-white mb-3 mb-xl-1">
+        <div class="p-3 text-center">
+          <span class="display-6"><i class="fa-solid fa-universal-access"></i> Accesos</span>
+          <p>Accesos de los Perfiles creados</p>
+          <%= link_to "Mostrar",[:user_management, :accesses] %> 
+        </div>
+      </div>
+      <!--END : Tile-->
+    </div>
+    <% end %> 
+
+  </div>
+
+</div>  

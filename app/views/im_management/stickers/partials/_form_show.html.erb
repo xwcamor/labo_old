@@ -1,0 +1,121 @@
+<!-- Begin Alert -->
+<%#= flash_messages %>
+<!-- End Alert -->
+ 
+<style>
+* {
+  box-sizing: border-box;
+}
+
+/* Create two equal columns that floats next to each other */
+.column {
+  float: left;
+  
+  padding: 10px;
+  
+}
+
+/* Clear floats after the columns */
+.row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+</style>
+
+ 
+<style>
+table, tr, th, td {
+  border-collapse: collapse;
+  border: 1px solid;
+}
+
+table {
+  border-radius: 1em;
+  outline: 1px solid;
+  outline-offset: -1px;
+  overflow: hidden;
+}
+
+th, td {
+  padding: .5em 1em;
+  vertical-align: middle;
+}
+
+/* 👇 ESTO ES LO NUEVO: aplica a todos los <h5> dentro de la tabla */
+td h5 {
+  margin-bottom: 0;
+}
+</style>
+
+
+
+<div class="printme">
+<%# @main_model = RemCorrelative.find(params[:rem_correlative_id]) %>
+
+     <% @code2 = @main_model.code %>
+
+     <% @qrcode2 = RQRCode::QRCode.new(@code2) %>
+
+      
+    <%  @svg2 = @qrcode.as_svg(  color: '000', module_size: 2) %>
+
+<div class="row">
+  <div class="col-xl-12"  >
+    <table border="1">
+      <tr>
+        <td><h5>Nº Muestra:</h5></td>  <td><h5><%= @main_model.num_test %></h5></td>
+      </tr>
+      <tr>
+        <td><h5>Fecha:</h5></td> <td><h5><%= @main_model.str_date_test_small %></h5></td>
+      </tr>      
+      <% if @main_model.comment.nil? or @main_model.comment.blank? %>
+      <% else %>
+      <tr>
+        <td><h5>Coment.:</h5></td> <td><h5><%= @main_model.comment %></h5></td>
+      </tr>
+      <% end %>  
+      <tr>
+        <td>
+          <%= image_tag("hitachi_logo_new.png", width: 80, height: 50) %>
+        </td>
+        <td>
+            <%= @svg2.html_safe %> 
+        </td>
+        
+      </tr>              
+    </table>
+  </div>
+
+</div>
+<div class="row">
+   <div class="col-2">
+ 
+   </div> 
+    <div class="col-3" >
+
+
+      
+
+   
+  </div>
+</div>  
+
+ 
+</div>
+
+
+<h1 class="no-printme"><button onclick="window.print()">Imprimir</button></h1>
+
+
+ 
+<style>
+@media print {
+  .no-printme { display: none; }
+  .printme {
+    display: block;
+    margin-left: 1mm;
+    margin-top: 1mm; /* 👈 Esto mueve todo 1mm a la derecha SOLO al imprimir */
+  }
+}
+</style>

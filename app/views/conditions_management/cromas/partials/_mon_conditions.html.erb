@@ -1,0 +1,143 @@
+<h1>MONOXIDO DE CARBONO</h1>
+
+<table class="table table-bordered table-sm text-black">
+<thead>
+ <tr>
+  <th class="text-center">Usar</th>
+  <th>Descripción</th>
+  <th>Valor</th>
+ </tr>  
+</thead>
+<tbody>
+  <% if params[:transformer_oil_type_id].to_i == 1 %>
+    <% if params[:transformer_type_id].to_i == 2 %>
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="200 (máximo)" /></td>
+      <td>MINERAL - TRANSFORMADOR DE DISTRIBUCION <5MVA</td>
+      <td>200 (máximo)</td>
+    </tr>
+    <% end %>
+    
+    <% if params[:transformer_type_id].to_i == 1 %>
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="600 (máximo)" /></td>
+      <td>MINERAL - TRANSFORMADOR DE POTENCIA ≥5MVA </td>
+      <td>600 (máximo)</td>
+    </tr>
+    <% end %>
+    
+    <% if params[:transformer_type_id].to_i == 3 %>
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="800 (máximo)" /></td>
+      <td>MINERAL - TRANSFORMADOR DE HORNO</td>
+      <td>800 (máximo)</td>
+    </tr>
+    <% end %>
+    
+    <% if params[:transformer_type_id].to_i == 4 %>
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="1100 (máximo)" /></td>
+      <td>MINERAL - TRANSFORMADOR DE CORRIENTE</td>
+      <td>1100 (máximo)</td>
+    </tr>  
+    <% end %>
+    
+    <% if params[:transformer_type_id].to_i == 5 %>
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="-" /></td>
+      <td>MINERAL - TRANSFORMADOR DE VOLTAJE</td>
+      <td> - </td>
+    </tr>  
+    <% end %>
+
+    <% if params[:transformer_type_id].to_i == 6 %>
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="300 (máximo)" /></td>
+      <td>INSTRUMENTO</td>
+      <td>300 (máximo)</td>
+    </tr>
+    <% end %>
+    
+    <% if params[:transformer_type_id].to_i == 7 %>
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="927 (máximo)" /></td>
+      <td>BUSHING</td>
+      <td>927 (máximo)</td>
+    </tr>  
+    <% end %>
+    
+    <% if params[:transformer_type_id].to_i == 8 %>
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="100 (máximo)" /></td>
+      <td>CABLES</td>
+      <td>100 (máximo)</td>
+    </tr>
+    <% end %>
+
+    <% if params[:transformer_type_id].to_i == 9 %>
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="-" /></td>
+      <td>INTERRUPTOR</td>
+      <td> - </td>
+    </tr>
+    <% end %>
+    
+    <!-- Reactor = VALORES DE POTENCIA -->
+    <% if params[:transformer_type_id].to_i == 11 %>
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="600 (máximo)" /></td>
+      <td>MINERAL - REACTOR</td>
+      <td>600 (máximo)</td>
+    </tr>
+    <% end %>
+
+  <% end %>
+
+  <% if params[:transformer_oil_type_id].to_i == 4 %>
+  <tr>
+    <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="3000 (máximo)" /></td>
+    <td>SILICONA</td>
+    <td>3000 (máximo)</td>
+  </tr>  
+  <% end %>
+
+  <% if params[:transformer_oil_type_id].to_i == 7 %>
+  <tr>
+    <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="1344 (máximo)" /></td>
+    <td>MIDEL</td>
+    <td>1344 (máximo)</td>
+  </tr>  
+  <% end %>
+  
+  <% if params[:transformer_oil_type_id].to_i == 5 %>
+  <tr>
+    <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="161 (máximo)" /></td>
+    <td>VEGETAL - SOYA-FR3</td>
+    <td>161 (máximo)</td>
+  </tr>  
+  <% end %>
+  
+  <% if params[:transformer_oil_type_id].to_i == 6 %>
+  <tr>
+    <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="497 (máximo)" /></td>
+    <td>VEGETAL - GIRASOL</td>
+    <td>497 (máximo)</td>
+  </tr>  
+  <% end %>
+
+  <% if params[:transformer_type_id].to_i == 10 %>
+  <tr>
+    <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="-" /></td>
+    <td>CONMUTADOR</td>
+    <td> - </td>
+  </tr>  
+  <% end %>
+
+</tbody>
+</table>
+
+
+
+<input type="hidden" name="rem_report_detail[cro5_ori]" id="save_value" />
+
+ 

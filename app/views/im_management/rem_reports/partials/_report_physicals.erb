@@ -1,0 +1,377 @@
+<div id="main_logo">
+  <%= render partial: "im_management/rem_reports/partials/report_logo_main", :locals => {:rem_report_detail => @rem_report_detail} %> 
+</div>
+
+<div id="main_info">
+  <%= render partial: "im_management/rem_reports/partials/report_main_info", :locals => {:rem_report_detail => @rem_report_detail} %> 
+</div>
+
+<div id="main_content" style="font-size: 10px;">
+  <div><b style="font-size: 12px;" >RESULTADOS DE ENSAYOS</b></div>
+   
+  <table class="table table-sm border border-dark">
+	<thead>
+	  <tr class="text-center"style="background-color: #E8E8E8">
+	    <td colspan="6" class="border border-dark"><b class="text-center" style="font-size: 14px;">ENSAYOS FISICO-QUIMICOS</b></td>	
+	  </tr>
+	  <tr class="text-center border border-dark">
+	    <th class="border border-dark">ITEM</th>
+	    <th class="border border-dark">NORMA</th>
+	    <th class="border border-dark">ENSAYO</th>
+	    <th class="border border-dark">UNIDAD</th>
+	    <th class="border border-dark">VALOR DE ORIENTACIÓN (*)</th>
+	    <th class="border border-dark">RESULTADO</th>
+	  </tr>
+	</thead>		
+	<tbody>
+	  <% @word_removed= "(máximo)" %>
+	  <% @word_removed2= "(mínimo)" %>
+	  <% if @rem_report_detail.aci_display.to_i == 1 %>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center"><%= rem_report_detail.fiq_item1 %></td>
+		<td class="border border-dark text-center">
+			<% norma, flag = @rem_report_detail.aci_lab_detail&.norma_y_flag %>
+			<%= norma %> <% if flag.present? %><sup>(<%= flag %>)</sup><% end %>
+		</td>
+		<td class="border border-dark">Número Ácido</td>
+		<td class="border border-dark text-center">mgKOH/g </td>
+		<td class="border border-dark text-center"><%= rem_report_detail.aci_ori %></td>
+		<td class="border border-dark text-center" style="background-color: #E8E8E8">
+		<% if rem_report_detail.aci_ori == "-" %>	
+		  <b><%= rem_report_detail.aci_val %></b>		
+		<% else %>
+		  <% @orientation_number_aci = (rem_report_detail.aci_ori.strip.delete! @word_removed ).to_f  %>	
+ 	  	  <% if rem_report_detail.aci_val.to_f <= @orientation_number_aci %>
+ 	  	    <b><% if rem_report_detail.aci_val.to_f < 0.010 %>
+ 	  	    	 
+	                <% if  @rem_report_detail.aci_val.to_f < 0.005 %>
+	                < 0.01
+	                <% else %>
+	                  0.01
+	                <% end %> 	  	    	 
+ 	  	       <% else %>
+ 	  	    	 <%= number_with_precision(rem_report_detail.aci_val , precision: 2 )%>
+ 	  	       <% end %> 	  	    		
+ 	  	    </b>
+		  <% else %>
+		    <b class="text-danger"><%= rem_report_detail.aci_val.to_f.round(2) %></b>
+ 		  <% end %>	
+ 		<% end %>	
+		</td>
+	  </tr>
+	  <% end %>
+
+		<% if @rem_report_detail.f25_display.to_i == 1 %>
+		  <tr class="border border-dark">
+		    <td class="border border-dark text-center"><%= rem_report_detail.fiq_item2 %></td>
+			<td class="border border-dark text-center">
+				<% norma, flag = @rem_report_detail.f25_lab_detail&.norma_y_flag %>
+				<%= norma %> <% if flag.present? %><sup>(<%= flag %>)</sup><% end %>
+			</td>
+		    <td class="border border-dark">Factor de Potencia 25°C,60HZ</td>
+		    <td class="border border-dark text-center">% </td>
+		    <td class="border border-dark text-center"><%= rem_report_detail.f25_ori %></td>
+		    <td class="border border-dark text-center" style="background-color: #E8E8E8">
+		      <% if rem_report_detail.f25_ori == "-" %>  
+		        <b><%= number_with_precision(rem_report_detail.f25_val.to_f, precision: 3) %></b>    
+		      <% else %>
+		        <% @orientation_number_f25 = (rem_report_detail.f25_ori.strip.delete! @word_removed ).to_f  %>  
+		        <% if rem_report_detail.f25_val.to_f <= @orientation_number_f25 %>
+		          <b><%= number_with_precision(rem_report_detail.f25_val.to_f, precision: 3) %></b>
+		        <% else %>
+		          <b class="text-danger"><%= number_with_precision(rem_report_detail.f25_val.to_f, precision: 3) %></b>
+		        <% end %>  
+		      <% end %>  
+		    </td>
+		  </tr>
+		<% end %>
+     
+		<% if @rem_report_detail.f90_display.to_i == 1 %>
+		  <tr class="border border-dark">
+		    <td class="border border-dark text-center"><%= rem_report_detail.fiq_item3 %></td>
+			<td class="border border-dark text-center">
+				<% norma, flag = @rem_report_detail.f90_lab_detail&.norma_y_flag %>
+				<%= norma %> <% if flag.present? %><sup>(<%= flag %>)</sup><% end %>
+			</td>
+		    <td class="border border-dark">Factor de Potencia 90°C,60HZ</td>
+		    <td class="border border-dark text-center">% </td>
+		    <td class="border border-dark text-center"><%= rem_report_detail.f90_ori %></td>
+		    <td class="border border-dark text-center" style="background-color: #E8E8E8">
+		      <% if rem_report_detail.f90_ori == "-" %>  
+		        <b><%= number_with_precision(rem_report_detail.f90_val.to_f, precision: 3) %></b>    
+		      <% else %>
+		        <% @orientation_number_f90 = (rem_report_detail.f90_ori.strip.delete! @word_removed ).to_f  %>  
+		        <% if rem_report_detail.f90_val.to_f <= @orientation_number_f90 %>
+		          <b><%= number_with_precision(rem_report_detail.f90_val.to_f, precision: 3) %></b>
+		        <% else %>
+		          <b class="text-danger"><%= number_with_precision(rem_report_detail.f90_val.to_f, precision: 3) %></b>
+		        <% end %>  
+		      <% end %>
+		    </td>
+		  </tr>
+		<% end %>
+
+		<% if @rem_report_detail.f100_display.to_i == 1 %>
+		  <tr class="border border-dark">
+		    <td class="border border-dark text-center"><%= rem_report_detail.fiq_item4 %></td>
+			<td class="border border-dark text-center">
+				<% norma, flag = @rem_report_detail.f100_lab_detail&.norma_y_flag %>
+				<%= norma %> <% if flag.present? %><sup>(<%= flag %>)</sup><% end %>
+			</td>
+		    <td class="border border-dark">Factor de Potencia 100°C,60HZ</td>
+		    <td class="border border-dark text-center">% </td>
+		    <td class="border border-dark text-center"><%= rem_report_detail.f100_ori %></td>
+		    <td class="border border-dark text-center" style="background-color: #E8E8E8">
+		      <% if rem_report_detail.f100_ori == "-" %>  
+		        <b><%= number_with_precision(rem_report_detail.f100_val.to_f, precision: 3) %></b>    
+		      <% else %>
+		        <% @orientation_number_f100 = (rem_report_detail.f100_ori.strip.delete! @word_removed ).to_f  %>  
+		        <% if rem_report_detail.f100_val.to_f <= @orientation_number_f100 %>
+		          <b><%= number_with_precision(rem_report_detail.f100_val.to_f, precision: 3) %></b>
+		        <% else %>
+		          <b class="text-danger"><%= number_with_precision(rem_report_detail.f100_val.to_f, precision: 3) %></b>
+		        <% end %>  
+		      <% end %>
+		    </td>
+		  </tr>
+		<% end %>
+
+		<% if @rem_report_detail.rig_display.to_i == 1 %>
+		  <tr class="border border-dark">
+		    <td class="border border-dark text-center"><%= rem_report_detail.fiq_item5 %></td>
+			<td class="border border-dark text-center">
+				<% norma, flag = @rem_report_detail.rig_lab_detail&.norma_y_flag %>
+				<%= norma %> <% if flag.present? %><sup>(<%= flag %>)</sup><% end %>
+			</td>
+		    <td class="border border-dark">Rigidez Dieléctrica</td>
+		    <td class="border border-dark text-center">kV/2.0mm </td>
+		    <td class="border border-dark text-center"><%= rem_report_detail.rig_ori %></td>
+		    <td class="border border-dark text-center" style="background-color: #E8E8E8">
+		      <% if rem_report_detail.rig_ori == "-" %>  
+		        <b><%= rem_report_detail.rig_val.to_i %></b>    
+		      <% else %>
+		        <% @orientation_number_rig = (rem_report_detail.rig_ori.strip.delete! @word_removed2 ).to_f  %>  
+		        <% if rem_report_detail.rig_val.to_f >= @orientation_number_rig %>
+		          <b><%= rem_report_detail.rig_val.to_i %></b>
+		        <% else %>
+		          <b class="text-danger"><%= rem_report_detail.rig_val.to_i %></b>
+		        <% end %>  
+		      <% end %>  
+		    </td>
+		  </tr>
+		<% end %>
+
+		<% if @rem_report_detail.rigep_display.to_i == 1 %>
+		  <tr class="border border-dark">
+		    <td class="border border-dark text-center"><%= rem_report_detail.fiq_item6 %></td>
+			<td class="border border-dark text-center">
+				<% norma, flag = @rem_report_detail.rigep_lab_detail&.norma_y_flag %>
+				<%= norma %> <% if flag.present? %><sup>(<%= flag %>)</sup><% end %>
+			</td>
+		    <td class="border border-dark">Rigidez Dieléctrica Electrodos planos</td>
+		    <td class="border border-dark text-center">kV/2.0mm </td>
+		    <td class="border border-dark text-center"><%= rem_report_detail.rigep_ori %></td>
+		    <td class="border border-dark text-center" style="background-color: #E8E8E8">
+		      <% if rem_report_detail.rigep_ori == "-" %>  
+		        <b><%= rem_report_detail.rigep_val.to_i %></b>    
+		      <% else %>
+		        <% @orientation_number_rigep = (rem_report_detail.rigep_ori.strip.delete! @word_removed2 ).to_f  %>  
+		        <% if rem_report_detail.rigep_val.to_f >= @orientation_number_rigep %>
+		          <b><%= rem_report_detail.rigep_val.to_i %></b>
+		        <% else %>
+		          <b class="text-danger"><%= rem_report_detail.rigep_val.to_i %></b>
+		        <% end %>  
+		      <% end %>
+		    </td>
+		  </tr>     
+		<% end %>
+
+      
+      <% if @rem_report_detail.ten_display.to_i == 1 %>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center"><%= rem_report_detail.fiq_item7 %></td>
+		<td class="border border-dark text-center">
+			<% norma, flag = @rem_report_detail.ten_lab_detail&.norma_y_flag %>
+			<%= norma %> <% if flag.present? %><sup>(<%= flag %>)</sup><% end %>
+		</td>
+		<td class="border border-dark">Tension Interfacial</td>
+		<td class="border border-dark text-center">mN/m </td>
+		<td class="border border-dark text-center"><%= rem_report_detail.ten_ori %> </td>
+		<td class="border border-dark text-center" style="background-color: #E8E8E8">
+		<% if rem_report_detail.ten_ori == "-" %>	
+		  <b><%= rem_report_detail.ten_val %></b>		
+		<% else %>
+		  <% @orientation_number_ten = (rem_report_detail.ten_ori.strip.delete! @word_removed2 ).to_f  %>	
+ 	  	  <% if rem_report_detail.ten_val.to_f >= @orientation_number_ten %>
+ 	  	    <b><%= rem_report_detail.ten_val %></b>
+		  <% else %>
+		    <b class="text-danger"><%= rem_report_detail.ten_val %></b>
+ 		  <% end %>	
+ 		<% end %>
+		</td>
+	  </tr>
+	  <% end %>
+      
+      <% if @rem_report_detail.agu_display.to_i == 1 %>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center"><%= rem_report_detail.fiq_item8 %></td>
+		<td class="border border-dark text-center">
+			<% norma, flag = @rem_report_detail.agu_lab_detail&.norma_y_flag %>
+			<%= norma %> <% if flag.present? %><sup>(<%= flag %>)</sup><% end %>
+		</td>
+		<td class="border border-dark">Contenido de Agua</td>
+		<td class="border border-dark text-center">ppm </td>
+		<td class="border border-dark text-center"><%= rem_report_detail.agu_ori %> </td>
+		<td class="border border-dark text-center" style="background-color: #E8E8E8">
+		<% if rem_report_detail.agu_ori == "-" %>	
+		  <b><%= rem_report_detail.agu_val %></b>		
+		<% else %>
+		  <% @orientation_number_agu = (rem_report_detail.agu_ori.strip.delete! @word_removed ).to_f  %>	
+ 	  	  <% if rem_report_detail.agu_val.to_f <= @orientation_number_agu %>
+ 	  	    <b><%= rem_report_detail.agu_val %></b>
+		  <% else %>
+		    <b class="text-danger"><%= rem_report_detail.agu_val %></b>
+ 		  <% end %>	
+ 		<% end %>	
+		</td>
+	  </tr>
+	  <% end %>
+      
+      <% if @rem_report_detail.col_display.to_i == 1 %>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center"><%= rem_report_detail.fiq_item9 %></td>
+		<td class="border border-dark text-center">
+			<% norma, flag = @rem_report_detail.col_lab_detail&.norma_y_flag %>
+			<%= norma %> <% if flag.present? %><sup>(<%= flag %>)</sup><% end %>
+		</td>
+		<td class="border border-dark">Color</td>
+		<td class="border border-dark text-center">- </td>
+		<td class="border border-dark text-center"><%= rem_report_detail.col_ori %> </td>
+		<td class="border border-dark text-center" style="background-color: #E8E8E8">
+		<% if rem_report_detail.col_ori == "-" %>	
+		  <b><%= rem_report_detail.col_val %></b>		
+		<% else %>
+		  <% @orientation_number_col = (rem_report_detail.col_ori.strip.delete! @word_removed ).to_f  %>	
+ 	  	  <% if rem_report_detail.col_val.to_f <= @orientation_number_col %>
+ 	  	    <b><%= rem_report_detail.col_val %></b>
+		  <% else %>
+		    <b class="text-danger"><%= rem_report_detail.col_val %></b>
+ 		  <% end %>
+        <% end %> 		  	
+		</td>
+	  </tr>
+	  <% end %>
+      
+      <% if @rem_report_detail.con_display.to_i == 1 %>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center"><%= rem_report_detail.fiq_item10 %></td>
+		<td class="border border-dark text-center">
+			<% norma, flag = @rem_report_detail.con_lab_detail&.norma_y_flag %>
+			<%= norma %> <% if flag.present? %><sup>(<%= flag %>)</sup><% end %>
+		</td>
+		<td class="border border-dark">Condición Visual</td>
+		<td class="border border-dark text-center">- </td>
+		<td class="border border-dark text-center"><%= rem_report_detail.con_ori %></td>
+		<td class="border border-dark text-center" style="background-color: #E8E8E8"><b><%= rem_report_detail.con_val %></b></td>
+	  </tr>
+	  <% end %>
+      
+      <% if @rem_report_detail.den_display.to_i == 1 %>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center"><%= rem_report_detail.fiq_item11 %></td>
+		<td class="border border-dark text-center">
+			<% norma, flag = @rem_report_detail.den_lab_detail&.norma_y_flag %>
+			<%= norma %> <% if flag.present? %><sup>(<%= flag %>)</sup><% end %>
+		</td>
+		<td class="border border-dark">Densidad Relativa (15 °C/15 °C)</td>
+		<td class="border border-dark text-center">- </td>
+		<td class="border border-dark text-center"><%= rem_report_detail.den_ori %></td>
+		<td class="border border-dark text-center" style="background-color: #E8E8E8">
+		<% if rem_report_detail.den_ori == "-" %>
+		  <b><%= rem_report_detail.den_val %></b>
+		<% else %>
+		  <% @orientation_number_den = (rem_report_detail.den_ori.strip.delete! @word_removed ).to_f  %>	
+ 	  	  <% if rem_report_detail.den_val.to_f <= @orientation_number_den %>
+ 	  	    <b><%= rem_report_detail.den_val %></b>
+		  <% else %>
+		    <b class="text-danger"><%= rem_report_detail.den_val %></b>
+ 		  <% end %>	
+		<% end %>	 		  
+		</td>
+	  </tr>
+	  <% end %>
+
+      <% if @rem_report_detail.r25_display.to_i == 1 %>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center"><%= rem_report_detail.fiq_item12 %></td>
+		<td class="border border-dark text-center">
+			<% norma, flag = @rem_report_detail.r25_lab_detail&.norma_y_flag %>
+			<%= norma %> <% if flag.present? %><sup>(<%= flag %>)</sup><% end %>
+		</td>
+		<td class="border border-dark">Resistividad Volumétrica 25º</td>
+		<td class="border border-dark text-center">omh*cm</td>
+		<td class="border border-dark text-center"><%= rem_report_detail.r25_ori %></td>
+		<td class="border border-dark text-center" style="background-color: #E8E8E8"><b><%= rem_report_detail.r25_val %> Ωcm</b></td>
+	  </tr>
+	  <% end %>
+
+      <% if @rem_report_detail.r100_display.to_i == 1 %>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center"><%= rem_report_detail.fiq_item13 %></td>
+		<td class="border border-dark text-center">
+			<% norma, flag = @rem_report_detail.r100_lab_detail&.norma_y_flag %>
+			<%= norma %> <% if flag.present? %><sup>(<%= flag %>)</sup><% end %>
+		</td>
+		<td class="border border-dark">Resistividad Volumétrica 100º</td>
+		<td class="border border-dark text-center">omh*cm</td>
+		<td class="border border-dark text-center"><%= rem_report_detail.r100_ori %></td>
+		<td class="border border-dark text-center" style="background-color: #E8E8E8"><b><%= rem_report_detail.r100_val %> Ωcm</b></td>
+	  </tr>
+	  <% end %>
+
+
+	</tbody>	
+  </table>
+
+
+(1) Tipo de celda: MC2A, tensión (RMS): 2000VCA / 500VDC<br>
+(A) Acreditado<br>
+(NA) No Acreditado<br>
+<small>
+<i>Esta prueba está acreditada bajo la acreditación del laboratorio ISO/IEC 17025 emitida por la Junta Nacional de Acreditación ANSI-ASQ. Consulte el certificado y el alcance de la acreditación AT-2596.<br>
+This test is accredited under the laboratory’s ISO/IEC 17025 accreditation issued by the ANSI-ASQ National Accreditation Board. Refer to certificate and scope of accreditation AT-2596.</i></small>
+
+  <br><br> 
+  <table class="table-sm border border-dark" style="width:500px">
+    <tbody>
+	  <tr class="border border-dark">	
+	    <td class="border border-dark">(*) Norma de referencia </td>
+		<td class="border border-dark"><%= rem_report_detail.fiq_norm.name rescue "-" %></td>
+	  </tr>
+	  <tr class="border border-dark">	
+	  	<td class="border border-dark">Fecha de Análisis</td>	
+		<td class="border border-dark"><%= rem_report_detail.str_fiq_date rescue "-" %></td>
+	  </tr>
+	  <tr class="border border-dark">	
+	    <td class="border border-dark">Temp. de Muestra en Laboratorio</td>
+		<td class="border border-dark"><%= rem_report_detail.fiq_lab_pre rescue "-" %> °C</td>
+	  </tr>   
+	  <tr class="border border-dark">	
+		<td class="border border-dark">Temperatura Lab</td>	
+		<td class="border border-dark"><%= rem_report_detail.fiq_lab_tem rescue "-" %> °C</td>
+	  </tr>      
+	  <tr class="border border-dark">	
+	    <td class="border border-dark">Humedad Relativa Lab</td>
+		<td class="border border-dark"><%= rem_report_detail.fiq_lab_hum rescue "-" %> %HR</td>
+	  </tr>               
+	</tbody>	
+  </table>
+</div>
+
+
+ 
+ <br><br> 
+
+<div id="main_signature">
+  <%= render partial: "im_management/rem_reports/partials/report_main_signature", :locals => {:rem_report_detail => @rem_report_detail} %>
+</div>

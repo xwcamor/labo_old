@@ -1,0 +1,48 @@
+<!-- Begin Alert -->
+<%= flash_messages %>
+<!-- End Alert -->
+<!-- Begin Table -->
+<table id="data-table-buttons-filterx" class="table  table-hover  ">
+  <thead>
+    <tr class="text-center">
+      <th>Nº de Reporte</th> 
+      <th>Correlativo</th>         
+      <th>OS</th>    
+      <th>Cliente</th>   
+      <th>F.Recepción</th>   
+      <th>F.Entrega</th>   
+      <th>Razón de Análisis</th>  
+      <th>Estado</th>
+ 
+      <th data-orderable="false" class="sorting_disabled">Descargar</th>
+    </tr>
+
+    
+  </thead>
+  <tbody>
+  <% @list_array.each_with_index do |array,index| %>
+    <tr class="text-black text-center" valign="middle">
+      <td><%= array.num_report %></td> 
+      <td><%= array.rem_correlative.str_correlative_number %></td>        
+      <td><%= array.rem_correlative.rem.num_os %></td>  
+      <td><%= array.rem_correlative.rem.customer.name rescue "" %></td>  
+      <td><%= array.date_rec %></td>  
+      <td><%= array.date_ent %></td>  
+      <td><%= array.rem_report_reason.name %></td>  
+      <td><%= array.str_state %></td> 
+ 
+      <td> 
+        <div class="btn-group">
+        <a href="/im_management/rem_reports/<%= array.id %>.pdf" class="btn btn-xs bg-danger text-white" type="button" title="PDF" target="_blank"><i class='fa fa-file-pdf text-white'></i> Formato PDF </a>
+
+        <a href="/im_management/rem_reports/<%= array.id %>.pdf" download="REP-LAB-<%= array.num_report %>" class="btn btn-xs bg-secondary text-white" type="button" title="PDF" target="_blank"><i class='fa fa-file-pdf text-white'></i> Guardar PDF</a>
+        </div>
+      </td>     
+    </tr>
+  <% end %>                  
+  </tbody>
+</table>
+
+<div class="d-flex justify-content-center pt-2 gap-2">
+  <%= will_paginate @list_array, :params => params,:q => @query, :class => 'pagination', :previous_label=>"<i class='fa fa-arrow-left'></i>", :next_label => "<i class='fa fa-arrow-right'></i>",inner_window: 1, outer_window: 1  %>  
+</div>

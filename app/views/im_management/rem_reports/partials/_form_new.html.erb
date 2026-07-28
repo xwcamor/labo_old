@@ -1,0 +1,51 @@
+<!-- Begin Alert -->
+<%#= flash_messages %>
+<!-- End Alert -->
+<!-- Begin Form -->
+<%= nested_form_for [ :im_management, @main_model],:html=>{:class=>"needs-validation",:autocomplete =>"off",'data-parsley-validate'=>"true"} do |f| %> 
+<!-- begin Body -->
+<%= f.hidden_field :rem_correlative_id , :value=>@rem_correlative.id %>
+
+<% if RemReport.where("deleted=0 AND rem_correlative_id = ?", @rem_correlative.id ).size == 0 %>
+<%= f.hidden_field :type_report , :value=> 0 %>
+<% else %>
+<%= f.hidden_field :type_report , :value=> 1 %>
+<% end %>
+
+
+<div id="main-info">
+  <p class="bg-primary text-white"> Referencia </p>
+  <%= render partial: "im_management/rem_reports/partials/form_new_data_customer", :locals => {:f => f }  %>  
+</div>
+
+<div id="main-info2">
+  <p class="bg-primary text-white"> Datos del Equipo </p>
+  <%= render partial: "im_management/rem_reports/partials/form_new_data_transformer" %> 
+</div>
+ 
+<div id="main-info3">
+  <p class="bg-primary text-white"> Datos de la Muestra </p>
+  <%= render partial: "im_management/rem_reports/partials/form_new_data_correlative", :locals => {:f => f }  %> 
+</div>
+
+<div id="main-info4">
+  <p class="bg-primary text-white"> Análisis</p>
+  <%= render partial: "im_management/rem_reports/partials/form_new_data_tests", :locals => {:f => f }  %> 
+</div>
+</div><!-- trick to froze footer -->
+
+
+<!-- End Body -->
+<!-- Begin Footer -->
+<div class="modal-footer" style="justify-content: center;">
+  <a href="/im_management/rems/<%= @rem_correlative.rem_id %>" class="btn btn-secondary"type="button" >
+    <i class="fa-solid fa-close"></i> Cerrar
+  </a>
+  <button id="button_save" name="button" type="submit" class="btn btn-primary">
+    <i class="fa-solid fa-floppy-disk"></i> Guardar Reporte
+  </button>        
+</div>
+<!-- End Footer -->
+<% end %>
+<!-- End form -->
+  

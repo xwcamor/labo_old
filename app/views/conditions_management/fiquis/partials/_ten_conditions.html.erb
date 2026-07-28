@@ -1,0 +1,138 @@
+<h1>TENSION INTERFACIAL</h1>
+
+<table class="table table-bordered table-sm text-black">
+<thead>
+ <tr>
+  <th class="text-center">Usar</th>
+  <th>Descripción</th>
+  <th>Valor</th>
+ </tr>  
+</thead>
+<tbody>
+
+  
+  <!-- INICIO CONMUTADOR-->
+  <% if params[:transformer_type_id].to_i == 10 %>
+  <tr>
+    <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="-" /></td>
+    <td>CONMUTADOR NUEVO SIN VALOR</td>
+    <td>-</td>
+  </tr>
+  <tr>
+    <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="25.0 - mínimo" /></td>
+    <td>CONMUTADOR EN SERVICIO</td>
+    <td>25.0 - mínimo</td>
+  </tr>  
+  <!-- FIN CONMUTADOR-->
+  <% else %>
+    <!-- INICIO MINERAL-->
+    <% if params[:transformer_oil_type_id].to_i == 1 %> 
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="40.0 - mínimo" /></td>
+      <td>MINERAL - NUEVO</td>
+      <td>40.0 - mínimo</td>
+    </tr>
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="38.0 - mínimo" /></td>
+      <td>MINERAL ANTES DE ENERGIZAR </td>
+      <td>38.0 - mínimo</td>
+    </tr>
+ 
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="25.0 - mínimo" /></td>
+      <td>MINERAL EN SERVICIO ≤69 KV</td>
+      <td>25.0 - mínimo</td>
+    </tr>
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="30.0 - mínimo" /></td>
+      <td>MINERAL EN SERVICIO >69-<230KV</td>
+      <td>30.0 - mínimo</td>
+    </tr>
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="32.0 - mínimo" /></td>
+      <td>MINERAL EN SERVICIO ≥230</td>
+      <td>32.0 - mínimo</td>
+    </tr>    
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="35.0 - mínimo" /></td>
+      <td>MINERAL TRATADO</td>
+      <td>35.0 - mínimo</td>
+    </tr>
+    <!-- FIN MINERAL-->
+
+    <!-- INICIO SILICONA-->
+    <% elsif params[:transformer_oil_type_id].to_i == 4 %> 
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="-" /></td>
+      <td>SILICONA SIN VALOR</td>
+      <td>-</td>
+    </tr>  
+ 
+    <!-- FIN SILICONA-->
+
+    <!-- INICIO MIDEL-->
+    <% elsif params[:transformer_oil_type_id].to_i == 7 %> 
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="-" /></td>
+      <td>MIDEL SIN VALOR</td>
+      <td>-</td>
+    </tr> 
+    <!-- FIN MIDEL-->  
+
+    <!-- INICIO VEGETAL-->
+    <% elsif params[:transformer_oil_type_id].to_i == 5 or params[:transformer_oil_type_id].to_i == 6 %> 
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="-" /></td>
+      <td>VEGETAL NUEVO</td>
+      <td>-</td>
+    </tr> 
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="-" /></td>
+      <td>VEGETAL ANTES DE ENERGIZAR</td>
+      <td>-</td>
+    </tr> 
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="10.0 - mínimo" /></td>
+      <td>VEGETAL USADO ≤69 KV</td>
+      <td>10.0 - mínimo</td>
+    </tr>
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="12.0 - mínimo" /></td>
+      <td>VEGETAL USADO >69-230 KV</td>
+      <td>12.0 - mínimo</td>
+    </tr>
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="14.0 - mínimo" /></td>
+      <td>VEGETAL USADO ≥230 KV</td>
+      <td>14.0 - mínimo</td>
+    </tr>        
+    <!-- FIN VEGETAL-->
+    <% else %>
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="-" /></td>
+      <td>SIN VALOR</td>
+      <td> - </td>
+    </tr>
+    <% end %>
+
+
+  <% end %>
+
+
+</tbody>
+</table>
+
+
+
+<input type="hidden" name="rem_report_detail[ten_ori]" id="save_value" />
+
+ 

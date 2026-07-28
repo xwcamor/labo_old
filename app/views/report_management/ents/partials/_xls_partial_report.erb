@@ -1,0 +1,64 @@
+<html>
+ <head>
+   <meta charset="utf-8">
+   <style type="text/css">
+	td span 
+	{
+	  -ms-writing-mode: tb-rl;
+	  -webkit-writing-mode: vertical-rl;
+	  writing-mode: vertical-rl;
+	  transform: rotate(180deg);
+	  white-space: nowrap;
+	}   	
+
+   </style>
+ </head>
+ <body>
+  
+
+     
+
+    <h3>LISTADO DE ENTREGA DE REPORTES</h2>
+    <table border="2">
+      <thead>
+	   <tr bgcolor="D8D8D8" align="center" valign="middle">
+	     <td>Nº REPORTE</td>
+	     <td>Nº DE MUESTRA</td>
+	     <td>Nº ORDEN DE SERVICIO</td>
+	     <td>CLIENTE</td>
+	     <td>Nº SERIE DEL TRANSFORMADOR</td>
+	     <td>FECHA DE RECEPCION</td>
+	     <td>FECHA DE ENTREGA</td>
+	     <td>RAZÓN DE ANÁLISIS</td>
+	     <td>ESTADO</td>
+	   </tr>     
+	  </thead>
+	  <tbody>
+<% @export_results.each_with_index do |rem,index| %>	
+    <% @list_rem_reports = RemReport.where("state=0 AND deleted=0 AND type_report=0 AND rem_correlative_id IN (?)",rem.rem_correlatives.map { |e| e.id })%>
+    <% if @list_rem_reports.where("deleted=0 ").size > 0 %>  	
+	  	<% @list_rem_reports.each_with_index do |rem_report| %>
+	  	<tr align="center" valign="middle">
+	  	  <td><%= rem_report.num_report %></td>
+	      <td><%= rem_report.rem_correlative.str_correlative_number %></td>      
+	      <td><%= rem_report.rem_correlative.rem.num_os %></td>
+	      <td><%= rem_report.rem_correlative.rem.customer.name  rescue ""%></td>
+	      <td><%= rem_report.rem_correlative.transformer.num_serie %></td>
+	      <td><%= rem_report.str_date_rec %></td>  
+	      <td><%= rem_report.str_date_ent %></td> 
+	      <td><%= rem_report.rem_report_reason.name.upcase %></td>       
+	      <td><%= rem_report.str_state.upcase %></td>  
+	  	</tr>
+	  	<% end %>
+	<% end %> 
+<% end %>
+	  </tbody> 
+	</table>
+
+
+  
+
+    
+
+  </body>
+</html>

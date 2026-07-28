@@ -1,0 +1,30 @@
+<table id="data-table-buttons-filter" class="table  table-hover">
+  <thead>
+    <tr class="text-center">
+      <th>Perfil</th>
+      <th>Descripción</th>
+      <th data-orderable="false" class="sorting_disabled">Acciones</th>
+    </tr>
+    <tr class="text-center filter_row">
+      <th>Perfil</th>
+      <th>Descripción</th>
+      <td> </td>
+    </tr>            
+  </thead>
+  <tbody>
+    <% @list_profiles.each  do |profile| %>
+    <tr class="text-center" valign="middle">            
+      <td><%= profile.name %></td>
+      <td><%= profile.description %></td>
+      <td>
+        <%= link_to "<i class='fa fa-eye'></i>".html_safe, [:user_management, profile] ,{:title=>"Ver",class: "btn btn-xs btn-default"} %>
+
+        <%= link_to "<i class='fa fa-pencil'></i>".html_safe, [:edit, :user_management, profile] ,{:title=>"Editar",:class=>"btn btn-xs btn-default"} %>
+
+        <%= link_to "<i class='fa fa-trash'></i>".html_safe, [:user_management, profile], method: :delete, data: {confirm: "¿Estás seguro?"},class: "btn btn-xs btn-default"  %>
+
+      </td>
+    </tr>
+    <% end %>                  
+  </tbody>
+</table>

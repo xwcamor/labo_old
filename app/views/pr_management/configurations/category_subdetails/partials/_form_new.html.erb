@@ -1,0 +1,54 @@
+<table class="table table-striped">
+<thead>
+  <tr class="text-center">
+  	<th>Categoría - Módulo</th>
+    <th>Nombre</th>
+    <th>Posición</th>
+    <th>Tipo</th>
+    <th>Requerido</th>
+    <th>¿Tiene Cálculo?</th>
+    <th>Bloquear Edición</th>
+    <th>¿Es Constante?</th>
+    <th>Valor de la Constante</th>
+    <th>Mostrar en Reporte</th>
+  </tr>   
+</thead>
+<tbody>
+  <tr class="text-center">
+  	<td><%= f.select :lab_category_detail_id, @category_details.collect { |t| [t.lab_category_detail_type.name + " - " + t.name,t.id]},{},class: "form-select default-select2",'data-parsley-required'=>"true",:required=> true  %></td> 
+
+    <td><%= f.text_area :name,  class: 'form-control text-black','data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td> 
+
+    <td><%= f.number_field :num_pos,  class: 'form-control text-black','data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td> 
+    
+    <td><%= f.select :lab_category_sub_detail_type_id, @category_sub_detail_types.collect { |t| [ t.name,t.id]},{},class: "form-select default-select2",'data-parsley-required'=>"true",:required=> true  %></td> 
+
+    <td><%= f.select :is_required , [ ["No",0], ["Si",1] ],{}, class: 'text-black mt-2'  %></td> 
+
+    <td><%= f.select :is_blur , [ ["No",0], ["Si",1] ],{}, class: 'text-black mt-2'  %></td> 
+
+    <td><%= f.select :is_blocked , [ ["No",0], ["Si",1] ],{}, class: 'text-black mt-2'  %></td>  
+
+    <td><%= f.select :is_reuse , [ ["No",0], ["Si",1] ],{}, class: 'text-black mt-2'  %></td>  
+
+    <td><%= f.text_field :reuse_value,  class: 'form-control text-black', placeholder: "Opcional."  %></td> 
+
+    <td><%= f.select :report_use , [ ["No",0], ["Si",1] ],{}, class: 'text-black mt-2'  %></td>  
+  </tr>
+</tbody>
+</table> 
+
+<table class="table table-striped" id="nested_table">
+<thead>
+  <tr class="text-center">
+    <th>Opciones (select)</th>
+  </tr>   
+</thead>
+<tbody>
+  <%= f.fields_for :lab_category_sub_detail_options, :wrapper => false do |nested_form| %>
+  <tr class="fields">
+    <td><%= nested_form.text_field :name,  class: 'form-control text-black','data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true  %></td>
+  </tr>
+  <% end %> 
+</tbody>
+</table>

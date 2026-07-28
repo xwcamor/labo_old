@@ -1,0 +1,76 @@
+<%= f.hidden_field :lab_id, :value=> @lab.id %>
+<%= f.hidden_field :user_id, :value=> current_user.id %>
+<%= f.hidden_field :lab_file_id, :value=> params[:lab_file_id]%>
+
+<!-- BEGIN CONDITION TO VALIDATE TIPE MUESTRA = 2 -->
+<input type="hidden" id="num_test" name="lab_detail[num_test]">
+<!-- END CONDITION TO VALIDATE TIPE MUESTRA = 2 -->
+ 
+<!-- Begin Alert -->
+<%= flash_messages %>
+<!-- End Alert -->
+ 
+<div class="form-group row text-black">
+  <label class="col-xl-2 col-form-label mt-3">Seleccion el Tipo de Muestra</label>
+  <div class="col-xl-4 col-form-label">
+    <!-- CONDITION TO DISPLAY GROUPED -->
+    <% if @lab.lab_category_detail.is_grouped == 1 %>
+      <select class="form-control text-black" name="lab_detail[lab_detail_type_id]"> 
+        <option value="2">Muestra</option>
+      </select>
+    <% else %>
+      <% @count_patron = LabDetail.where("deleted=0 AND lab_id = ? AND lab_detail_type_id = 1",params[:lab_id]).size %>        
+      <% @count_dupli =  LabDetail.where("deleted=0 AND lab_id = ? AND lab_detail_type_id = 3",params[:lab_id]).size %>    
+      <% if @count_dupli.to_i > 0 && @count_patron.to_i > 0 %>
+        <%= f.select :lab_detail_type_id, @lab_detail_types.collect { |t| [t.name,t.id]},{selected: 2},class: "form-select  text-black",'data-parsley-required'=>"true",:required=> true, :autofocus=>"" %>
+      <% else %> 
+        <select class="form-select  text-black" data-parsley-required="true" required="required" autofocus="autofocus" name="lab_detail[lab_detail_type_id]" id="lab_detail_lab_detail_type_id"> 
+          <option value="1">Patrón Control</option> 
+          <option value="3">Duplicado</option>
+        </select>        
+      <% end %>
+    <% end %>
+  </div>
+
+  <% @display_import_button = @lab_category_sub_details.where("is_imported = 1 AND lab_category_detail_id = ?",params[:lab_category_detail_id]) %>
+  <% if @display_import_button.size > 0  %>
+  <label class="col-xl-2 col-form-label mt-3">Opción de Importar Datos en Formato TXT</label>
+  <div class="col-xl-4 col-form-label">
+    <a href="/pr_management/templates/imports/new?lab_category_detail_id=<%= params[:lab_category_detail_id]%>&lab_id=<%= params[:lab_id] %>" class="btn btn-dark"type="button"  title="Lecutura TXT">
+      <i class="fa-solid fa-upload"></i> Lectura de Archivo TXT
+    </a>  
+  </div>  
+  <% end %>
+  
+</div>   
+
+<table class="table table-striped" id="nested_table">
+<thead>
+  <tr class="text-center">
+    <% @lab_category_sub_details.each do |lab_category_sub_detail| %>
+    <th><%= simple_format(lab_category_sub_detail.name) %></th>
+    <% end %>
+  </tr>   
+</thead>
+<tbody>
+  <% if params[:lab_category_detail_id].to_i == 16 %>
+    <%= render :partial => 'pr_management/templates/lab_details/partials/form_new_nested_poli', :locals => {:f => f} %> 
+  <% else %>
+    <%= render :partial => 'pr_management/templates/lab_details/partials/form_new_nested', :locals => {:f => f} %> 
+  <% end %>  
+</tbody>
+</table> 
+
+
+<!-- Script to duplicate value  -->
+<script>
+  $('#col1').keyup(function () {
+    $('#num_test').val($(this).val().trim().replace(/ /g, ''))  ; // <-- reverse your selectors here
+    $('#col1').val($(this).val().trim().replace(/ /g, ''))  ;
+  });
+</script>
+
+<script>
+  var numero_muestra = document.getElementById('col1').value ; 
+  document.getElementById('num_test').value = numero_muestra;
+</script>

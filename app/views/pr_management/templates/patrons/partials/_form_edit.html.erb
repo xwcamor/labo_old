@@ -1,0 +1,16 @@
+<table id="data-table-buttons-filter" class="table table-hover align-middle">
+  <thead>
+    <tr valign="middle" align="center" class="text-center">
+      <% @lab_category_sub_details.each do |label| %>
+      <th><%= simple_format(label.name) %></th>
+      <% end %>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+	<%= f.fields_for :lab_category_sub_details, f.object.lab_category_sub_details.where('deleted=0 AND is_reuse=1').order('lab_category_sub_details.num_pos ASC'),  :wrapper => false do |nested_form| %>
+	  <td><%= nested_form.text_field :reuse_value,  class: 'form-control text-black','data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true  %></td>
+	<% end %>
+    </tr>
+  </tbody>
+</table>

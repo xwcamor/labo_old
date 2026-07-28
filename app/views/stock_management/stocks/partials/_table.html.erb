@@ -1,0 +1,45 @@
+<!-- Begin Alert -->
+<%= flash_messages %>
+<!-- End Alert -->
+<!-- Begin Table -->
+<table id="data-table-buttons-filter" class="table  table-hover  ">
+  <thead>
+    <tr class="text-center">
+      <th>Código</th>
+      <th>Nombre</th> 
+      <th>Unidad</th>    
+      <th>Stock</th>
+      <th data-orderable="false" class="sorting_disabled">Acciones</th>             
+    </tr>
+
+    <tr  class="text-center filter_row">
+      <th>Código</th>
+      <th>Nombre</th> 
+      <th>Unidad</th>    
+      <th>Stock</th>
+      <td></td>
+    </tr>      
+  </thead>
+  <tbody>
+  <% @list_array.each do |array| %>
+    <tr class="text-black text-center" valign="middle">
+      
+      <td><%= array.code %></td>
+      <td><%= array.name %></td>  
+      <td><%= array.stock_unit.name %></td>  
+      <td><%= array.qty %></td>
+
+      <td data-orderable="false" class="sorting_disabled">
+        <div class="btn-group"> 
+          <a href="/stock_management/stocks/<%= array.id %>" class="btn btn-xs bg-success text-white" type="button" title="Ver" ><i class='fa fa-eye text-white'></i>    </a>
+           
+          <a href="/stock_management/stocks/<%= array.id %>/edit" class="btn btn-xs bg-warning text-white" type="button" title="Editar" ><i class='fa fa-pencil text-white'></i>    </a>
+            
+          <a href="/stock_management/stocks/<%= array.id %>/delete" class="btn btn-xs bg-danger text-white" type="button" title="Eliminar" ><i class='fa fa-trash text-white'></i>    </a>
+         
+        </div>        
+      </td>        
+    </tr>
+  <% end %>                  
+  </tbody>
+</table>

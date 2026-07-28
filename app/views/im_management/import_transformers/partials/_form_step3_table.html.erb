@@ -1,0 +1,154 @@
+<table id="data-table-buttons-filter" class="table  table-hover text-black">
+	<thead>
+		<tr>
+		  <th>Locación</th>    
+	      <th>Nº Serie</th> 
+	      <th>Tag</th> 
+	      <th>Voltaje (Kv)</th> 
+	      <th>Potencia (MVA)</th> 
+	      <th>Marca</th> 
+	      <th>Año de Fabricación</th>
+	      <th>Tipo de Aceite</th> 
+	      <th>Tipo de Equipo</th> 
+	      <th>Marca de Aceite</th> 
+	      <th>Cantidad de Aceite</th> 
+	      <th>Unidad de Medida del Aceite</th>  
+	      <th>Conmutador</th> 
+	      <th>Sistema de Expansión</th> 
+		</tr>
+	    <tr  class="text-center filter_row">
+		  <th>Buscar</th>    
+	      <th>Buscar</th>    
+	      <th>Buscar</th>    
+	      <th>Buscar</th>    
+	      <th>Buscar</th>    
+	      <th>Buscar</th>    
+	      <th>Buscar</th>    
+	      <th>Buscar</th>    
+	      <th>Buscar</th>    
+	      <th>Buscar</th>    
+	      <th>Buscar</th>    
+	      <th>Buscar</th>    
+	      <th>Buscar</th>     
+	      <th>Buscar</th>    
+	    </tr>  		
+	</thead>
+	<tbody>
+		<% @list_array.each do |array| %>
+		<tr>
+	      <td><%= array.location %></td>
+
+	      <td>
+	      	<%# @transformer = Transformer.find_by(deleted: 0, num_serie: array.num_serie, customer_id: params[:customer_id]) %>
+	      	<% @transformer = Transformer.find_by(deleted: 0, num_serie: array.num_serie ) %>
+	      	<% if @transformer.present? %>
+	      	<p class="bg-danger text-white" title="Ya Existe"><%= array.num_serie.delete(" \t\r\n") %></p><% @error_col="error" %>
+	      	<% else %>
+	      	<%= array.num_serie.delete(" \t\r\n") %>
+	      	<% end %>	      	
+	      </td>
+
+	      <td><%= array.num_tag %></td>
+
+	      <td><%= array.num_ten %></td> 
+	      
+	      <td><%= array.num_pot %></td>
+	      
+	      <td>
+	      	<% @mark = Mark.find_by(deleted: 0, name: array.mark) %>
+	      	<% if @mark.present? %>
+	      	  <%= array.mark %>
+	      	<% else %>
+	          <p class="bg-danger text-white" title="No Existe"><%= array.mark %></p>
+	          <% @error_col="error" %>
+	      	  <% if array.mark.strip.empty? or array.mark.blank? %>
+	      	    <p class="bg-danger text-white" title="No Existe">Campo Vacio</p><% @error_col="error" %> 
+	      	  <% end %>		          
+	      	<% end %>	      	
+	      </td>
+
+	      <td><%= array.age %></td> 
+
+	      <td>
+	      	<% @oil_type = OilType.find_by(deleted: 0, name: array.oil_type) %>
+	      	<% if @oil_type.present? %>
+	      	  <%= array.oil_type %>
+	      	<% else %>
+	      	  <p class="bg-danger text-white" title="No Existe"><%= array.oil_type %></p>
+	      	  <% @error_col="error" %>
+	      	  <% if array.oil_type.strip.empty? or array.oil_type.blank? %>
+	      	    <p class="bg-danger text-white" title="No Existe">Campo Vacio</p><% @error_col="error" %> 
+	      	  <% end %>	 	      	  
+	      	<% end %>	      	
+	      </td>   
+
+	      <td>
+	      	<% @transformer_type = TransformerType.find_by(deleted: 0, name: array.transformer_type) %>
+	      	<% if @transformer_type.present? %>
+	      	  <%= array.transformer_type %>
+	      	<% else %>
+	      	  <p class="bg-danger text-white" title="No Existe"><%= array.transformer_type %></p>
+	      	  <% @error_col="error" %>
+	      	  <% if array.transformer_type.strip.empty? or array.transformer_type.blank? %>
+	      	    <p class="bg-danger text-white" title="No Existe">Campo Vacio</p><% @error_col="error" %> 
+	      	  <% end %>	      	  
+	      	<% end %>	      	
+	      </td>   
+
+	      <td>
+	      	<% @transformer_oil_mark = TransformerOilMark.find_by(deleted: 0, name: array.transformer_oil_mark) %>
+	      	<% if @transformer_oil_mark.present? %>
+	      	  <%= array.transformer_oil_mark %>
+	      	<% else %>
+	      	  <p class="bg-danger text-white" title="No Existe"><%= array.transformer_oil_mark %></p>
+	      	  <% @error_col="error" %>
+	      	  <% if array.transformer_oil_mark.strip.empty? or array.transformer_oil_mark.blank? %>
+	      	    <p class="bg-danger text-white" title="No Existe">Campo Vacio</p><% @error_col="error" %> 
+	      	  <% end %>		      	  
+	      	<% end %>	      	
+	      </td>  
+
+	      <td><%= array.oil_qty rescue "" %></td>
+	      
+	      <td>
+	      	<% @transformer_oil_unit = TransformerOilUnit.find_by(deleted: 0, name: array.transformer_oil_unit) %>
+	      	<% if @transformer_oil_unit.present? %>
+	      	  <%= array.transformer_oil_unit %>
+	      	<% else %>
+	      	  <p class="bg-danger text-white" title="No Existe"><%= array.transformer_oil_unit %></p>
+	      	  <% @error_col="error" %>
+	      	  <% if array.transformer_oil_unit.strip.empty? or array.transformer_oil_unit.blank? %>
+	      	    <p class="bg-danger text-white" title="No Existe">Campo Vacio</p><% @error_col="error" %> 
+	      	  <% end %>	    	      	  
+	      	<% end %>	      	
+	      </td>  
+
+	      <td>
+	      	<% @conmutation_type = ConmutationType.find_by(deleted: 0, name: array.conmutation_type) %>
+	      	<% if @conmutation_type.present? %>
+	      	  <%= array.conmutation_type %>
+	      	<% else %>
+	      	  <p class="bg-danger text-white" title="No Existe"><%= array.conmutation_type rescue "" %></p>
+	      	  <% @error_col="error" %>
+	      	  <% if array.conmutation_type.strip.empty? or array.conmutation_type.blank? %>
+	      	    <p class="bg-danger text-white" title="No Existe">Campo Vacio</p><% @error_col="error" %> 
+	      	  <% end %>	      	  
+	      	<% end %>	      	
+	      </td>  
+
+	      <td>
+	      	<% @transformer_preservation = TransformerPreservation.find_by(deleted: 0, name: array.transformer_preservation) %>
+	      	<% if @transformer_preservation.present? %>
+  	      	    <%= array.transformer_preservation %>
+	      	<% else %>
+	      	  <p class="bg-danger text-white" title="No Existe"><%= array.transformer_preservation %></p><% @error_col="error" %>
+	      	  <% if array.transformer_preservation.strip.empty? or array.transformer_preservation.blank? %>
+	      	    <p class="bg-danger text-white" title="No Existe">Campo Vacio</p><% @error_col="error" %> 
+	      	  <% end %>
+	      	<% end %>	      	
+	      </td>
+		</tr>
+		<% end %>
+	</tbody>
+</table>
+

@@ -1,0 +1,30 @@
+<script src="/assets/pages/form-validation.js" defer></script>
+<script src="/assets/plugins/parsley/parsley.min.js"></script>
+<script src="/assets/plugins/parsley/i18n/es.js"></script>
+
+<script type="text/javascript">
+// $(function () {
+//   $('#form-validate').parsley().on('field:validated', function() {
+//     var ok = $('.parsley-error').length === 0;
+//     $('.bs-callout-info').toggleClass('hidden', !ok);
+//     $('.bs-callout-warning').toggleClass('hidden', ok);
+//   })
+//   .on('form:submit', function() {
+//             return true; // Don't submit form for this demo
+//           });
+// });	
+	
+</script>
+
+<script>
+  $("form").on('submit', function(){
+  //e.preventDefault(); //prevent submit to next page
+  var form = $(this);
+  form.parsley().validate();
+
+  if ($(this).parsley().isValid()){
+    //alert('bloqueando button');
+    document.getElementById('button_save').disabled = true
+  }
+});
+</script> 

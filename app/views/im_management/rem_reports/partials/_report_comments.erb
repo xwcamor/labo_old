@@ -1,0 +1,140 @@
+<div id="main_logo">
+  <%= render partial: "im_management/rem_reports/partials/report_logo_parcial", :locals => {:rem_report_detail => @rem_report_detail} %> 
+</div>
+
+<div id="main_info">
+  <%= render partial: "im_management/rem_reports/partials/report_main_info", :locals => {:rem_report_detail => @rem_report_detail} %> 
+</div>
+
+<div id="main_content" style="font-size: 12px;">
+  <div><b style="font-size: 14px;" >ANÁLISIS DE RESULTADOS (opiniones e interpretaciones):</b></div>
+
+ 
+  <table class="table  border border-dark">
+    <% if @rem_report_detail.aci_display.to_i   == 1 or
+          @rem_report_detail.f25_display.to_i   == 1 or 
+          @rem_report_detail.f90_display.to_i   == 1 or
+          @rem_report_detail.f100_display.to_i  == 1 or
+          @rem_report_detail.rig_display.to_i   == 1 or
+          @rem_report_detail.rigep_display.to_i == 1 or
+          @rem_report_detail.ten_display.to_i   == 1 or 
+          @rem_report_detail.agu_display.to_i   == 1 or
+          @rem_report_detail.col_display.to_i   == 1 or
+          @rem_report_detail.con_display.to_i   == 1 or
+          @rem_report_detail.den_display.to_i   == 1 or
+          @rem_report_detail.r25_display.to_i   == 1 or
+          @rem_report_detail.r100_display.to_i  == 1 %>
+  	<tr>
+  	  <td class="border border-dark" style="vertical-align: middle; background-color: #E8E8E8">FISICOQUIMICO</td>
+  	  <td class="border border-dark"><%= simple_format(@rem_report_detail.fiq_comment) rescue "" %></td>
+  	</tr>
+  	<% end %>
+
+    <% if @rem_report_detail.cro_display.to_i == 1 %>
+  	<tr>
+  	  <td class="border border-dark" style="vertical-align: middle; background-color: #E8E8E8">CROMATOGRAFICO</td>
+  	  <td class="border border-dark"><%= simple_format(@rem_report_detail.cro_comment) rescue "" %></td>
+  	</tr>
+    <% end %>
+
+    <% if @rem_report_detail.pcb_display.to_i == 1 %>  	
+  	<tr>
+  	  <td class="border border-dark" style="vertical-align: middle; background-color: #E8E8E8">PCB</td>
+  	  <td class="border border-dark"><%= simple_format(@rem_report_detail.pcb_comment) rescue "" %></td>
+  	</tr>
+  	<% end %>
+
+    <% if @rem_report_detail.fur_display.to_i == 1 %>  	
+  	<tr>
+  	  <td class="border border-dark" style="vertical-align: middle; background-color: #E8E8E8">FURANOS</td>
+  	  <td class="border border-dark"><%= simple_format(@rem_report_detail.fur_comment) rescue "" %></td>
+  	</tr>
+  	<% end %>
+
+    <% if @rem_report_detail.par_display.to_i == 1 %>  	
+  	<tr>
+  	  <td class="border border-dark" style="vertical-align: middle; background-color: #E8E8E8">PARTICULAS</td>
+  	  <td class="border border-dark"><%= simple_format(@rem_report_detail.par_comment) rescue "" %></td>
+  	</tr>
+  	<% end %>
+
+    <% if @rem_report_detail.azu_display.to_i == 1 %>  	
+  	<tr>
+  	  <td class="border border-dark" style="vertical-align: middle; background-color: #E8E8E8">AZUFRE CORROSIVO</td>
+  	  <td class="border border-dark"><%= simple_format(@rem_report_detail.azu_comment) rescue "" %></td>
+  	</tr>
+  	<% end %>
+
+    <% if @rem_report_detail.sed_display.to_i == 1 %>  	
+  	<tr>
+  	  <td class="border border-dark" style="vertical-align: middle; background-color: #E8E8E8">SEDIMENTOS</td>
+  	  <td class="border border-dark"><%= simple_format(@rem_report_detail.sed_comment) rescue "" %></td>
+  	</tr>
+  	<% end %>
+
+    <% if @rem_report_detail.met_display.to_i == 1 %>  	
+  	<tr>
+  	  <td class="border border-dark" style="vertical-align: middle; background-color: #E8E8E8">METALES EN ACEITE</td>
+  	  <td class="border border-dark"><%= simple_format(@rem_report_detail.met_comment) rescue "" %></td>
+  	</tr>
+  	<% end %>
+
+    <% if @rem_report_detail.vis_display.to_i == 1 %>  	
+  	<tr>
+  	  <td class="border border-dark" style="vertical-align: middle; background-color: #E8E8E8">VISCOCIDAD</td>
+  	  <td class="border border-dark"><%= simple_format(@rem_report_detail.vis_comment) rescue "" %></td>
+  	</tr>
+  	<% end %>
+
+    <% if @rem_report_detail.dbd_display.to_i == 1 %>  	
+  	<tr>
+  	  <td class="border border-dark" style="vertical-align: middle; background-color: #E8E8E8">DBDS</td>
+  	  <td class="border border-dark"><%= simple_format(@rem_report_detail.dbd_comment) rescue "" %></td>
+  	</tr>
+  	<% end %>
+
+    <% if @rem_report_detail.inf_display.to_i == 1 %>  	
+  	<tr>
+  	  <td class="border border-dark" style="vertical-align: middle; background-color: #E8E8E8">PUNTO DE INFLAMACIÓN</td>
+  	  <td class="border border-dark"><%= simple_format(@rem_report_detail.inf_comment) rescue "" %></td>
+  	</tr>
+  	<% end %>
+
+    <% if @rem_report_detail.flu_display.to_i == 1 %>  	
+  	<tr>
+  	  <td class="border border-dark" style="vertical-align: middle; background-color: #E8E8E8">PUNTO DE FLUIDEZ</td>
+  	  <td class="border border-dark"><%= simple_format(@rem_report_detail.flu_comment) rescue "" %></td>
+  	</tr>
+  	<% end %>
+
+    <% if @rem_report_detail.inh_display.to_i == 1 %>  	
+  	<tr>
+  	  <td class="border border-dark" style="vertical-align: middle; background-color: #E8E8E8">CONTENIDO DE INHIBIDOR</td>
+  	  <td class="border border-dark"><%= simple_format(@rem_report_detail.inh_comment) rescue "" %></td>
+  	</tr>
+  	<% end %>  	
+
+    <% if @rem_report_detail.pol_display.to_i == 1 %>  	
+  	<tr>
+  	  <td class="border border-dark" style="vertical-align: middle; background-color: #E8E8E8">GRADO DE POLIMERIZACIÓN</td>
+  	  <td class="border border-dark"><%= simple_format(@rem_report_detail.pol_comment) rescue "" %></td>
+  	</tr>
+  	<% end %>    	
+
+    <% if @rem_report_detail.pas_display.to_i == 1 %>  	
+  	<tr>
+  	  <td class="border border-dark" style="vertical-align: middle; background-color: #E8E8E8">CONTENIDO DE PASIVADOR</td>
+  	  <td class="border border-dark"><%= simple_format(@rem_report_detail.pas_comment) rescue "" %></td>
+  	</tr>
+  	<% end %>  	
+
+  </table>
+
+
+</div>
+
+ <br><br><br><br><br> 
+
+<div id="main_signature">
+  <%= render partial: "im_management/rem_reports/partials/report_main_signature", :locals => {:rem_report_detail => @rem_report_detail} %>
+</div>

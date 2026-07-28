@@ -1,0 +1,40 @@
+Protocolo de medición
+
+Puente de medición del factor de disipación
+DTL C Versión:  1.19.0.0.0.56
+Número de serie: 2001743017
+10/01/2024 10:41
+_____________________________
+
+Información sobre el ensayo
+
+Nombre de protocolo:		.......................
+Número de muestra: 		1169.25
+Medición según norma: 		ASTM D1169-19a Routine
+Célula de ensayo:
+    Denominación de la célula: 		001
+    Tipo: 		IEC60247 Fig.3 (73pF)
+    Número de serie:	81/15/1732
+Última calibración: 	2/06/2023
+_____________________________
+
+Valores de medición
+
+10/01/2024 10:43
+Rho+:			3.38E+15 Ωcm
+Rho-:			1.72E+15 Ωcm
+Tensión de ensayo:		499.8 VCC
+			249.9 VCC/mm
+Temperatura del ensayo:	25.1 °C
+
+
+Ensayo correctamente realiz.
+
+
+Humedad del aire/temperatura ambiente: 	...............................
+
+
+Tipo de líquido aislante: 	...............................
+
+
+Ensayo ejecutado por:	.......................

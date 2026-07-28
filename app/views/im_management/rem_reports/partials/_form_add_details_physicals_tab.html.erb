@@ -1,0 +1,8 @@
+<%= nested_form_for @main_model, :url => {:action => "update_data"},:html=>{:class=>"needs-validation",:autocomplete =>"off",'data-parsley-validate'=>"true"}, :method =>"post" do |f| %> 
+  <%= f.hidden_field :deleted %>
+  <%= f.hidden_field :was_updated, :value=> 1 %>
+  <input type="hidden" name="rem_report[rem_report_details_attributes][0][id]" value="<%= @rem_report_detail.id %>" > 
+ 
+  <%= render partial: "im_management/rem_reports/partials/form_add_details_physicals", :locals => {  :rem_report_detail => @rem_report_detail , :f => f }   %> 
+
+<% end %>

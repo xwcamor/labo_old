@@ -1,0 +1,98 @@
+<% if @main_model.num_os.nil? or  @main_model.num_os.blank? %>
+<%= render partial: "im_management/rems/partials/notification3" %>
+<% end %>
+<% if @main_model.deleted == 1 %>
+<h1 class="text-danger">Registro se encuentra Eliminado. </h1>
+<% end %>
+
+<div class="row text-black pt-1">
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b data-bs-toggle="popover" title="Información Importante:" data-bs-content="Fecha de Recepción de Muestras" data-bs-trigger="hover focus" data-bs-placement="bottom">F. Recepción</b></label>
+      <div class="col-md-8 col-form-label">
+        <%= @main_model.str_date_received %> 
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b data-bs-toggle="popover" title="Información Importante:" data-bs-content="Nombre del Cliente" data-bs-trigger="hover focus" data-bs-placement="bottom">Cliente</b></label>
+      <div class="col-md-8 col-form-label">
+        <%= @main_model.customer.name rescue "" %> 
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b data-bs-toggle="popover" title="Información Importante:" data-bs-content="Muestra Extraida por" data-bs-trigger="hover focus" data-bs-placement="bottom">Extraida por</b></label>
+      <div class="col-md-8 col-form-label">
+        <%= @main_model.sampler.name %> 
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-6 col-form-label"><b data-bs-toggle="popover" title="Información Importante:" data-bs-content="Nº Orden de Servicio" data-bs-trigger="hover focus" data-bs-placement="bottom">Nº Orden de Servicio</b></label>
+      <div class="col-md-6 col-form-label">
+        
+        <% if @main_model.num_os.to_s == "" or @main_model.num_os.blank? %>
+          <h4 class="bg-danger text-white" title="Pendiente"> Pendiente de Asignar</h4>
+        <% else %>
+          <%= @main_model.num_os %>
+        <% end %>        
+      </div>
+    </div>  
+  </div>
+</div>
+
+<div class="row text-black pt-1">
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-form-label"><b data-bs-toggle="popover" title="Información Importante:" data-bs-content="Fecha de Entrega" data-bs-trigger="hover focus" data-bs-placement="bottom">F. Entrega</b></label>
+      <div class="col-md-8 col-form-label">
+        <%= @main_model.str_date_deliver rescue "" %> 
+      </div>
+    </div>
+  </div>
+
+<div style="display: none">
+      <%= @main_model.str_tr_icon_text %>
+      <%= @main_model.str_tk_icon_text %>
+      <%= @main_model.str_va_icon_text %>   
+      <%= @main_model.str_type_report_icon_text  %>  
+
+       
+</div>
+     
+<% if @main_model.correlative_confirmed.to_i == 1 %>
+
+  <% if @main_model.str_tr_icon_text == "Si" %>
+  <% Rem.update(@main_model.id, :series_done => 1 ) %>
+  <% else %>
+  <% Rem.update(@main_model.id, :series_done => 0 ) %>
+  <% end %>
+
+  <% if @main_model.str_tk_icon_text == "Si" %>
+  <% Rem.update(@main_model.id, :jobs_done => 1 ) %>
+  <% else %>
+  <% Rem.update(@main_model.id, :jobs_done => 0 ) %>
+  <% end %> 
+
+  <% if @main_model.str_va_icon_text == "Si" %>
+  <% Rem.update(@main_model.id, :datas_done => 1 ) %>
+  <% else %>
+  <% Rem.update(@main_model.id, :datas_done => 0 ) %>
+  <% end %>  
+
+  <% if @main_model.str_type_report_icon_text == "Si" %>
+    <% Rem.update(@main_model.id, :reports_done => 1, :is_urgent => 0 ) %>
+  <% else %>
+    <% Rem.update(@main_model.id, :reports_done => 0 ) %>
+  <% end %>   
+
+<% else %>          
+  <% Rem.update(@main_model.id, :series_done => 0, :jobs_done => 0, :datas_done => 0, :reports_done => 0  ) %>
+<% end %>

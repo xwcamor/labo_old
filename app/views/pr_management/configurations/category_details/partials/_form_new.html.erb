@@ -1,0 +1,37 @@
+<% @position = LabCategoryDetail.maximum(:num_pos) + 1%>
+
+<table class="table table-striped">
+<thead>
+  <tr class="text-center">
+    <th>Categoría</th>    
+    <th>Nombre</th>
+    <th>Posición</th>
+    <th>No usa Duplicados<br>No usa Patrón Control</th>
+    <th>Fórmula de los Campos</th>
+    <th>Detalles de Uso</th>
+  </tr>   
+</thead>
+<tbody>
+  <tr class="text-center">
+    <td><%= f.select :lab_category_detail_type_id, @categories.collect { |t| [t.name,t.id]},{},class: "form-select default-select2 text-black",'data-parsley-required'=>"true",:required=> true  %></td>   	
+    <td><%= f.text_field :name,  class: 'form-control text-black','data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td> 
+
+    <td width="10%"><%= f.number_field :num_pos,  class: 'form-control text-black','data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true,:value=> @position %></td> 
+
+    <td>
+      <div class="form-check form-check-inline mt-2">
+        <%= f.check_box :is_grouped , class: "form-check-input" %>  
+      </div>
+    </td>  
+
+    <td>
+      <%= f.text_area :blur_calculation,  class: 'form-control text-black' , placeholder: "Fórmula de Programación" %>
+    </td>
+
+    <td>
+      <%= f.text_area :description,  class: 'form-control text-black'  %>
+    </td> 
+        
+  </tr>
+</tbody>
+</table> 

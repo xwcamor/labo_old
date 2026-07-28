@@ -1,0 +1,118 @@
+<div class="card-header bg-info bg-opacity-75">
+  <!-- Step progress -->
+  <ul class="step-progress my-4">
+    <li>
+      <span class="step-label text-muted"><i class='fa fa-buildings'></i> Cliente</span>
+    </li>
+    <li>
+      <span class="step-label text-muted"><i class='fa fa-transformer-bolt'></i> Transformadores</span>
+    </li>
+    <li class="active">
+      <span class="step-label"><i class='fa-solid fa-check'></i> Confirmación</span>
+    </li>
+    <li>
+      <span class="step-label text-muted"><i class='fa fa-check-double'></i> Completado</span>
+    </li>
+  </ul>
+  <!-- END : Step progress -->
+</div>
+
+<br>
+<%= form_for @query, url: step4_trapp_management_import_transformers_path(transformer_ids: params[:transformer_ids]), html: { method: 'post'}  do %> 
+<!-- Begin responsive -->
+<div class="table-responsive">
+  <!-- Begin Table -->
+  <table class="table  table-bordered  ">
+    <thead>
+      <tr class="text-center">
+        <th>Nº</th>
+        <th>CLIENTE</th>
+        <th>Nº SERIE</th>
+        <th>TAG</th>
+        <th>SUBESTACIÓN</th>
+        <th>VOLTAJE (Kv)</th>
+        <th>POTENCIA (MVA)</th>
+        <th>AÑO DE FABRICACIÓN</th>
+        <th>MARCA</th>
+        <th>TIPO DE TRANSFORMADOR</th>
+        <th>TIPO DE ACEITE</th>
+        <th>TIPO DE CONMUTADOR</th>
+        <th>TIPO DE EXPANSIÓN</th>
+
+      </tr>
+      
+    </thead>
+    <tbody>
+    <% @list_array.each_with_index do |array,index| %>
+      <tr class="text-black text-center" valign="middle">
+        <td><%= index + 1 %></td>
+        <td><%= array.customer.name.upcase rescue "-" %></td>
+        <td><%= array.num_serie %></td>
+        <td><%= array.num_tag %></td>
+        <td>
+          <% @customer_locations = CustomerLocation.where("deleted=0 AND customer_id = #{array.customer_id} AND name = '-' ") %>
+          <% if @customer_locations.size > 0 %>
+            <% customer_location_id = @customer_locations.first.id %>
+            <% @customer_areas = CustomerArea.where("deleted=0 AND customer_id = #{array.customer_id} AND customer_location_id = #{customer_location_id} AND name = '-' ") %>
+            
+            <% if @customer_areas.size > 0 %>
+              <% customer_area_id = @customer_areas.first.id %>
+              <% @customer_substations = CustomerSubstation.where("deleted=0 AND customer_id = #{array.customer_id} AND customer_area_id = #{customer_area_id} AND name = '#{array.location}' ") %>
+              <% if @customer_substations.size == 0 %>
+                <% create_substation = CustomerSubstation.create(deleted: 0 , name: array.location, customer_id: array.customer_id, customer_area_id: customer_area_id )%>
+              <% end %>
+            <% else %>
+              <% create_area = CustomerArea.create(deleted: 0 , name: "-", customer_id: array.customer_id, customer_location_id: customer_location_id )%>
+            <% end %>
+          <% else %>
+            <% create_location = CustomerLocation.create(deleted: 0 , name: "-", customer_id: array.customer_id)%>
+          <% end %>
+
+          <%= array.location.upcase %>
+        </td>
+        <td><%= array.num_ten.split('/').map(&:to_f).max %></td>
+        <td><%= array.num_pot.split('/').map(&:to_f).max %></td>      
+        <td><%= array.age %></td>
+        <td><%= array.mark.name rescue "-" %></td>            
+        <td><%= array.transformer_type.str_transformer_type_trapp rescue "-" %></td>   
+        <td><%= array.oil_type.name rescue "-" %></td>            
+        <td><%= array.conmutation_type.name rescue "-" %></td>            
+        <td><%= array.transformer_preservation.str_name_trapp rescue "-" %></td>            
+      </tr>
+    <% end %>                  
+    </tbody>
+  </table>
+  <!-- End Table -->  
+</div>
+<!-- End responsive -->
+  
+
+</div><!-- trick to froze footer -->
+
+<!-- Begin Footer -->
+<div class="modal-footer" style="justify-content: center;">
+  <a href="/user_management/authentications" class="btn btn-secondary"type="button" >
+    <i class="fa-solid fa-xmark"></i> Cerrar
+  </a>
+
+  <a href="/trapp_management/import_transformers/step1" class="btn btn-dark"type="button" >
+    <i class="fa-solid fa-buildings"></i> Selección de Cliente
+  </a> 
+
+  <a href="/trapp_management/import_transformers/step2?search_customer=<%= params[:search_customer] %>" class="btn btn-dark"type="button" >
+    <i class="fa-solid fa-transformer-bolt"></i> Selección de Transformadores
+  </a>
+
+
+  <%= button_tag(:id=> "button_save", :class => "btn btn-primary") do %>
+  <i class='fa-solid fa-upload'></i> Subir Datos al TR APP
+  <% end %>
+      
+</div>
+<!-- End Footer -->
+<% end %>
+
+
+<!-- BEGIN Style for form steps -->
+<link rel="stylesheet" href="/assets/vendors/zangdar/zangdar.min.css">
+<!-- END Style for form steps -->

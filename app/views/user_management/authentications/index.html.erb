@@ -1,0 +1,59 @@
+ 
+
+
+ 
+<% title "Dashboard" %>
+
+<div class="content__wrap">
+  <!-- begin alert --> 
+  <%= flash_messages %>
+  <!-- end alert -->  	
+  <h2 class="h5 text-black">Ingreso autorizado:  <%= current_user.name %> <%= current_user.lastname1 %>, tu perfil del sistema es <%= current_user.profile.name %></h2>
+
+  <!-- Begin Card -->
+  <div class="card border border-dark">
+    <div class="card-header toolbar bg-primary ">
+      <div class="toolbar-start">
+        <h5 class="m-0 text-white"><i class='fa fa-warning'></i> Alertas en Ingreso de Muestras</h5>
+      </div>     
+    </div>    
+    <div class="card-body">
+   	  <%= render :partial =>"user_management/authentications/partials/dashboard_content_first" %>
+    </div>
+  </div>
+  <!-- End Card -->  
+  <br> 
+  <!-- Begin Card -->
+  <div class="card border border-dark">
+    <div class="card-header toolbar bg-primary ">
+      <div class="toolbar-start">
+        <h5 class="m-0 text-white"><i class='fa fa-warning'></i> Alertas de Pruebas de Muestras</h5>
+      </div>
+    </div>    
+    <div class="card-body">
+      <%= render :partial =>"user_management/authentications/partials/dashboard_content_second" %>
+    </div>
+  </div>
+  <!-- End Card -->  
+  <br>   
+</div>  
+ 
+  
+
+<!-- QUERY UPDATE REPORTES
+
+	
+<%# @variable = 649 %>
+<%# @rem_reports = RemReport.where("deleted=0") %>
+
+<%# @rem_reports.each_with_index do |rem_report,index| %>
+<div class="row">
+<div class="col-xl-3"><%#= rem_report.num_report_small %></div>
+<div class="col-xl-3"><%#= rem_report.num_report %><%#= rem_report.created_at %> </div>
+
+<div class="col-xl-3"><%#= RemReport.update(rem_report.id, num_report_small:  @variable +  index + 1  ) %></div>  
+<div class="col-xl-3"><%#= RemReport.update(rem_report.id, num_report: "REP-LAB-2023-" + ( @variable +  index + 1 ).to_s ) %></div>
+</div>
+<%# end %>
+
+ -->

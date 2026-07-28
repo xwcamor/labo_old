@@ -1,0 +1,146 @@
+<%= form_for [:user_management, @user],:html=>{'data-parsley-validate'=>"true",:autocomplete=>"off"} do |f| %>   
+<!-- begin row -->
+<div class="row">
+  <!-- begin col-6 -->
+  <div class="col-xl-6">
+    <!-- begin card -->
+    <div class="card border-2 border-primary" >
+      <!-- begin card-body -->
+      <div class="card-body">
+        <div class="card-title">
+          <h4>Información</h4>
+        </div>        
+        <div class="form-group row m-b-15">
+          <label class="col-md-4 col-sm-4 col-form-label">País</label>
+          <div class="col-md-8 col-sm-8">
+            <%= f.select :country_id, @countries.collect { |t| [t.name,t.id]},{},class: "form-select default-select",'data-parsley-required'=>"true",:id=>"select-required" %>
+          </div>
+        </div>
+        <br>        
+        <div class="form-group row m-b-15">
+          <label class="col-md-4 col-sm-4 col-form-label">Nombres</label>
+          <div class="col-md-8 col-sm-8">
+              <%= f.text_field :name, class: 'form-control','data-parsley-required'=>"true" , autocomplete: "off"  %>
+          </div>
+        </div>
+        <br>
+        <div class="form-group row m-b-15">
+          <label class="col-md-4 col-sm-4 col-form-label">Apellido Paterno</label>
+          <div class="col-md-8 col-sm-8">
+              <%= f.text_field :lastname1, class: 'form-control','data-parsley-required'=>"true", autocomplete: "off"   %>
+          </div>
+        </div>
+        <br>
+        <div class="form-group row m-b-15">
+          <label class="col-md-4 col-sm-4 col-form-label">Apellido Materno</label>
+          <div class="col-md-8 col-sm-8">
+              <%#= f.text_field :lastname2, class: 'form-control','data-parsley-required'=>"true", autocomplete: "off"   %>
+          </div>
+        </div>
+        <br>
+        <div class="form-group row m-b-15">
+          <label class="col-md-4 col-sm-4 col-form-label">Email</label>
+          <div class="col-md-8 col-sm-8">
+              <%= f.text_field :email, class: 'form-control','data-parsley-required'=>"true",'data-parsley-type'=>"email", autocomplete: "off"  %>
+          </div>
+        </div>
+        <br>
+        <div class="form-group row m-b-15">
+          <label class="col-md-4 col-sm-4 col-form-label">N° Documento</label>
+          <div class="col-md-8 col-sm-8">
+              <%= f.text_field :num_doc, class: 'form-control','data-parsley-required'=>"true", autocomplete: "off",'data-parsley-minlength'=>"8"   %>
+          </div>
+        </div>
+        <br>
+        <div class="form-group row m-b-15">
+          <label class="col-md-4 col-sm-4 col-form-label">Foto</label>
+          <div class="col-md-8 col-sm-8">
+              <%= f.file_field :avatar, class: 'input-sm validate[optional]'  %>
+          </div>
+        </div>         
+      </div>
+      <!-- end panel-body -->
+    </div>
+    <!-- end card -->
+  </div>
+  <!-- end col-6 -->
+
+  <!-- begin col-6 -->
+  <div class="col-xl-6">
+ 
+  </div>
+  <!-- end col-6 -->
+</div>
+<br>
+<div class="row">
+  <!-- begin col-6 -->
+  <div class="col-xl-6">
+    <!-- begin card -->
+    <div class="card border-2 border-primary" >
+      <!-- begin card-body -->
+      <div class="card-body">
+        <div class="card-title">
+          <h4>Accesos</h4>
+        </div>        
+        <div class="form-group row m-b-15">
+          <label class="col-md-4 col-sm-4 col-form-label">Perfil</label>
+          <div class="col-md-8 col-sm-8">
+            <%= f.select :profile_id, @profiles.collect { |t| [t.name,t.id]},{},class: "form-select default-select ",'data-parsley-required'=>"true",:id=>"select-required" %>
+          </div>
+        </div>
+        <br>
+        <div class="form-group row m-b-15">
+          <label class="col-md-4 col-sm-4 col-form-label">Estado</label>
+          <div class="col-md-8 col-sm-8">
+            <%= f.select :state, [["Activo",0],["Inactivo",1]],{},class: "form-control",'data-parsley-required'=>"true",:id=>"select-required" %></p>
+          </div>
+        </div>          
+           
+      </div>
+      <!-- end card-body -->
+    </div>
+    <!-- end card -->
+  </div>
+  <!-- end col-6 -->
+
+  <!-- begin col-6 -->
+  <div class="col-xl-6 ">
+    <!-- begin card -->
+    <div class="card border-2 border-primary" >
+      <!-- begin card-body -->
+      <div class="card-body">
+        <div class="card-title">
+          <h4>Seguridad</h4>
+        </div>        
+        <div class="form-group row m-b-15">
+          <label class="col-md-4 col-sm-4 col-form-label">Nombre de Ingreso</label>
+          <div class="col-md-8 col-sm-8">
+              <%= f.text_field :username, class: 'form-control','data-parsley-required'=>"true",autocomplete: 'off'  %>
+          </div>
+        </div>
+        <br>
+        <% if @user.new_record? %>    
+        <div class="form-group row m-b-15">
+          <label class="col-md-4 col-sm-4 col-form-label">Contraseña</label>
+          <div class="col-md-8 col-sm-8">
+              <%= f.password_field :password, class: 'form-control','data-parsley-required'=>"true",'data-parsley-minlength'=>"9", onChange:"clone_password()",autocomplete: "off"  %><%= f.hidden_field :real_password,id: "cloned_password" %>
+          </div>
+        </div>
+        <% end %>
+        
+      
+      </div>
+      <!-- end panel-body -->
+    </div>
+    <!-- end panel -->
+  </div>
+  <!-- end col-6 -->
+</div>
+<!-- end row -->
+<br>
+<div class="text-center">
+ <button id="button_save" name="button" type="submit" class="btn btn-lg btn-primary">
+   <i class="fa-solid fa-floppy-disk"></i> Guardar Información
+ </button>
+</div>
+<% end %>

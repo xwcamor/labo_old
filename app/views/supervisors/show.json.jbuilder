@@ -1,0 +1,1 @@
+json.partial! "supervisors/partials/data_show", supervisor: @supervisor

@@ -1,0 +1,58 @@
+<!-- Begin Alert -->
+<%= flash_messages %>
+<!-- End Alert -->
+<!-- Begin Form -->
+<%= form_for [ :im_management, @main_model],:html=>{:class=>"mt-4 needs-validation",:autocomplete =>"off",:novalidate=> :true} do |f| %> 
+<!-- begin Body -->
+<div class="col-md-12">
+  <div class="form-group row m-b-15">
+    <label class="col-md-2 col-sm-4 col-form-label text-black">País</label>
+    <div class="col-md-10 col-sm-8">
+      <%= f.text_field :country_name,  class: 'form-control text-black','data-parsley-required'=>"true" , placeholder: "Requerido.",:readonly=> true  %>
+      <div class="invalid-feedback">Requerido</div>
+    </div>
+  </div>     
+  <br>
+  <div class="form-group row m-b-15">
+    <label class="col-md-2 col-sm-4 col-form-label text-black">Nº Documento</label>
+    <div class="col-md-10 col-sm-8">
+      <%= f.text_field :num_doc,  class: 'form-control text-black','data-parsley-required'=>"true" , placeholder: "Requerido.",:readonly=> true  %>
+      <div class="invalid-feedback">Requerido</div>
+    </div>
+  </div>     
+  <br>
+  <div class="form-group row m-b-15">
+    <label class="col-md-2 col-sm-4 col-form-label text-black">Cliente</label>
+    <div class="col-md-10 col-sm-8">
+      <%= f.text_field :name,  class: 'form-control text-black','data-parsley-required'=>"true" , placeholder: "Requerido.",:readonly=> true  %>
+      <div class="invalid-feedback">Requerido</div>
+    </div>
+  </div>     
+  <br>
+  <div class="form-group row m-b-15">
+    <label class="col-md-2 col-sm-4 col-form-label text-black">Dirección</label>
+    <div class="col-md-10 col-sm-8">
+      <%= f.text_field :address,  class: 'form-control text-black','data-parsley-required'=>"true" , placeholder: "Requerido.",:readonly=> true %>
+      <div class="invalid-feedback">Ingresar Ddatos</div>
+    </div>
+  </div> 
+  <br>
+  <div class="form-group row m-b-15">
+    <label class="col-md-2 col-sm-4 col-form-label text-black">Contacto</label>
+    <div class="col-md-10 col-sm-8">
+      <%= f.text_field :contact_info,  class: 'form-control text-black','data-parsley-required'=>"true" , placeholder: "Requerido.",:readonly=> true %>
+      <div class="invalid-feedback">Ingresar Ddatos</div>
+    </div>
+  </div>   
+  <br>
+</div>
+<!-- End Body -->
+<!-- Begin Footer -->
+<div class="modal-footer">
+  <a href="/im_management/customers"  class="btn btn-secondary"type="button" >
+    <i class="fa-solid fa-close"></i> Cerrar
+  </a>  
+</div>
+<!-- End Footer -->
+<% end %>
+<!-- End form -->

@@ -1,0 +1,163 @@
+<html>
+<head>
+
+	<meta charset="utf-8">
+<style type="text/css">
+		.rotate {
+			white-space:nowrap;
+		    -webkit-transform: rotate(-90deg);
+		    -webkit-transform-origin: 10px;
+		    -moz-transform: rotate(-90deg);
+		    -moz-transform-origin: 10px;
+		    -ms-transform: rotate(-90deg);
+		    -ms-transform-origin: 10px;
+		    -o-transform: rotate(-90deg);
+		    -o-transform-origin: 10px;
+		    transform: rotate(-90deg);
+		    transform-origin: 10px;
+		}	
+
+</style>
+</head>
+<body>
+	<table border="2">
+		<thead>
+			<tr align="center" valign="middle">
+				<th rowspan="2" bgcolor="D8D8D8">OS LABORATORIO</th>
+				<th rowspan="2" bgcolor="D8D8D8">FECHA RECEPCION</th>
+				<th rowspan="2" bgcolor="D8D8D8">FECHA DE ENTREGA DE RESULTADOS ESTIMADA</th>
+				<th rowspan="2" bgcolor="D8D8D8">FECHA ENTREGA DE  INFORME AL CLIENTE</th>
+				<th rowspan="2" bgcolor="D8D8D8">CLIENTE</th>
+				<th rowspan="2" bgcolor="D8D8D8">N° DE MUESTRA</th>    
+				<th rowspan="2" bgcolor="D8D8D8">Nº DE SERIE</th>
+				<th rowspan="2" bgcolor="D8D8D8">TIPO DE FLUIDO DIELÉCTRICO</th>
+				<th colspan="11"bgcolor="0EE4A3">FÍSICOQUIMICO</th>
+				<th colspan="9" bgcolor="0EB7E4">CROMATOGRAFÍA</th>
+				<th rowspan="2" bgcolor="D76D4E">PCB</th>
+				<th rowspan="2" bgcolor="1DC277">FURANO</th>
+				<th rowspan="2" bgcolor="C589F3">AZUFRE 1275B</th>
+				<th rowspan="2" bgcolor="EB72EB">AZUFRE 62535 (48 Horas)</th>
+				<th rowspan="2" bgcolor="D145D1">AZUFRE 62535 (72 Horas)</th>
+				<th rowspan="2" bgcolor="53695F">GRADO DE POLIMERIZACIÓN</th>
+				<th rowspan="2" bgcolor="A7134B">VISCOCIDAD</th>
+				<th rowspan="2" bgcolor="B4BF9B">PARTICULAS</th>
+				<th rowspan="2" bgcolor="8DC91D">METALES</th>
+				<th rowspan="2" bgcolor="919FD6">INHIBIDOR</th>
+				<th rowspan="2" bgcolor="6E84D8">DBD</th>
+				<th rowspan="2" bgcolor="CC5959">SEDIMENTOS</th>
+				<th rowspan="2" bgcolor="A6C194">FLUIDEZ</th>
+				<th rowspan="2" bgcolor="3BDE82">INFLAMACION</th>
+				<th rowspan="2" bgcolor="0AF5DC">PASIVADOR</th>
+
+			</tr>		 	
+			<tr align="center" valign="middle">
+                <td class="rotate" bgcolor="0EE4A3" style="text-align:right">NUMERO ACIDO</td>
+                <td class="rotate" bgcolor="0EE4A3">FACTOR POTENCIA 25°C</td>
+                <td class="rotate" bgcolor="0EE4A3">FACTOR POTENCIA 90°C</td>
+                <td class="rotate" bgcolor="0EE4A3">FACTOR POTENCIA 100°C</td>	
+                <td class="rotate" bgcolor="0EE4A3">RIDIGEZ DIELÉCTRICA</td>
+                <td class="rotate" bgcolor="0EE4A3">RIDIGEZ DIELÉCTRICA ELECTRODOS PLANOS</td>
+                <td class="rotate" bgcolor="0EE4A3">Tensión Interfacial</td>
+                <td class="rotate" bgcolor="0EE4A3">AGUA</td>
+                <td class="rotate" bgcolor="0EE4A3">COLOR</td>
+                <td class="rotate" bgcolor="0EE4A3">CONDICIÓN VISUAL</td>
+                <td class="rotate" bgcolor="0EE4A3">DENSIDAD RELATIVA</td>
+
+				<td class="rotate" bgcolor="0EB7E4">HIDRÓGENO</td>
+				<td class="rotate" bgcolor="0EB7E4">OXÍGENO</td>
+				<td class="rotate" bgcolor="0EB7E4">NITRÓGENO</td>
+				<td class="rotate" bgcolor="0EB7E4">METANO</td>			
+				<td class="rotate" bgcolor="0EB7E4">MONÓXIDO DE CARBONO</td>
+				<td class="rotate" bgcolor="0EB7E4">DIÓXIDO DE CARBONO</td>
+				<td class="rotate" bgcolor="0EB7E4">ETILENO</td>	
+				<td class="rotate" bgcolor="0EB7E4">ETANO</td>	
+				<td class="rotate" bgcolor="0EB7E4">ACETILENO</td>	
+
+			</tr>
+		</thead>
+		<tbody>
+			<% @export_results.each do |array| %>
+			<tr align="center" valign="middle">
+		      <td>
+		        <% if array.rem_correlative.rem.num_os.to_s == "" or array.rem_correlative.rem.num_os.blank? %>
+		          <span class="badge bg-danger" title="Pendiente">Pendiente</span>
+		        <% else %>      
+		          <%= array.rem_correlative.rem.num_os %>
+		        <% end %>
+		      </td>
+
+		      <td data-sort='<%= array.date_rec %>' ><%= array.str_date_rec rescue ""  %></td>
+
+		      <td data-sort='<%= array.rem_correlative.date_urgent %>'><%= array.rem_correlative.str_date_urgent rescue "" %></td>
+
+		      <td data-sort='<%= array.date_ent %>' ><%= array.str_date_ent rescue ""  %></td>
+
+		      <td><%= array.rem_correlative.rem.customer.name rescue "" %></td>
+
+			  <td><%= array.rem_correlative.str_correlative_number rescue "" %></td>
+
+		      <td><%= array.rem_correlative.transformer.num_serie rescue ""  %></td>
+
+		      <td><%= array.oil_type.name rescue "-" %></td>
+
+		      <td><%= array.rem_report_details.first.aci_val rescue "-" %></td>
+		      <td><%= array.rem_report_details.first.f25_val rescue "-" %></td>
+		      <td><%= array.rem_report_details.first.f90_val rescue "-" %></td>
+		      <td><%= array.rem_report_details.first.f100_val rescue "-" %></td>
+		      <td><%= array.rem_report_details.first.rig_val rescue "-" %></td>
+		      <td><%= array.rem_report_details.first.rigep_val rescue "-" %></td>
+		      <td><%= array.rem_report_details.first.ten_val rescue "-" %></td>
+		      <td><%= array.rem_report_details.first.agu_val rescue "-" %></td>
+		      <td><%= array.rem_report_details.first.col_val rescue "-" %></td>
+		      <td><%= array.rem_report_details.first.con_val rescue "-" %></td>
+		      <td><%= array.rem_report_details.first.den_val rescue "-" %></td>
+
+		      <td><%= array.rem_report_details.first.cro_val rescue "-" %></td>
+		      <td><%= array.rem_report_details.first.cro2_val rescue "-" %></td>
+		      <td><%= array.rem_report_details.first.cro3_val rescue "-" %></td>
+		      <td><%= array.rem_report_details.first.cro4_val rescue "-" %></td>
+		      <td><%= array.rem_report_details.first.cro5_val rescue "-" %></td>
+		      <td><%= array.rem_report_details.first.cro6_val rescue "-" %></td>
+		      <td><%= array.rem_report_details.first.cro7_val rescue "-" %></td>
+		      <td><%= array.rem_report_details.first.cro8_val rescue "-" %></td>
+		      <td><%= array.rem_report_details.first.cro9_val rescue "-" %></td>
+
+			  <td><%= array.rem_report_details.first.pcb4_val rescue "-" %></td>		      
+
+			  <td><%= array.rem_report_details.first.fur6_val rescue "-" %></td>
+
+			  <td><%= array.rem_report_details.first.azu_val rescue "-" %></td>
+			  <td><%= array.rem_report_details.first.azu48_val rescue "-" %></td>
+			  <td><%= array.rem_report_details.first.azu72_val rescue "-" %></td>			  	
+
+			  <td><%= array.rem_report_details.first.pol_val rescue "-" %></td>
+
+			  <td><%= array.rem_report_details.first.vis_val rescue "-" %></td>
+
+			  <td><%= array.rem_report_details.first.par_val rescue "-" %></td>			  
+
+			  <td><%= array.rem_report_details.first.met_val rescue "-" %></td>			  
+
+			  <td><%= array.rem_report_details.first.inh_val rescue "-" %></td>			  
+
+			  <td><%= array.rem_report_details.first.dbd_val rescue "-" %></td>	
+
+			  <td><%= array.rem_report_details.first.sed4_val rescue "-" %></td>	
+
+			  <td><%= array.rem_report_details.first.flu_val rescue "-" %></td>
+
+			  <td><%= array.rem_report_details.first.inf_val rescue "-" %></td>
+
+		 
+
+		    </tr>
+			<% end %>
+
+		</tbody>
+	</table>
+</body>
+</html>
+
+
+
+

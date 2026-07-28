@@ -1,0 +1,127 @@
+<%= search_form_for @query, url: search_im_management_rems_path,:html=>{:class=>"needs-validation2",:autocomplete =>"off",'data-parsley-validate'=>"true" ,:autocomplete=>"off", method: 'post', remote: false }  do |f|%> 
+<div class="row text-black">
+  <div class="col-xl-3 pt-2">
+    <b data-bs-toggle="popover" title="Filtrar Resultados Por:" data-bs-content="Muestra Extraída Por" data-bs-trigger="hover focus" data-bs-placement="top">Extraído Por</b>
+    <%= select_tag "search_sampler" , "<option value=\"0\">Todos</option>".html_safe+options_for_select(@samplers.map{ |e| [e.name ,e.id] },params[:search_sampler].to_i ), class: "form-control default-select2 text-black", :style=>"width: 100%",:required=> true %> 
+  </div>
+
+  <div class="col-xl-3 pt-2">
+    <b data-bs-toggle="popover" title="Filtrar Resultados Por:" data-bs-content="Nº Órden de Servicio" data-bs-trigger="hover focus" data-bs-placement="top">Nº Órden de Servicio</b> 
+    <%= select_tag "search_num_os" , "<option value=\"0\">Todos</option>".html_safe+options_for_select(@os_nums.map{ |e| [e.str_num_os ,e.str_num_os ] },params[:search_num_os]  ), class: "form-control default-select2 text-black", :style=>"width: 100%",:required=> true %> 
+  </div>
+
+  <div class="col-xl-3 pt-2">
+    <b data-bs-toggle="popover" title="Filtrar Resultados Por:" data-bs-content="F.Recepción Desde" data-bs-trigger="hover focus" data-bs-placement="top">F.Recepción Desde</b> 
+    <%= datetime_field_tag "search_date_ini" ,@search_date_ini   , class: "form-control text-black"  %> 
+  </div>
+
+  <div class="col-xl-3 pt-2">
+    <b data-bs-toggle="popover" title="Filtrar Resultados Por:" data-bs-content="F.Recepción Hasta" data-bs-trigger="hover focus" data-bs-placement="top">F.Recepción Hasta</b> 
+    <%= datetime_field_tag "search_date_end" ,@search_date_end   , class: "form-control text-black"  %> 
+  </div>
+</div>
+
+<div id="display_panel_1" class="collapse">
+  
+  <div class="row text-black">
+    <div class="col-xl-3 pt-2">
+      <b data-bs-toggle="popover" title="Filtrar Resultados Por:" data-bs-content="Cliente" data-bs-trigger="hover focus" data-bs-placement="top">Cliente</b>
+      <%= select_tag "search_customer" , "<option value=\"0\">Todos</option>".html_safe+options_for_select(@customers.map{ |e| [e.name ,e.id] },params[:search_customer].to_i ), class: "form-control default-select2 text-black", :style=>"width: 100%",:required=> true %> 
+    </div>
+
+    <div class="col-xl-3 pt-2">
+      <b data-bs-toggle="popover" title="Filtrar Resultados Por:" data-bs-content="Personal que Autoriza el Ingreso de la  Muestra" data-bs-trigger="hover focus" data-bs-placement="top">Autorizado Por</b>
+      <%= select_tag "search_signature" , "<option value=\"0\">Todos</option>".html_safe+options_for_select(@rem_user_signatures.map{ |e| [e.name ,e.id] },params[:search_signature].to_i ), class: "form-select default-selecta2 text-black", :style=>"width: 100%",:required=> true %> 
+    </div>
+
+    <div class="col-xl-3 pt-2">
+      <b data-bs-toggle="popover" title="Filtrar Resultados Por:" data-bs-content="Total de Muestras Desde" data-bs-trigger="hover focus" data-bs-placement="top">Total de Muestras Desde <span><%= @search_qty_num_test_start %></span></b> 
+      <%= range_field_tag "search_qty_num_test_start" ,@search_qty_num_test_start.to_i  ,:oninput =>"displaySliderValue(this);", :in => 0..100, class: "form-range" %> 
+    </div>
+
+    <div class="col-xl-3 pt-2">
+      <b data-bs-toggle="popover" title="Filtrar Resultados Por:" data-bs-content="Total de Muestras Hasta" data-bs-trigger="hover focus" data-bs-placement="top">Total de Muestras Hasta <span><%= @search_qty_num_test_end %></span></b> 
+      <% if @search_qty_num_test_start.to_i == 0 %>
+      <%= range_field_tag "search_qty_num_test_end" ,@search_qty_num_test_end   ,:oninput =>"displaySliderValue(this);", :value => 200, class: "form-range", :min => 0, :max => 200 %> 
+      <% else %>
+      <%= range_field_tag "search_qty_num_test_end" ,@search_qty_num_test_start    ,:oninput =>"displaySliderValue(this);", :value => @search_qty_num_test_start , class: "form-range", :min => @search_qty_num_test_start.to_i, :max => 200 %> 
+      <% end %>
+    </div>
+  </div>
+
+  <div class="row text-black">
+    <div class="col-xl-3 pt-2">
+      <b data-bs-toggle="popover" title="Filtrar Resultados Por:" data-bs-content="Series Asignadas" data-bs-trigger="hover focus" data-bs-placement="top">Series Asignadas</b>
+      <%= select_tag "search_series_done", options_for_select([["Todos", 2],["No", 0],["Si",1] ],params[:search_series_done] ), class: "form-select default-selecta2 text-black", :style=>"width: 100%",:required=> true %> 
+    </div>
+
+    <div class="col-xl-3 pt-2">
+      <b data-bs-toggle="popover" title="Filtrar Resultados Por:" data-bs-content="Pruebas Asignadas" data-bs-trigger="hover focus" data-bs-placement="top">Pruebas Asignadas</b> 
+      <%= select_tag "search_jobs_done", options_for_select([["Todos", 2],["No", 0],["Si",1] ],params[:search_jobs_done] ), class: "form-select default-selecta2 text-black", :style=>"width: 100%",:required=> true %> 
+    </div>
+
+    <div class="col-xl-3 pt-2">
+      <b data-bs-toggle="popover" title="Filtrar Resultados Por:" data-bs-content="Valores Asignadas" data-bs-trigger="hover focus" data-bs-placement="top">Valores Asignadas</b> 
+      <%= select_tag "search_datas_done", options_for_select([["Todos", 2],["No", 0],["Si",1] ],params[:search_datas_done] ), class: "form-select default-selecta2 text-black", :style=>"width: 100%",:required=> true %>  
+    </div>
+
+    <div class="col-xl-3 pt-2">
+      <b data-bs-toggle="popover" title="Filtrar Resultados Por:" data-bs-content="Reportes Asignadas" data-bs-trigger="hover focus" data-bs-placement="top">Reportes Asignadas</b> 
+      <%= select_tag "search_reports_done", options_for_select([["Todos", 2],["No", 0],["Si",1] ],params[:search_reports_done] ), class: "form-select default-selecta2 text-black", :style=>"width: 100%",:required=> true %>  
+    </div>
+  </div>
+
+  <div class="row text-black">
+    <div class="col-xl-3 pt-2">
+      <b data-bs-toggle="popover" title="Filtrar Resultados Por:" data-bs-content="Estado del Registro" data-bs-trigger="hover focus" data-bs-placement="top">Estado</b>
+      <%= select_tag "search_state", options_for_select([["Todos", 2],["Desbloqueado", 0],["Bloqueado",1] ],params[:search_state] ), class: "form-select default-selecta2 text-black", :style=>"width: 100%",:required=> true %> 
+    </div>
+
+    <div class="col-xl-3 pt-2">
+      <b data-bs-toggle="popover" title="Filtrar Resultados Por:" data-bs-content="Prioridad del Registro" data-bs-trigger="hover focus" data-bs-placement="top">Prioridad</b> 
+      <%= select_tag "search_is_urgent", options_for_select([["Todos", 2],["Normal", 0],["Urgente",1] ],params[:search_is_urgent] ), class: "form-select default-selecta2 text-black", :style=>"width: 100%",:required=> true %> 
+    </div>
+
+    <div class="col-xl-3 pt-2">
+      <b data-bs-toggle="popover" title="Filtrar Resultados Por:" data-bs-content="Correlativo - Año" data-bs-trigger="hover focus" data-bs-placement="top">Correlativo - Año</b> 
+      <%= number_field_tag "search_correlativo_year",params[:search_correlativo_year] ,class: "form-control", :placeholder => "Año", 'data-parsley-min'=> "2022" , :min=>"2022" , :max=>"2200", autocomplete: "off"%>
+    </div>
+
+    <div class="col-xl-3 pt-2">
+      <b data-bs-toggle="popover" title="Filtrar Resultados Por:" data-bs-content="Correlativo - Número" data-bs-trigger="hover focus" data-bs-placement="top">Correlativo</b> 
+      <%= number_field_tag "search_correlativo",params[:search_correlativo] ,class: "form-control", :placeholder => "Nùmero Correlativo", 'data-parsley-min'=> "0" , min: "0", :max=>"99999", autocomplete: "off" %>  
+    </div>
+  </div>
+
+  <div class="row text-black">
+    <div class="col-xl-3 pt-2">
+      <b data-bs-toggle="popover" title="Filtrar Resultados Por:" data-bs-content="F.Entrega Desde" data-bs-trigger="hover focus" data-bs-placement="top">F.Entrega Desde</b> 
+      <%= date_field_tag "search_deliver_ini" ,@search_deliver_ini   , class: "form-control text-black"  %> 
+    </div>
+    <div class="col-xl-3 pt-2">
+      <b data-bs-toggle="popover" title="Filtrar Resultados Por:" data-bs-content="F.Entrega Hasta" data-bs-trigger="hover focus" data-bs-placement="top">F.Entrega Hasta</b> 
+      <%= date_field_tag "search_deliver_end" ,@search_deliver_end   , class: "form-control text-black"  %> 
+    </div>
+    
+    <div class="col-xl-3 pt-2">
+      <b data-bs-toggle="popover" title="Filtrar Resultados Por:" data-bs-content="Serie del Transformador" data-bs-trigger="hover focus" data-bs-placement="top">Serie del Trafo</b> 
+      <%= text_field_tag "search_trafo",params[:search_trafo] ,class: "form-control", :placeholder => "Nùmero Trafo",  autocomplete: "off" %>  
+    </div>
+    
+    
+  </div>
+
+
+</div>
+
+<div class="d-flex justify-content-center pt-2 gap-2">
+  <button type="submit" class="btn bg-primary text-white text-center" data-bs-toggle="popover" title="Realizar Búsqueda" data-bs-content="Realiza la Búsqueda de datos usando los filtros seleccionados" data-bs-trigger="hover focus" data-bs-placement="top">
+    <i class='fa fa-search'></i> Realizar Búsqueda
+  </button>   
+
+  <a href="/im_management/rems" class="btn bg-gray-900 text-white text-center" data-bs-toggle="popover" title="Borrar Filtros" data-bs-content="Borra los filtros seleccionados" data-bs-trigger="hover focus" data-bs-placement="top">
+    <i class='fa fa-broom'></i> 
+  </a>              
+</div>
+<% end %>
+

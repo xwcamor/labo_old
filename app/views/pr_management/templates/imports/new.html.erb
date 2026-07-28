@@ -1,0 +1,30 @@
+<% title "Lectura de Archivo TXT" %>
+ 
+<!-- Modal View -->
+<div class="modal" id="modal-form" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <%= form_for @main_model, :url => @main_url,:html=>{:class=>"needs-validation",:autocomplete =>"off",'data-parsley-validate'=>"true"}, method: :post do |f| %> 
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="staticBackdropLabel">Subir Archivo TXT</h5>
+        <a href="<%= @close_url %>" class="btn-close" type="button" title="Cerrar"></a>
+      </div>
+      <div class="modal-body">
+        <%= render partial: "pr_management/templates/imports/partials/form_new", :locals => {:f => f} %> 
+      </div>
+      <div class="modal-footer">
+        <a href="<%= @close_url %>" class="btn btn-secondary"type="button"  title="Cerrar">
+          <i class="fa-solid fa-close"></i> Cerrar
+        </a>                   
+        <%= button_tag(:id=> "button_save", :class => "btn btn btn-primary") do %>
+        <i class='fa-solid fa-upload'></i> Leer Archivo TXT
+        <% end %> 
+      </div>
+    </div>
+    <% end %>
+  </div>
+</div>
+
+<!-- START Popup View-->
+ <%= render partial: "layouts/popup_view" %> 
+<!-- END Popup View-->

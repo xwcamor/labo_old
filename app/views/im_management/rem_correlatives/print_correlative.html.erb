@@ -1,0 +1,77 @@
+<style>
+* {
+  box-sizing: border-box;
+}
+
+/* Create two equal columns that floats next to each other */
+.column {
+  float: left;
+  
+  padding: 10px;
+  
+}
+
+/* Clear floats after the columns */
+.row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+</style>
+
+ 
+<style>
+table, tr, th, td {
+  border-collapse: collapse;
+  border: 1px solid;
+}
+
+table {
+  border-radius: 1em;
+  outline: 1px solid;
+  outline-offset: -1px;
+  overflow: hidden;
+}
+
+th, td {
+  padding: .5em 1em;
+}	
+
+</style>
+
+<div class="printme">
+<% @main_model = RemCorrelative.find(params[:rem_correlative_id]) %>
+<div class="row">
+  <div class="column"  >
+	<table border="1">
+		<tr>
+		  <td>Nº Muestra:</td>	<td><%= @main_model.str_correlative_number %></td>
+		</tr>
+		<tr>
+		  <td>Fecha:</td>	<td><%= @main_model.str_created_at%></td>
+		</tr>
+		<tr>
+		  <td>Responsable:</td>	<td>Flor Palacios</td>
+		</tr>				
+	</table>
+  </div>
+  <div class="column" >
+    <%#= image_tag("rombo.jpg", width: 40, height: 40) %><br>
+    <%= image_tag("hitachi_logo_new.png", width: 120, height: 80) %>
+  </div>
+</div>
+
+ 
+</div>
+
+
+<h1 class="no-printme"><button onclick={window.print()}>Imprimir</button></h1>
+
+
+<style>
+ 
+@media print {
+  .no-printme { display: none; }
+  .printme { display: block; }
+}
+</style>

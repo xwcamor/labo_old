@@ -1,0 +1,112 @@
+<div id="main_logo">
+  <%= render partial: "im_management/rem_reports/partials/report_logo_parcial", :locals => {:rem_report_detail => @rem_report_detail} %> 
+</div>
+
+<div id="main_info">
+  <%= render partial: "im_management/rem_reports/partials/report_main_info", :locals => {:rem_report_detail => @rem_report_detail} %> 
+</div>
+
+<div id="main_content" style="font-size: 10px;">
+  <div><b style="font-size: 12px;" >RESULTADOS DE ENSAYOS</b></div>
+   
+  <table class="table table-sm border border-dark">
+	<thead>
+	  <tr class="text-center"style="background-color: #E8E8E8">
+	    <td colspan="10" class="border border-dark"><b class="text-center" style="font-size: 14px;">ENSAYO DE METALES</b></td>	
+	  </tr>
+	  <tr class="text-center border border-dark">
+	    <th class="border border-dark">ITEM</th>
+	    <th class="border border-dark">NORMA</th>
+	    <th class="border border-dark">COMPUESTO</th>
+	    <th class="border border-dark">METODO</th>
+	    <th class="border border-dark">UNIDAD</th>
+	    <th class="border border-dark">RESULTADO</th>
+	  </tr>
+	</thead>		
+	<tbody>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center">1</td>
+		<td class="border border-dark text-center">ASTM D7151</td>
+		<td class="border border-dark text-center">Aluminio (Al) </td>
+		<td class="border border-dark text-center">ICP-AES</td>
+		<td class="border border-dark text-center">ppm</td> 
+		<td class="border border-dark text-center" style="background-color: #E8E8E8"><b><%= rem_report_detail.met_val %></b></td>
+	  </tr>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center">2</td>
+		<td class="border border-dark text-center">ASTM D7151</td>
+		<td class="border border-dark text-center">Cobre (Cu)</td>
+		<td class="border border-dark text-center">ICP-AES</td>
+		<td class="border border-dark text-center">ppm</td> 
+		<td class="border border-dark text-center" style="background-color: #E8E8E8"><b><%= rem_report_detail.met2_val %></b></td>
+	  </tr>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center">3</td>
+		<td class="border border-dark text-center">ASTM D7151</td>
+		<td class="border border-dark text-center">Fierro (Fe)</td>
+		<td class="border border-dark text-center">ICP-AES</td>
+		<td class="border border-dark text-center">ppm</td> 
+		<td class="border border-dark text-center" style="background-color: #E8E8E8"><b><%= rem_report_detail.met3_val %></b></td>
+	  </tr>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center">4</td>
+		<td class="border border-dark text-center">ASTM D7151</td>
+		<td class="border border-dark text-center">Plomo (Pb)</td>
+		<td class="border border-dark text-center">ICP-AES</td>
+		<td class="border border-dark text-center">ppm</td> 
+		<td class="border border-dark text-center" style="background-color: #E8E8E8"><b><%= rem_report_detail.met4_val %></b></td>
+	  </tr>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center">5</td>
+		<td class="border border-dark text-center">ASTM D7151</td>
+		<td class="border border-dark text-center">Plata (Ag)</td>
+		<td class="border border-dark text-center">ICP-AES</td>
+		<td class="border border-dark text-center">ppm</td> 
+		<td class="border border-dark text-center" style="background-color: #E8E8E8"><b><%= rem_report_detail.met5_val %></b></td>
+	  </tr>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center">6</td>
+		<td class="border border-dark text-center">ASTM D7151</td>
+		<td class="border border-dark text-center">Estaño (Sn) </td>
+		<td class="border border-dark text-center">ICP-AES</td>
+		<td class="border border-dark text-center">ppm</td> 
+		<td class="border border-dark text-center" style="background-color: #E8E8E8"><b><%= rem_report_detail.met6_val %></b></td>
+	  </tr>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center">7</td>
+		<td class="border border-dark text-center">ASTM D7151</td>
+		<td class="border border-dark text-center">Zinc (Zn)</td>
+		<td class="border border-dark text-center">ICP-AES</td>
+		<td class="border border-dark text-center">ppm</td> 
+		<td class="border border-dark text-center" style="background-color: #E8E8E8"><b><%= rem_report_detail.met7_val %></b></td>
+	  </tr>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center">8</td>
+		<td class="border border-dark text-center">ASTM D7151</td>
+		<td class="border border-dark text-center">Silicio (Si) </td>
+		<td class="border border-dark text-center">ICP-AES</td>
+		<td class="border border-dark text-center">ppm</td> 
+		<td class="border border-dark text-center" style="background-color: #E8E8E8"><b><%= rem_report_detail.met8_val %></b></td>
+	  </tr>	  	  	  	  	  	  	  
+    </tbody>
+  </table>
+
+  <br><br>
+  <table class="table-sm border border-dark" style="width:500px">
+    <tbody>
+	  <tr class="border border-dark">	
+	    <td class="border border-dark">Fecha de Análisis</td>
+		<td class="border border-dark"><%= rem_report_detail.str_met_date rescue "-" %></td>
+	  </tr>	 
+	</tbody>	
+  </table>
+  
+</div>
+
+
+
+ <br><br><br><br><br> 
+
+<div id="main_signature">
+  <%= render partial: "im_management/rem_reports/partials/report_main_signature", :locals => {:rem_report_detail => @rem_report_detail} %>
+</div>

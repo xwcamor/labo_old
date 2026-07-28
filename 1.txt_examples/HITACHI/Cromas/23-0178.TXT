@@ -1,0 +1,28 @@
+﻿REPORTE DGA
+ 
+
+
+
+
+Sample name:        23-0178
+Analysis method:    ASTM 3612.M
+Sequence Name       MUESTRAS 2023-03-24 2023-03-24 12-17-10
+Sample type:        Sample
+ 
+ESTD report based on Area
+ 
+Name        Amount
+            [ppm]
+CO2         140
+C2H4        0
+C2H2        0
+C2H6        0
+H2          2
+O2          6684
+N2          19272
+CH4         0
+CO          9
+
+HITACHI.rdl [Rev. 10]       Printed: 4/3/2023   Page 1 of 1
+                             4:58:35
+                             PM

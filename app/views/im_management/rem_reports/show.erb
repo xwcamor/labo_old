@@ -1,0 +1,138 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <%= wicked_pdf_stylesheet_link_tag "report.css" -%>
+    <style>div.alwaysbreak { page-break-before: always; }</style>
+  </head>
+  <body>
+
+    <% @rem_report_detail = RemReportDetail.find_by(deleted: 0 , rem_report_id:  @main_model.id ) %>
+    
+    <% if @rem_report_detail.aci_display.to_i   == 1 or
+          @rem_report_detail.f25_display.to_i   == 1 or 
+          @rem_report_detail.f90_display.to_i   == 1 or
+          @rem_report_detail.f100_display.to_i  == 1 or
+          @rem_report_detail.rig_display.to_i   == 1 or
+          @rem_report_detail.rigep_display.to_i == 1 or
+          @rem_report_detail.ten_display.to_i   == 1 or 
+          @rem_report_detail.agu_display.to_i   == 1 or
+          @rem_report_detail.col_display.to_i   == 1 or
+          @rem_report_detail.con_display.to_i   == 1 or
+          @rem_report_detail.den_display.to_i   == 1 or
+          @rem_report_detail.r25_display.to_i   == 1 or 
+          @rem_report_detail.r100_display.to_i  == 1 %>                    
+    <div id="fiquis">
+      <%= render partial: "im_management/rem_reports/partials/report_physicals", :locals => {:rem_report_detail => @rem_report_detail} %> 
+      <div class="alwaysbreak"></div>      
+    </div>
+    <% end %>
+
+    <% if @rem_report_detail.cro_display.to_i == 1 %>
+    <div id="cromas">
+      <%= render partial: "im_management/rem_reports/partials/report_cromas", :locals => {:rem_report_detail => @rem_report_detail} %> 
+      <div class="alwaysbreak"></div>      
+    </div>
+    <% end %>
+
+    <% if @rem_report_detail.pcb_display.to_i == 1 %>
+    <div id="pcbs">
+      <%= render partial: "im_management/rem_reports/partials/report_pcbs", :locals => {:rem_report_detail => @rem_report_detail} %> 
+      <div class="alwaysbreak"></div>      
+    </div>
+    <% end %>
+
+    <% if @rem_report_detail.fur_display.to_i == 1 %>
+    <div id="furanos">
+      <%= render partial: "im_management/rem_reports/partials/report_furanos", :locals => {:rem_report_detail => @rem_report_detail} %> 
+      <div class="alwaysbreak"></div>      
+    </div>
+    <% end %>
+    
+    <% if @rem_report_detail.par_display.to_i == 1 %>
+    <div id="particles">
+      <%= render partial: "im_management/rem_reports/partials/report_particles", :locals => {:rem_report_detail => @rem_report_detail} %> 
+      <div class="alwaysbreak"></div>      
+    </div>
+    <% end %>
+ 
+    <% if @rem_report_detail.azu_display.to_i == 1 or 
+          @rem_report_detail.azu48_display.to_i == 1 or 
+          @rem_report_detail.azu72_display.to_i == 1  %>
+    <div id="azufres">
+      <%= render partial: "im_management/rem_reports/partials/report_azufres", :locals => {:rem_report_detail => @rem_report_detail} %> 
+      <div class="alwaysbreak"></div>      
+    </div>
+    <% end %>
+
+    <% if @rem_report_detail.sed_display.to_i == 1 %>
+    <div id="sedimentos">
+      <%= render partial: "im_management/rem_reports/partials/report_sedimentos", :locals => {:rem_report_detail => @rem_report_detail} %> 
+      <div class="alwaysbreak"></div>      
+    </div>
+    <% end %>
+
+    <% if @rem_report_detail.met_display.to_i == 1 %>
+    <div id="metales">
+      <%= render partial: "im_management/rem_reports/partials/report_metales", :locals => {:rem_report_detail => @rem_report_detail} %> 
+      <div class="alwaysbreak"></div>      
+    </div>
+    <% end %>
+
+    <% if @rem_report_detail.vis_display.to_i == 1 %>
+    <div id="viscos">
+      <%= render partial: "im_management/rem_reports/partials/report_viscos", :locals => {:rem_report_detail => @rem_report_detail} %> 
+      <div class="alwaysbreak"></div>      
+    </div>
+    <% end %>
+
+    <% if @rem_report_detail.dbd_display.to_i == 1 %>
+    <div id="dbds">
+      <%= render partial: "im_management/rem_reports/partials/report_dbds", :locals => {:rem_report_detail => @rem_report_detail} %> 
+      <div class="alwaysbreak"></div>      
+    </div>
+    <% end %>
+
+    <% if @rem_report_detail.inf_display.to_i == 1 %>
+    <div id="inflamacion">
+      <%= render partial: "im_management/rem_reports/partials/report_inflamas", :locals => {:rem_report_detail => @rem_report_detail} %> 
+      <div class="alwaysbreak"></div>      
+    </div>
+    <% end %>
+
+    <% if @rem_report_detail.flu_display.to_i == 1 %>
+    <div id="fluidez">
+      <%= render partial: "im_management/rem_reports/partials/report_fluids", :locals => {:rem_report_detail => @rem_report_detail} %> 
+      <div class="alwaysbreak"></div>      
+    </div>
+    <% end %>
+
+    <% if @rem_report_detail.inh_display.to_i == 1 %>
+    <div id="inhibidores">
+      <%= render partial: "im_management/rem_reports/partials/report_inhibidores", :locals => {:rem_report_detail => @rem_report_detail} %> 
+      <div class="alwaysbreak"></div>      
+    </div>
+    <% end %>
+
+    <% if @rem_report_detail.pol_display.to_i == 1 %>
+    <div id="polis">
+      <%= render partial: "im_management/rem_reports/partials/report_polis", :locals => {:rem_report_detail => @rem_report_detail} %> 
+      <div class="alwaysbreak"></div>      
+    </div>
+    <% end %>
+ 
+    <% if @rem_report_detail.pas_display.to_i == 1 %>
+    <div id="pasivador">
+      <%= render partial: "im_management/rem_reports/partials/report_pasivadores", :locals => {:rem_report_detail => @rem_report_detail} %> 
+      <div class="alwaysbreak"></div>      
+    </div>
+    <% end %>
+ 
+    <div id="comments">
+      <%= render partial: "im_management/rem_reports/partials/report_comments", :locals => {:rem_report_detail => @rem_report_detail} %> 
+      <div class="alwaysbreak"></div>      
+    </div>
+
+  </body>
+</html>

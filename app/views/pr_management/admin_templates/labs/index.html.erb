@@ -1,0 +1,57 @@
+<% title @main_name %>
+
+<div class="content__wrap">
+  <div class="row">
+    <div class="col-xl-10">
+      <div class="card mb-4">
+        <div class="card-body table-responsive">
+          <h5 class="card-title"> Menú de Opciones</h5>
+          <p>Los siguientes botones son para limpiar los filtros de búsqueda, nuevo registro y otro modo de vista.</p>
+          <div class="d-flex mt-4 gap-3">
+            <a class="btn btn-lg btn-light" href="<%= @main_url %>" title="Limpiar"><i class="fa fa-broom"></i> Limpiar Filtros</a>
+            
+ 
+            <a href="<%= @main_url %>/new" class="btn btn-lg btn-primary" type="button" title="Nuevo" ><i class="fa fa-circle-plus"></i> Nuevo Registro </a>
+           
+            
+            <a href="<%= @main_url %>?state=0" class="btn btn-lg btn-secondary" type="button" title="Con Validación" ><i class="fa fa-check-double"></i> Registros Con Validación</a>
+
+            <a href="<%= @main_url %>?state=1" class="btn btn-lg btn-info" type="button" title="Sin Validación" ><i class="fa fa-circle-info"></i> Registros Sin Validación</a>
+
+             <a href="<%= @main_url %>" class="btn btn-lg btn-dark" type="button" title="Todos" ><i class="fa-sharp fa-solid fa-flask-vial"></i> Mostrar Todos los Registros</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-2">
+      <div class="card mb-4">
+        <div class="card-body text-center">
+         <p class="h1 display-1 text-primary"><%= @list_array.size %></p>
+         <p class="h6 mb-0"><i class="fa-regular fa-database"></i> Total de Registros</p>
+       </div>
+     </div>
+   </div>
+  </div>
+ 
+  <section class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Listado de Registros (Total: <%= @list_array.size %>)
+      <button type="button" class="btn btn-icon btn-sm btn-hover btn-light" data-bs-toggle="button" data-view="fullcontent" data-view-target=".card" aria-pressed="false" title="Pantalla Completa">
+        <i class="icon-active fa fa-maximize"></i>
+        <i class="icon-inactive fa fa-maximize"></i>
+      </button>
+      </h5>
+      <p>Los siguientes botones son para ocultar o quitar los filtros de cada columna 
+        <span class="btn btn-xs btn-light display_filter_row">Mostrar Filtros</span>
+        <span class="btn btn-xs btn-light text-black fs-10px hide_filter_row">Quitar Filtros</span>
+      </p>        
+      <div class="table-responsive">
+        <%= render partial: "pr_management/admin_templates/labs/partials/table" %> 
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- START script-->
+<%= render :partial =>"layouts/table_manage_buttons" %>
+<!-- END script-->

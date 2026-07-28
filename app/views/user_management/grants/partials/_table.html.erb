@@ -1,0 +1,24 @@
+<table id="data-table-buttons-filter" class="table  table-hover">
+  <thead>
+    <tr class="text-center">
+      <th>Acceso</th> 
+      <th data-orderable="false" class="sorting_disabled">Acciones</th>
+    </tr>
+    <tr class="text-center filter_row">
+      <th>Acceso</th>
+      <td> </td>
+    </tr>            
+  </thead>
+  <tbody>
+    <% @grants.each do |grant|%>
+    <tr class="array">
+      
+      <td><%= grant.name %> (id: <%= grant.id %>)</td>
+      <td>
+        <%= link_to "<i class='fa fa-pencil'></i>".html_safe,{ :controller=>"user_management/grants",:action=>"edit",:id=>grant.id,:parent_id=>grant.parent_id}, :class => "btn btn-xs btn-default"  %>
+        <%= link_to "<i class='fa fa-times'></i>".html_safe,{ :controller=>"user_management/grants",:action=>"destroy",:id=>grant.id}, method: :delete, data: {confirm: "¿Estás seguro?"},class: "btn btn-xs btn-default"   %>
+      </td>
+    </tr>
+    <% end %>
+  </tbody>
+</table>

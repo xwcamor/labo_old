@@ -1,0 +1,41 @@
+<%= flash_messages %>
+ 
+<table id="data-table-buttons-filter" class="table table-hover align-middle">
+  <thead>
+    <tr valign="middle" align="center" class="text-center">
+      <th>Posición</th>
+      <th>Categoría</th>
+      <th>Nombre</th>
+      <th>Agrupado por Fecha</th>
+      <th data-orderable="false" class="sorting_disabled">Acciones</th>   
+    </tr>
+    <tr valign="middle" align="center" class="filter_row">
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <td></td> 
+    </tr>    
+  </thead>
+  <tbody>
+  <% @list_array.each_with_index do |array,index| %>
+    <tr class="main_info text-black text-center" valign="middle">
+      <td><%= array.num_pos %></td>
+      <td><%= array.lab_category_detail_type.name %></td>
+      <td><%= array.name %></td>
+      <td><%= array.str_grouped %></td>
+      <td data-orderable="false" class="sorting_disabled">
+        <div class="btn-group">
+         
+          <a href="<%= @main_url %>/<%= array.id %>" class="btn btn-xs bg-success text-white" type="button" title="Ver" ><i class='fa fa-eye text-white'></i>    </a>
+
+          <a href="<%= @main_url %>/<%= array.id %>/edit" class="btn btn-xs bg-warning text-white" type="button" title="Editar" ><i class='fa fa-pencil text-white'></i> </a>
+        
+          <a href="<%= @main_url %>/<%= array.id %>/delete" class="btn btn-xs bg-danger text-white" type="button" title="Eliminar" ><i class='fa fa-trash text-white'></i> </a>
+ 
+        </div>
+      </td>        
+    </tr>
+  <% end %>  
+  </tbody>
+</table>

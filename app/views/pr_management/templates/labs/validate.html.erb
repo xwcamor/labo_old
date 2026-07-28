@@ -1,0 +1,39 @@
+<% title @secondary_name + " - Validar" %>
+<%= links  link_to @main_name, @main_url %> 
+
+<!-- Modal View -->
+<div class="modal" id="modal-form" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <%= form_for @main_model, :url => @main_url.to_s + "/"+ params[:lab_id].to_s,:html=>{:class=>"needs-validation",:autocomplete =>"off",'data-parsley-validate'=>"true"}, method: :put do |f| %> 
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="staticBackdropLabel">Estado de la Fecha Principal</h5>
+        <!-- <a href="<%= @main_url %>/<%= @main_model.id %>" class="btn-close" type="button" title="Cerrar"></a> -->
+        <a href="<%= @main_url %>" class="btn-close" type="button" title="Cerrar"></a>
+      </div>
+      <div class="modal-body">
+        <%= render partial: "pr_management/templates/labs/partials/form_validate", :locals => {:f => f} %> 
+      </div>
+      <div class="modal-footer">
+        <!--  <a href="<%= @main_url %>/<%= @main_model.id %>" class="btn btn-secondary"type="button"  title="Cerrar">
+          <i class="fa-solid fa-close"></i> Cerrar
+        </a>  -->
+        <a href="<%= @main_url %>" class="btn btn-secondary"type="button"  title="Cerrar">
+          <i class="fa-solid fa-close"></i> Cerrar
+        </a>                          
+        <%= button_tag(:id=> "button_save", :class => "btn btn btn-primary",:'data-method' =>:delete,:'data-confirm' => "Se cambiará el Estado, ¿Está realmente seguro de continuar?") do %>
+          <i class='fa-solid fa-floppy-disk'></i>  Guardar Información
+        <% end %>         
+      </div>
+    </div>
+    <% end %>
+  </div>
+</div>
+
+<!-- START Popup View-->
+ <%= render partial: "layouts/popup_view" %> 
+<!-- END Popup View-->
+
+<!-- START script-->
+<%= render :partial =>"layouts/form_validation" %>
+<!-- END script--> 

@@ -1,0 +1,109 @@
+<!-- Begin Alert -->
+<%= flash_messages %>
+<!-- End Alert -->
+<!-- Begin Form -->
+<%= nested_form_for [ :stock_management, @main_model],:html=>{:class=>"mt-4 needs-validation",:autocomplete =>"off",:novalidate=> :true} do |f| %> 
+<!-- begin Body -->
+<div class="col-md-12">
+  
+  <div class="form-group row m-b-15">
+    <label class="col-md-2 col-sm-4 col-form-label text-black">F.Préstamo</label>
+    <div class="col-md-10 col-sm-8">
+      <%= f.date_field :date_loan,  class: 'form-control text-black','data-parsley-required'=>"true" , placeholder: "Requerido.",:readonly=> true  %>
+      <div class="invalid-feedback">Requerido</div>
+    </div>
+  </div>     
+  <br>
+  <div class="form-group row m-b-15">
+    <label class="col-md-2 col-sm-4 col-form-label text-black">Detalles del Préstamo</label>
+    <div class="col-md-10 col-sm-8">
+      <%= f.text_area :description,  class: 'form-control text-black','data-parsley-required'=>"true" , placeholder: "Requerido.",:readonly=> true  %>
+      <div class="invalid-feedback">Requerido</div>
+    </div>
+  </div>    
+
+
+  <div class="row">
+    <div class="col-xl-4"></div>
+    <div class="col-xl-4"></div>
+    <div class="col-xl-4"></div>
+  </div>
+  <br>
+
+
+ <% @stock_detail_moves.each.with_index do |stock_detail_move,index| %>
+  
+  
+  <%= f.fields_for :stock_detail_moves, stock_detail_move do |ff| %>
+    <div class="row border border-dark">
+      <div class="row">
+        <br><br>
+        <h3>Préstamo <%= index + 1 %>: <%= ff.link_to_add "<i class='fa-solid fa-plus'></i> Agregar Detalle de Devolución".html_safe, :stock_detail_returns, :data => { :target => "#stock_detail_returns"+index.to_s  } ,:class=>"btn btn-dark text-white"%>  </h3>
+        <div class="row text-black">
+          <div class="col-xl-4">
+          <h4 class="text-primary">Equipo Prestado: <%= stock_detail_move.stock.name %> </h4>
+          </div>
+          <div class="col-xl-4">
+          <h4 class="text-primary">Cantidad Prestada: <%= stock_detail_move.qty %> </h4>
+          </div>         
+          <div class="col-xl-4">
+          <h4 class="text-primary">Comentario del Préstamo: <%= stock_detail_move.comment %> </h4>
+          </div>   
+        </div>
+        
+      </div>
+      
+      <br>
+
+          <table   id="stock_detail_returns<%= index %>"  class="table table-striped align-middle">
+            <thead>
+              <tr class="text-center">
+                  <th>Fecha de Devolución</th>
+                  <th>Cantidad Devuelta</th>
+                  <th>Comentarios de la Devolución</th>
+                  <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <%= ff.fields_for :stock_detail_returns, :wrapper => false do |fff| %>
+              <tr class="fields" >
+                <td><%= fff.date_field :date_return,  class: 'form-control text-black','data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true  %></td>
+                <td><%= fff.number_field :qty_return,  class: 'form-control text-black','data-parsley-required'=>"true",'data-parsley-min'=>"1" , placeholder: "Requerido.",:required=> true ,:min=>"1"  %></td>
+                <td><%= fff.text_area :comment_return,  class: 'form-control text-black','data-parsley-required'=>"true" , placeholder: "Requerido."  %></td>
+                <td><%= fff.link_to_remove "<i class='fa-solid fa-trash text-gray'></i>".html_safe, class: 'btn btn-xs btn-danger' %></td>
+              </tr> 
+              <% end %> 
+            
+            </tbody>
+          </table>
+          
+         
+
+    </div>
+    <br>
+  <% end %>
+
+ <% end %>
+         
+            
+ 
+
+        
+
+  
+  
+</div>
+<!-- End Body -->
+<!-- Begin Footer -->
+<div class="modal-footer">
+  <a href="/stock_management/stock_details" class="btn btn-secondary"type="button" >
+    <i class="fa-solid fa-close"></i> Cerrar
+  </a>
+ 
+  <button id="button_save" name="button" type="submit" class="btn btn-primary">
+    <i class="fa-solid fa-floppy-disk"></i> Guardar Información
+  </button>        
+</div>
+<!-- End Footer -->
+<% end %>
+<!-- End form -->

@@ -1,0 +1,55 @@
+<% @main_url = "/conditions_management/fiquis/" + @main_model.id.to_s %>
+
+<%= form_for @main_model, :url => @main_url ,:html=>{:class=>"needs-validation",:autocomplete =>"off",'data-parsley-validate'=>"true"}, method: :patch do |f| %> 
+   
+  <% if params[:aci_display].to_i == 1 %>
+  <%= render partial: "conditions_management/fiquis/partials/aci_conditions" %> 
+  <% end %>
+
+  <% if params[:f25_display].to_i == 1 %>
+  <%= render partial: "conditions_management/fiquis/partials/f25_conditions" %> 
+  <% end %>
+
+  <% if params[:f90_display].to_i == 1 %>
+  <%= render partial: "conditions_management/fiquis/partials/f90_conditions" %> 
+  <% end %>
+
+  <% if params[:f100_display].to_i == 1 %>
+  <%= render partial: "conditions_management/fiquis/partials/f100_conditions" %> 
+  <% end %>
+
+  <% if params[:rig_display].to_i == 1 %>
+  <%= render partial: "conditions_management/fiquis/partials/rig_conditions" %> 
+  <% end %>
+
+  <% if params[:rigep_display].to_i == 1 %>
+  <%= render partial: "conditions_management/fiquis/partials/rigep_conditions" %> 
+  <% end %>
+
+  <% if params[:ten_display].to_i == 1 %>
+  <%= render partial: "conditions_management/fiquis/partials/ten_conditions" %> 
+  <% end %>
+
+  <% if params[:agu_display].to_i == 1 %>
+  <%= render partial: "conditions_management/fiquis/partials/agu_conditions" %> 
+  <% end %>
+
+  <% if params[:col_display].to_i == 1 %>
+  <%= render partial: "conditions_management/fiquis/partials/col_conditions" %> 
+  <% end %>  
+
+  <% if params[:con_display].to_i == 1 %>
+  <%= render partial: "conditions_management/fiquis/partials/con_conditions" %> 
+  <% end %> 
+
+  <% if params[:den_display].to_i == 1 %>
+  <%= render partial: "conditions_management/fiquis/partials/den_conditions" %> 
+  <% end %>   
+
+<% end %> 
+
+
+<script>
+  $('.radiogroup').on('change', function() { $('#save_value').val( this.value ); });
+  $('input[type=radio]').on('change', function() { $(this).closest("form").submit(); });
+</script>

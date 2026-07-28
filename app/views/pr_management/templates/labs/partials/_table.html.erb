@@ -1,0 +1,136 @@
+<!-- Begin Alert -->
+<%= flash_messages %>
+<!-- End Alert -->
+<!-- Begin Table --> 
+<table class="table table-bordered text-black table-hover text-center">  
+  <thead>
+    <%= render partial: "pr_management/templates/labs/partials/search_ordering" %>
+  </thead>
+  <tbody class="text-black" >
+    <% @list_array.each_with_index do |array,index|%> 
+    <!-- INICIO CACHE array -->
+    <%# cache [current_user.id, array ], expires_in: 1.hour do %>  
+    <tr class="target">
+      <td><%= array.str_date_rehearsal %></td>
+
+      <td>
+        <% if params[:search_user_id].to_i > 0 %>
+        <% @nested_data = array.lab_details.includes([:lab_detail_type],[:user]).where("deleted=0 AND lab_id = ? AND user_id = ?",array.id, params[:search_user_id].to_i).order("lab_detail_type_id DESC")   %>
+        <% else %>
+        <% @nested_data = array.lab_details.includes([:lab_detail_type],[:user]).where("deleted=0 AND lab_id = ?",array.id).order("lab_detail_type_id DESC")   %>
+        <% end %>
+
+        <p><%= @nested_data.size %> muestras registradas <button type="button" class="btn btn-light btn-xs" data-bs-toggle="collapse" data-bs-target="#display_panel_<%= index %>" title="Mostrar Más Filtros de Búsqueda" aria-expanded="true"><i class="fa fa-expand"></i> </button></p>
+        <div id="display_panel_<%= index %>" class="collapse
+          <% if params[:search_num_test].present? && params[:search_num_test] != "Todos"  or params[:search_user_id].to_i > 0 %>show<% end %> ">
+          
+          <table class="table table-sm text-black  table-bordered" id="nested_info">
+           <thead class="bg-light">
+            <tr valign="middle">
+            <th>Tipo</th>
+            <% @lab_category_sub_details.each do |label| %>
+            <th ><%= simple_format(label.name) %></th>
+            <% end %>    
+            <th  >Creado Por</th>       
+            </tr>
+           </thead>          
+            <% @nested_data.each_with_index do |lab_detail,index| %>
+            <!-- INICIO CACHE lab_detail -->
+            <%# cache [current_user.id,lab_detail], expires_in: 1.hour do %> 
+            <tr>
+              <td><%= lab_detail.lab_detail_type.name %>
+                
+
+<!-- INICIO AGREGAR COLUMNA -->
+<%#= lab_detail.id %>
+
+<%# if params[:lab_category_detail_id] == '6' %>
+  <%# LabSubDetail.find_or_initialize_by(lab_detail_id: lab_detail.id, lab_category_sub_detail_id: 207).update(name: "88") %>
+  <%# LabSubDetail.find_or_initialize_by(lab_detail_id: lab_detail.id, lab_category_sub_detail_id: 208).update(name: "89") %>
+<%# end %>
+<!-- FIN GREGAR COLUMNA -->
+
+
+              </td>
+              <% lab_detail.lab_sub_details.includes([:lab_category_sub_detail]).order("lab_category_sub_details.num_pos").each do |lab_sub_detail| %>
+              <!-- INICIO CACHE lab_sub_detail -->
+              <%# cache [current_user.id,lab_sub_detail], expires_in: 1.hour do %> 
+              <td class="<% if lab_sub_detail.name ==  params[:search_num_test] %>bg-info<% end %>">
+                <%#= lab_sub_detail.name %>
+
+                <% @html_tag = lab_sub_detail.lab_category_sub_detail.lab_category_sub_detail_type_id %>
+                <!-- HTML TAGS: INPUT =1,2   SELECT: 3     DATE: 4 -->
+                <% if @html_tag.to_i == 1 or @html_tag.to_i == 2 %>
+                  <% if params[:lab_category_detail_id].to_i == 16 %>
+                  <%= lab_sub_detail.str_two_values.html_safe rescue ""%>
+                  <% else %>
+                  <%= lab_sub_detail.name %>
+                  <% end %>
+                <% elsif @html_tag.to_i == 3 %>
+                  <% @option = LabCategorySubDetailOption.find(lab_sub_detail.name)rescue "" %>
+                  <%= @option.name rescue ""%>
+                <% elsif @html_tag.to_i == 4 %>
+                  <% @date = lab_sub_detail.name.to_datetime %><%= @date.strftime("%d-%m-%Y %H:%M:%S") %>
+                <% end %>
+
+                <% if lab_sub_detail.name ==  params[:search_num_test] %><% @click_collapse %><% end %>
+              </td>
+              <%# end %>
+              <!-- FIN CACHE lab_sub_detail -->                 
+              <% end %>
+              <td><%= lab_detail.user.str_complete_name %></td>
+            </tr>
+            <%# end %> 
+            <!-- FIN CACHE lab_detail -->
+            <% end %>   
+          </table>
+        </div>     
+      </td>
+
+      <td>
+        <div class="text-nowrap text-center">
+        <% if @user_permission.include?(35) %>
+          <% if array.state != 0 %>
+            <a href="<%= @main_url %>/<%= array.id %>" class="btn btn-xs bg-primary text-white" type="button" data-bs-toggle="popover" title="Agregar Muestras" data-bs-trigger="hover focus" data-bs-placement="top"><i class='fa fa-solid fa-plus text-white'></i>    </a>
+          
+          <% end %>
+        <% end %>
+
+        <% if @user_permission.include?(30) %> <!-- No cambiar Permiso Validar-->
+          <% if array.state != 0 %>
+            <a href="<%= @main_url %>/<%= array.id %>/validate" class="btn btn-xs btn-dark" type="button" data-bs-toggle="popover" title="Bloquear Fecha" data-bs-trigger="hover focus" data-bs-placement="top" ><i class="fa fa-lock"></i>   </a>
+          <% else %>
+            <a href="<%= @main_url %>/<%= array.id %>/validate" class="btn btn-xs btn-dark" type="button" data-bs-toggle="popover" title="Desbloquear Fecha" data-bs-trigger="hover focus" data-bs-placement="bottom" ><i class="fa fa-unlock"></i>   </a>
+          <% end %>
+        <% end %>        
+
+        <% if @user_permission.include?(36) %>
+          <% if array.state != 0 %>
+            <a href="<%= @main_url %>/<%= array.id %>/edit" class="btn btn-xs bg-secondary text-white" type="button" data-bs-toggle="popover" title="Editar Fecha" data-bs-trigger="hover focus" data-bs-placement="bottom"  ><i class='fa fa-pencil text-white'></i>    </a>
+          <% end %>
+        <% end %>
+        
+        <% if @user_permission.include?(37) %>
+          <% if array.state != 0 %>
+            <a href="<%= @main_url %>/<%= array.id %>/delete" class="btn btn-xs bg-danger text-white" type="button" data-bs-toggle="popover" title="Eliminar Fecha" data-bs-trigger="hover focus" data-bs-placement="bottom" ><i class='fa fa-trash text-white'></i> </a>
+          <% end %> 
+        <% end %>
+        </div>
+      </td>
+    </tr> 
+    <%# end %>        
+    <!-- FIN CACHE array -->
+    <% end %>
+  </tbody>
+</table>
+<!-- End Table --> 
+
+<div class="d-flex justify-content-center pt-2 gap-2">
+   <%= will_paginate @list_array, :params => params,:q => @query, :class => 'pagination', :previous_label=>"<i class='fa fa-arrow-left'></i>", :next_label => "<i class='fa fa-arrow-right'></i>",inner_window: 1, outer_window: 1  %>  
+    <%#= js_will_paginate @list_array, :params => params, :class => 'pagination', :previous_label=>"<i class='fa fa-arrow-left'></i>", :next_label => "<i class='fa fa-arrow-right'></i>",inner_window: 1, outer_window: 1  %>
+</div>
+
+<%#= js_will_paginate @recipes %>
+
+<!-- Bloquear registros cuya fecha sea menor a la fecha actual para que no creen registros en fechas incorrectas -->
+<%# @auto_block = Lab.where("date_rehearsal < NOW() - INTERVAL 3 DAY").update_all(state: 0)  %>

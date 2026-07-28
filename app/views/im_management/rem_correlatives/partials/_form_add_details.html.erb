@@ -1,0 +1,48 @@
+<!-- Begin Alert -->
+<%= flash_messages %>
+<!-- End Alert -->
+<!-- Begin Form -->
+<%= form_for [:im_management, @main_model],:html=>{:class=>"mt-4 needs-validation",:autocomplete =>"off",:novalidate=> :true} do |f| %> 
+   
+
+<!-- begin Body -->
+<div class="col-md-12">
+
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-sm-4">Nº Correlativo</label>
+      <div class="col-md-6 col-sm-8 form-switch">
+        <%= @main_model.str_correlative_number   %>
+      </div>
+    </div>    
+    <br><br>
+
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-sm-4 ">Marcar como Prioridad</label>
+      <div class="col-md-6 col-sm-8 form-switch">
+        <%= f.check_box :is_urgent, class: 'form-check-input form-check-inline'   %>
+      </div>
+    </div>    
+
+    <br><br>
+    <div class="form-group row m-b-15">
+      <label class="col-md-4 col-sm-4 pt-2">Fecha Estimada</label>
+      <div class="col-md-6 col-sm-8  ">
+        <%= f.date_field :date_urgent, class: 'form-control text-black'   %>
+      </div>
+    </div>   
+    <br>  <br> 
+  
+</div>
+<!-- End Body -->
+<!-- Begin Footer -->
+<div class="modal-footer">
+  <a href="/im_management/rems/<%= @main_model.rem_id %>" class="btn btn-secondary"type="button" >
+    <i class="fa-solid fa-close"></i> Cerrar
+  </a>
+  <button id="button_save" name="button" type="submit" class="btn btn-primary">
+    <i class="fa-solid fa-floppy-disk"></i> Guardar Datos
+  </button>        
+</div>
+<!-- End Footer -->
+<% end %>
+<!-- End form -->

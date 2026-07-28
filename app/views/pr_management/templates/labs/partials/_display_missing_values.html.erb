@@ -1,0 +1,54 @@
+<table class="table table-sm text-black  table-bordered" id="nested_info">
+  <thead class="bg-light">
+    <tr valign="middle">
+      <th>Modulo</th>
+      <th>Tipo</th>
+      <% @lab_category_sub_details.each do |label| %>
+      <th ><%= simple_format(label.name) %></th>
+      <% end %>    
+      <th  >Creado Por</th>       
+    </tr>
+  </thead>       
+  <tbody>   
+    <% @missing_data.each_with_index do |lab_detail,index| %>
+    <!-- INICIO CACHE lab_detail -->
+    <%# cache lab_detail, expires_in: 1.hour do %> 
+    <tr>
+      <td><%= lab_detail.lab.lab_category_detail.name %></td>
+      <td><%= lab_detail.lab_detail_type.name %></td>
+      <% lab_detail.lab_sub_details.includes([:lab_category_sub_detail]).order("lab_category_sub_details.num_pos").each do |lab_sub_detail| %>
+      <td>
+        <% @html_tag = lab_sub_detail.lab_category_sub_detail.lab_category_sub_detail_type_id %>
+        <!-- HTML TAGS: INPUT =1,2   SELECT: 3     DATE: 4 -->
+        <% if @html_tag.to_i == 1 or @html_tag.to_i == 2 %>
+          <% if params[:lab_category_detail_id].to_i == 16 %>
+          <%= lab_sub_detail.str_two_values.html_safe rescue ""%>
+          <% else %>
+            <%= lab_sub_detail.name %>
+          <% end %>
+        <% elsif @html_tag.to_i == 3 %>
+          <% @option = LabCategorySubDetailOption.find(lab_sub_detail.name)rescue "" %>
+           <%= @option.name rescue ""%>
+        <% elsif @html_tag.to_i == 4 %>
+          <% @date = lab_sub_detail.name.to_datetime %><%= @date.strftime("%d-%m-%Y %H:%M:%S") %>
+        <% end %>
+
+        <% if lab_sub_detail.name ==  params[:search_num_test] %><% @click_collapse %><% end %>
+      </td>
+      <% end %>
+      <td>
+        <div class="btn-group">
+        <% if lab_detail.lab.state != 0 %>
+          <a href="<%= @main_url %>/<%= lab_detail.lab_id %>/lab_details/<%= lab_detail.id %>/edit" class="btn btn-xs bg-warning text-white" type="button" title="Editar Muestra" ><i class='fa fa-pencil text-white'></i> </a>
+
+          <a href="<%= @main_url %>/<%= lab_detail.lab_id %>/lab_details/<%= lab_detail.id %>/delete" class="btn btn-xs bg-danger text-white" type="button" title="Eliminar Muestra" ><i class='fa fa-trash text-white'></i> </a>
+        <% end %>
+        </div>        
+
+      </td>
+    </tr>
+    <%# end %> 
+    <!-- FIN CACHE lab_detail -->
+    <% end %> 
+  </tbody>     
+</table>

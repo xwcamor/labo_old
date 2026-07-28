@@ -1,0 +1,70 @@
+ 
+<div class="alert alert-info">
+  <p>Usar el formato para Importar.<a href="https://drive.google.com/uc?id=1E3jSzCDkoufCl12rg_w-5ydENpEuAUh_&export=download"> Descargar el Formato de Importación</a></p>
+  <p>No cambiar el formato de la plantilla.</p>
+  <p>No cambiar el órden de las columnas.</p>
+  <p>No deben existir campos vacíos, en caso de ser vacio reemplazar por un guión.</p>
+  <p>En caso de duplicados, se debe borrar la línea.</p>
+  <p>Los datos de la columnas <b>MARCA, TIPO DE ACEITE, TIPO DE EQUIPO, MARCA DE ACEITE, UNIDAD DE MEDIDA ACEITE, TIPO DE CONMUTADOR y SISTEMA DE EXPANSIÓN.</b> deben de existir.</p>
+  <p class="bg-warning">Los datos de la línea 2, 3 y 4 contiene datos de demostración, por favor eliminar los datos y usar los datos a importar.</p>
+
+</div>
+
+<!-- Begin Alert -->
+<%= flash_messages %>
+<!-- End Alert --> 
+  
+<%= form_tag im_management_import_transformers_path,:html=>{:class=>"mt-4 needs-validation",'data-parsley-validate'=>"true",:autocomplete=>"off"} , multipart: true do %>
+ 
+<div class="form-group row m-b-15 text-black">
+   
+  
+    <%= hidden_field_tag "customer_id", params[:customer_id] %>
+    <h2>Cliente: <%= @customer.name %></h2>
+    
+  
+</div>
+
+<br>
+<div class="form-group row m-b-15 text-black">
+  <label class="col-md-2 col-sm-4 col-form-label">Archivo de Importación (*)</label>
+  <div class="col-md-6 col-sm-8">
+   <%= file_field_tag :file, class: "form-control  text-black",:required=> "true",:accept=>".xlsx"  %> 
+   <div class="invalid-feedback">Requerido</div>
+  </div> 
+</div>
+
+
+
+<% if @errors.present? %>
+<div >
+  <fieldset>
+    <legend><label class="text-black">Corregir Errores:</label></legend>
+
+    <% @errors.each do |message| %>
+    <p><code><%= message %></code></p>
+    <% end %>
+
+  </fieldset>
+</div>  
+<% end %>
+
+
+</div><!-- trick to froze footer -->
+ 
+<div class="modal-footer" style="justify-content: center;">
+
+  <button id="button_save" name="button" type="submit" class="btn btn-primary">
+    <i class="fa-solid fa-upload"></i> Importar Datos en Excel
+  </button>      
+
+  <a href="/im_management/import_transformers" class="btn btn-dark"type="button" >
+    <i class="fa-solid fa-building"></i> Usar Otro Cliente
+  </a>  
+
+  <a href="/im_management/transformers" class="btn btn-secondary"type="button" >
+    <i class="fa-solid fa-xmark"></i> Cerrar
+  </a>  
+
+</div>
+<% end %>

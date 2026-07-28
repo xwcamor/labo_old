@@ -1,0 +1,25 @@
+<% title @secondary_name + " - Datos" %>
+<%= links  link_to @main_name, @main_url %> 
+
+<!-- Modal View -->
+<div class="modal" id="modal-form" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog modal-fullscreen">
+    
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="staticBackdropLabel"> Datos de la Prueba</h5>
+        <a href="<%= @main_url %>" class="btn-close" type="button" title="Cerrar"></a>
+      </div>
+      <div class="modal-body">
+        <%= render partial: "pr_management/templates/labs/partials/form_show"  %> 
+      </div>
+   
+    </div>
+   
+  </div>
+</div>
+
+<!-- START Popup View-->
+ <%= render partial: "layouts/popup_view" %> 
+ <%= render :partial =>"layouts/table_manage_buttons_all_data" %>
+<!-- END Popup View-->

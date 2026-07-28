@@ -1,0 +1,60 @@
+<% title "Muestras de " + @lab_category_detail.name %>
+
+<div class="content__wrap">
+  <!-- Begin Card -->
+  <div class="card border border-dark">
+    <div class="card-header toolbar bg-primary ">
+      <div class="toolbar-start">
+        <h5 class="m-0 text-white"><i class='fa fa-filter'></i> Filtros de Búsqueda</h5>
+      </div>
+      <div class="toolbar-end">
+        <button type="button" class="btn btn-light" data-bs-toggle="collapse" data-bs-target="#display_panel_f" title="Mostrar Más Filtros de Búsqueda"><i class='fa fa-filter'></i> Más Filtros de Búsqueda</button>
+      </div>
+    </div>    
+    <div class="card-body">
+      <%= render partial: "pr_management/templates/labs/partials/search_filters" %>
+    </div>
+  </div>
+  <!-- End Card -->  
+  <% if @missing_data.size > 0 %>
+  <br> 
+  <!-- Begin Card -->
+  <div class="card border border-dark">
+    <div class="card-header toolbar bg-warning">
+      <div class="toolbar-start">
+        <h5 class="m-0 text-white"><i class="fa-thin fa-circle-exclamation fa-beat"></i> Pruebas con Valores Pendientes</h5>
+      </div>
+    </div>    
+    <div class="card-body">
+      <div class="table-responsive">
+        <%= render partial: "pr_management/templates/labs/partials/display_missing_values" %>
+      </div>
+    </div>
+  </div>
+  <!-- End Card -->  
+  <% end %>
+  <br>   
+  <!-- Begin Card -->
+  <div class="card border border-dark">
+    <div class="card-header toolbar bg-primary ">
+      <div class="toolbar-start">
+        <h5 class="m-0 text-white"><i class='fa fa-table'></i> Resultados ( Total:  <b class="counter-count2"><%= @list_array_count %></b> registros )</h5>
+      </div>
+      <div class="toolbar-end">
+        <%= render partial: "pr_management/templates/labs/partials/search_results_options" %>
+      </div>
+    </div>    
+    <div class="card-body">
+      <div class="table-responsive">
+        <div id="table_ajax">
+          <%= render partial: "pr_management/templates/labs/partials/table" %> 
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- End Card -->  
+</div>  
+
+<!-- START script--> 
+<%= render :partial =>"layouts/form_select2" %> 
+<!-- END script-->

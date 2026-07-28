@@ -1,0 +1,458 @@
+<!-- Begin Alert -->
+<%#= flash_messages %>
+<!-- End Alert -->         
+<% @rem_report_detail = RemReportDetail.find_by(deleted: 0 , rem_report_id:  params[:rem_report_id] ) %>
+<% @tipo = @main_model.transformer_type_id %>
+<% @aceite = @main_model.oil_type_id %>
+                      
+
+<div id="main_info">
+  <p class="bg-primary text-white"> Datos Importantes </p>
+  <div class="row text-black">
+    <div class="col-xl-2 pb-1"><b>Nº de Muestra:</b> <h3><%= @main_model.rem_correlative.str_correlative_number %></h3>
+    </div>
+    <div class="col-xl-4 pb-1">
+      <b>Tipo de Transformador: <a class="btn btn-xs btn-light" href="/im_management/rem_reports/<%= @main_model.id %>/edit" title="Cambiar"><i class="fa-solid fa-pencil fa-beat"></i></a></b>
+      <h3><%= @main_model.transformer_type.name %></h3>
+      
+    </div>
+    <div class="col-xl-2 pb-1">
+      <b>Tipo de Aceite: <a class="btn btn-xs btn-light" href="/im_management/rem_reports/<%= @main_model.id %>/edit" title="Cambiar"><i class="fa-solid fa-pencil fa-beat"></i></a></b>
+      <h3><%= @main_model.oil_type.name %></h3>
+      
+    </div>
+    <div class="col-xl-2 pb-1">
+      <b>Tensión:</b>
+      <h3> <%= @main_model.num_ten.split('/').map(&:to_f).max %> Kv</h3>
+    </div>
+    <div class="col-xl-2 pb-1">
+      <b>Potencia:</b>
+      <h3> <%= @main_model.num_pot.split('/').map(&:to_f).max %> MVA</h3>
+    </div>            
+  </div>
+</div>     
+
+<div id="test_info">
+  <p class="bg-primary text-white"> Análisis de las Pruebas </p>
+  <div class="table-responsive text-black">
+    <div class="tab-base tab-vertical">
+          <ul class="nav flex-column  nav-pills me-2" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active text-start" data-bs-toggle="tab" data-bs-target="#home" type="button" role="tab" ><span class="badge bg-success"> </span> Resumen</button>
+            </li>
+            <% if @rem_report_detail.aci_display.to_i   == 1 or
+                  @rem_report_detail.f25_display.to_i   == 1 or 
+                  @rem_report_detail.f90_display.to_i   == 1 or
+                  @rem_report_detail.f100_display.to_i  == 1 or
+                  @rem_report_detail.rig_display.to_i   == 1 or
+                  @rem_report_detail.rigep_display.to_i == 1 or
+                  @rem_report_detail.ten_display.to_i   == 1 or 
+                  @rem_report_detail.agu_display.to_i   == 1 or
+                  @rem_report_detail.col_display.to_i   == 1 or
+                  @rem_report_detail.con_display.to_i   == 1 or
+                  @rem_report_detail.den_display.to_i   == 1 or
+                  @rem_report_detail.r25_display.to_i   == 1 or 
+                  @rem_report_detail.r100_display.to_i  == 1 %>                              
+            <li> 
+              <button class="nav-link text-start" type="button" data-bs-toggle="tab" data-bs-target="#fiquis" type="button"><% if @rem_report_detail.fiq_lab_pre.nil? or  @rem_report_detail.fiq_comment == "" %><% @error="error" %><span class="badge bg-danger"> </span><% else %><span class="badge bg-success"> </span><% end %> Físico Químico 
+              </button>              
+            </li>
+            <% end %>
+            
+            <% if @rem_report_detail.cro_display.to_i == 1 %>
+            <li>
+              <button class="nav-link text-start" type="button" data-bs-toggle="tab" data-bs-target="#cromas" type="button"><% if @rem_report_detail.cro_lab_pre.nil? or  @rem_report_detail.cro_comment == "" %><% @error="error" %><span class="badge bg-danger"> </span><% else %><span class="badge bg-success"> </span><% end %> Cromatografía 
+              </button>
+            </li>
+            <% end %>   
+
+            <% if @rem_report_detail.pcb_display.to_i == 1 %>
+            <li>
+              <button class="nav-link text-start" type="button" data-bs-toggle="tab" data-bs-target="#pcbs" type="button"><% if @rem_report_detail.pcb_comment.nil? or @rem_report_detail.pcb_comment== "" %><% @error="error" %><span class="badge bg-danger"> </span><% else %><span class="badge bg-success"> </span><% end %> PCB 
+              </button>
+            </li>
+            <% end %>    
+
+            <% if @rem_report_detail.fur_display.to_i == 1 %>
+            <li>
+              <button class="nav-link text-start" type="button" data-bs-toggle="tab" data-bs-target="#furanos" type="button"><% if @rem_report_detail.fur_comment.nil? or  @rem_report_detail.fur_comment == "" %><% @error="error" %><span class="badge bg-danger"> </span><% else %><span class="badge bg-success"> </span><% end %> Furanos 
+              </button>
+            </li>
+            <% end %>      
+
+            <% if @rem_report_detail.par_display.to_i == 1 %>
+            <li>
+              <button class="nav-link text-start" type="button" data-bs-toggle="tab" data-bs-target="#particulas" type="button"><% if @rem_report_detail.par_comment.nil? or @rem_report_detail.par_comment == "" %><% @error="error" %><span class="badge bg-danger"> </span><% else %><span class="badge bg-success"> </span><% end %> Partículas 
+              </button>
+            </li>
+            <% end %>   
+
+            <% if @rem_report_detail.azu_display.to_i == 1 or
+                  @rem_report_detail.azu48_display.to_i == 1 or 
+                  @rem_report_detail.azu72_display.to_i == 1 %>
+            <li>
+              <button class="nav-link text-start" type="button" data-bs-toggle="tab" data-bs-target="#azufres" type="button"><% if @rem_report_detail.azu_comment.nil? or @rem_report_detail.azu_comment == ""  %><% @error="error" %><span class="badge bg-danger"> </span><% else %><span class="badge bg-success"> </span><% end %> Azufre 
+              </button>
+            </li>                  
+            <% end %>
+
+            <% if @rem_report_detail.sed_display.to_i == 1 %>
+            <li>
+              <button class="nav-link text-start" type="button" data-bs-toggle="tab" data-bs-target="#sedimentos" type="button"><% if @rem_report_detail.sed_comment.nil? or @rem_report_detail.sed_comment == "" %><% @error="error" %><span class="badge bg-danger"> </span><% else %><span class="badge bg-success"> </span><% end %> Sedimentos 
+              </button>
+            </li>
+            <% end %>   
+
+            <% if @rem_report_detail.met_display.to_i == 1 %>
+            <li>
+              <button class="nav-link text-start" type="button" data-bs-toggle="tab" data-bs-target="#metales" type="button"><% if @rem_report_detail.met_comment.nil? or  @rem_report_detail.met_comment =="" %><% @error="error" %><span class="badge bg-danger"> </span><% else %><span class="badge bg-success"> </span><% end %> Metales 
+              </button>
+            </li>
+            <% end %>   
+
+            <% if @rem_report_detail.vis_display.to_i == 1 %>
+            <li>
+              <button class="nav-link text-start" type="button" data-bs-toggle="tab" data-bs-target="#viscos" type="button"><% if @rem_report_detail.vis_comment.nil? or @rem_report_detail.vis_comment == "" %><% @error="error" %><span class="badge bg-danger"> </span><% else %><span class="badge bg-success"> </span><% end %> Viscocidad 
+              </button>
+            </li>
+            <% end %>   
+
+            <% if @rem_report_detail.dbd_display.to_i == 1 %>
+            <li>
+              <button class="nav-link text-start" type="button" data-bs-toggle="tab" data-bs-target="#dbds" type="button"><% if @rem_report_detail.dbd_comment.nil? or  @rem_report_detail.dbd_comment == "" %><% @error="error" %><span class="badge bg-danger"> </span><% else %><span class="badge bg-success"> </span><% end %> DBD 
+              </button>
+            </li>
+            <% end %>   
+
+            <% if @rem_report_detail.inf_display.to_i == 1 %>
+            <li>
+              <button class="nav-link text-start" type="button" data-bs-toggle="tab" data-bs-target="#inflamas" type="button"><% if @rem_report_detail.inf_comment.nil? or @rem_report_detail.inf_comment == "" %><% @error="error" %><span class="badge bg-danger"> </span><% else %><span class="badge bg-success"> </span><% end %> Inflamación 
+              </button>
+            </li>
+            <% end %> 
+
+            <% if @rem_report_detail.flu_display.to_i == 1 %>
+            <li>
+              <button class="nav-link text-start" type="button" data-bs-toggle="tab" data-bs-target="#fluids" type="button"><% if @rem_report_detail.flu_comment.nil? or @rem_report_detail.flu_comment == "" %><% @error="error" %><span class="badge bg-danger"> </span><% else %><span class="badge bg-success"> </span><% end %> Fluidez 
+              </button>
+            </li>
+            <% end %> 
+
+            <% if @rem_report_detail.inh_display.to_i == 1 %>
+            <li>
+              <button class="nav-link text-start" type="button" data-bs-toggle="tab" data-bs-target="#inhibidores" type="button"><% if @rem_report_detail.inh_comment.nil? or @rem_report_detail.inh_comment == "" %><% @error="error" %><span class="badge bg-danger"> </span><% else %><span class="badge bg-success"> </span><% end %> Inhibidores 
+              </button>
+            </li>
+            <% end %> 
+
+            <% if @rem_report_detail.pol_display.to_i == 1 %>
+            <li>
+              <button class="nav-link text-start" type="button" data-bs-toggle="tab" data-bs-target="#polis" type="button"><% if @rem_report_detail.pol_comment.nil? %><% @error="error" %><span class="badge bg-danger"> </span><% else %><span class="badge bg-success"> </span><% end %> Grado de Polimerización 
+              </button>
+            </li>
+            <% end %> 
+
+            <% if @rem_report_detail.pas_display.to_i == 1 %>
+            <li>
+              <button class="nav-link text-start" type="button" data-bs-toggle="tab" data-bs-target="#pasivadores" type="button"><% if @rem_report_detail.pas_comment.nil? or @rem_report_detail.pas_comment == "" %><% @error="error" %><span class="badge bg-danger"> </span><% else %><span class="badge bg-success"> </span><% end %> Pasivador 
+              </button>
+            </li>
+            <% end %> 
+            
+            <% if @error.present?%>
+            <% else %>
+            <li>
+              <button class="nav-link text-start" type="button" data-bs-toggle="tab" data-bs-target="#signatures" type="button"><% if @main_model.rem_signature_id.nil? %> <span class="badge bg-danger"> </span><% else %><span class="badge bg-success"> </span><% end %> Firma 
+              </button>
+            </li>
+            <% end %>
+
+          </ul>
+
+          <div class="tab-content pt-0">
+            <div id="home" class="tab-pane active show" >
+              <h3>Información Importante:</h3>
+              
+              <p><li>La automatización de los Análisis de Resultados es de acuerdo al tipo de aceite y tipo de transformador seleccionados.</li></p>
+              <p><li>Si todas las pruebas están correctas se procederá a bloquear el reporte</li></p>
+              <p><li>Los valores de orientación se detectan de acuerdo al Tipo de aceite y Tipo de Transformador, en caso no encuentre los valores de orientación correctos por favor cambie los valores.</li></p>
+              <p><li>Tendrá que asignar la firma cada vez que desbloquee el reporte.</li></p>
+             
+              <h3>Diagnóstico Automático en Nuevos Reportes:</h3>
+               
+              <p>El sistema detecta los Análisis de Resultados para los tipo de aceite: </p>
+              <p><li>  <b>  Mineral</b> </li> </p>
+              <p><li>  <b>  -</b> </li> </p>
+              <p>Se puede reemplazar el análisis de resultado de cada prueba usando el botón <b>Reemplazar Análisis de Resultado</b> y después usar click en Guardar. </p>
+                      
+            </div>
+
+            <% if @rem_report_detail.aci_display.to_i   == 1 or
+                  @rem_report_detail.f25_display.to_i   == 1 or 
+                  @rem_report_detail.f90_display.to_i   == 1 or
+                  @rem_report_detail.f100_display.to_i  == 1 or
+                  @rem_report_detail.rig_display.to_i   == 1 or
+                  @rem_report_detail.rigep_display.to_i == 1 or
+                  @rem_report_detail.ten_display.to_i   == 1 or 
+                  @rem_report_detail.agu_display.to_i   == 1 or
+                  @rem_report_detail.col_display.to_i   == 1 or
+                  @rem_report_detail.con_display.to_i   == 1 or
+                  @rem_report_detail.den_display.to_i   == 1 or
+                  @rem_report_detail.r25_display.to_i   == 1 or 
+                  @rem_report_detail.r100_display.to_i  == 1 %> 
+            <div id="fiquis" class="tab-pane">
+              <%= render partial: "im_management/rem_reports/partials/form_add_details_physicals_tab", :locals => {  :rem_report_detail => @rem_report_detail , :main_model => @main_model }   %>  
+              
+              <% if @main_model.oil_type_id == 1 %>
+                <%= form_for [:im_management, @rem_report_detail] do |f| %>  
+                  <%= f.hidden_field :fiq_comment,:value => nil %>
+                  <button id="button_save" name="button" type="submit" class="btn btn-primary btn-xs" data-confirm="Se volverá a diagnosticar y se borrará los datos del Diagnóstico existente"  >
+                    <i class="fa-regular fa-user-doctor-message fa-beat"></i> Reemplazar Análisis de Resultado
+                  </button>     
+                <% end %>
+              <% end %>
+            </div>
+            <% end %>
+            
+            <% if @rem_report_detail.cro_display.to_i == 1 %> 
+            <div id="cromas" class="tab-pane">
+              <%= render partial: "im_management/rem_reports/partials/form_add_details_cromas_tab", :locals => {  :rem_report_detail => @rem_report_detail , :main_model => @main_model }   %>  
+
+              <% if @main_model.oil_type_id == 1 %>
+                <%= form_for [:im_management, @rem_report_detail] do |f| %>  
+                  <%= f.hidden_field :cro_comment,:value => nil %>
+                  <button id="button_save" name="button" type="submit" class="btn btn-primary btn-xs" data-confirm="Se volverá a diagnosticar y se borrará los datos del Diagnóstico existente"  >
+                    <i class="fa-regular fa-user-doctor-message fa-beat"></i> Reemplazar Análisis de Resultado
+                  </button>     
+                <% end %>
+              <% end %>              
+            </div>
+            <% end %>
+            
+            <% if @rem_report_detail.pcb_display.to_i == 1 %>
+            <div id="pcbs" class="tab-pane">
+              <%= render partial: "im_management/rem_reports/partials/form_add_details_pcbs_tab", :locals => {  :rem_report_detail => @rem_report_detail , :main_model => @main_model }   %>  
+
+              <% if @main_model.oil_type_id == 1 %>
+                <%= form_for [:im_management, @rem_report_detail] do |f| %>  
+                  <%= f.hidden_field :pcb_comment,:value => nil %>
+                  <button id="button_save" name="button" type="submit" class="btn btn-primary btn-xs" data-confirm="Se volverá a diagnosticar y se borrará los datos del Diagnóstico existente"  >
+                    <i class="fa-regular fa-user-doctor-message fa-beat"></i> Reemplazar Análisis de Resultado
+                  </button>     
+                <% end %>
+              <% end %>               
+            </div>
+            <% end %>
+            
+            <% if @rem_report_detail.fur_display.to_i == 1 %>
+            <div id="furanos" class="tab-pane">
+              <%= render partial: "im_management/rem_reports/partials/form_add_details_furanos_tab", :locals => {  :rem_report_detail => @rem_report_detail , :main_model => @main_model }   %>  
+
+              <% if @main_model.oil_type_id == 1 %>
+                <%= form_for [:im_management, @rem_report_detail] do |f| %>  
+                  <%= f.hidden_field :fur_comment,:value => nil %>
+                  <button id="button_save" name="button" type="submit" class="btn btn-primary btn-xs" data-confirm="Se volverá a diagnosticar y se borrará los datos del Diagnóstico existente"  >
+                    <i class="fa-regular fa-user-doctor-message fa-beat"></i> Reemplazar Análisis de Resultado
+                  </button>     
+                <% end %>
+              <% end %>                  
+            </div>
+            <% end %>
+            
+            <% if @rem_report_detail.par_display.to_i == 1 %>
+            <div id="particulas" class="tab-pane">
+              <%= render partial: "im_management/rem_reports/partials/form_add_details_particles_tab", :locals => {  :rem_report_detail => @rem_report_detail , :main_model => @main_model }   %> 
+
+              <% if @main_model.oil_type_id == 1 %>
+                <%= form_for [:im_management, @rem_report_detail] do |f| %>  
+                  <%= f.hidden_field :par_comment,:value => nil %>
+                  <button id="button_save" name="button" type="submit" class="btn btn-primary btn-xs" data-confirm="Se volverá a diagnosticar y se borrará los datos del Diagnóstico existente"  >
+                    <i class="fa-regular fa-user-doctor-message fa-beat"></i> Reemplazar Análisis de Resultado
+                  </button>     
+                <% end %>
+              <% end %>                
+            </div>
+            <% end %>
+
+            <% if @rem_report_detail.azu_display.to_i == 1 or
+                  @rem_report_detail.azu48_display.to_i == 1 or 
+                  @rem_report_detail.azu72_display.to_i == 1 %>
+            <div id="azufres" class="tab-pane">
+              <%= render partial: "im_management/rem_reports/partials/form_add_details_azufres_tab", :locals => {  :rem_report_detail => @rem_report_detail , :main_model => @main_model }   %>  
+
+              <% if @main_model.oil_type_id == 1 %>
+                <%= form_for [:im_management, @rem_report_detail] do |f| %>  
+                  <%= f.hidden_field :azu_comment,:value => nil %>
+                  <button id="button_save" name="button" type="submit" class="btn btn-primary btn-xs" data-confirm="Se volverá a diagnosticar y se borrará los datos del Diagnóstico existente"  >
+                    <i class="fa-regular fa-user-doctor-message fa-beat"></i> Reemplazar Análisis de Resultado
+                  </button>     
+                <% end %>
+              <% end %>               
+            </div>                  
+            <% end %>
+
+            <% if @rem_report_detail.sed_display.to_i == 1 %>
+            <div id="sedimentos" class="tab-pane">
+              <%= render partial: "im_management/rem_reports/partials/form_add_details_sedimentos_tab", :locals => {  :rem_report_detail => @rem_report_detail , :main_model => @main_model }   %>  
+
+              <% if @main_model.oil_type_id == 1 %>
+                <%= form_for [:im_management, @rem_report_detail] do |f| %>  
+                  <%= f.hidden_field :sed_comment,:value => nil %>
+                  <button id="button_save" name="button" type="submit" class="btn btn-primary btn-xs" data-confirm="Se volverá a diagnosticar y se borrará los datos del Diagnóstico existente"  >
+                    <i class="fa-regular fa-user-doctor-message fa-beat"></i> Reemplazar Análisis de Resultado
+                  </button>     
+                <% end %>
+              <% end %>                      
+            </div>  
+            <% end %>   
+
+            <% if @rem_report_detail.met_display.to_i == 1 %>
+            <div id="metales" class="tab-pane">
+              <%= render partial: "im_management/rem_reports/partials/form_add_details_metales_tab", :locals => {  :rem_report_detail => @rem_report_detail , :main_model => @main_model }   %>  
+
+              <% if @main_model.oil_type_id == 1 %>
+                <%= form_for [:im_management, @rem_report_detail] do |f| %>  
+                  <%= f.hidden_field :met_comment,:value => nil %>
+                  <button id="button_save" name="button" type="submit" class="btn btn-primary btn-xs" data-confirm="Se volverá a diagnosticar y se borrará los datos del Diagnóstico existente"  >
+                    <i class="fa-regular fa-user-doctor-message fa-beat"></i> Reemplazar Análisis de Resultado
+                  </button>     
+                <% end %>
+              <% end %>                 
+            </div>  
+            <% end %>   
+
+            <% if @rem_report_detail.vis_display.to_i == 1 %>
+            <div id="viscos" class="tab-pane">
+              <%= render partial: "im_management/rem_reports/partials/form_add_details_viscos_tab", :locals => {  :rem_report_detail => @rem_report_detail , :main_model => @main_model }   %>  
+
+              <% if @main_model.oil_type_id == 1 %>
+                <%= form_for [:im_management, @rem_report_detail] do |f| %>  
+                  <%= f.hidden_field :vis_comment,:value => nil %>
+                  <button id="button_save" name="button" type="submit" class="btn btn-primary btn-xs" data-confirm="Se volverá a diagnosticar y se borrará los datos del Diagnóstico existente"  >
+                    <i class="fa-regular fa-user-doctor-message fa-beat"></i> Reemplazar Análisis de Resultado
+                  </button>     
+                <% end %>
+              <% end %>                   
+            </div>  
+            <% end %> 
+
+            <% if @rem_report_detail.dbd_display.to_i == 1 %>
+            <div id="dbds" class="tab-pane">
+              <%= render partial: "im_management/rem_reports/partials/form_add_details_dbds_tab", :locals => {  :rem_report_detail => @rem_report_detail , :main_model => @main_model }   %>  
+
+              <% if @main_model.oil_type_id == 1 %>
+                <%= form_for [:im_management, @rem_report_detail] do |f| %>  
+                  <%= f.hidden_field :dbd_comment,:value => nil %>
+                  <button id="button_save" name="button" type="submit" class="btn btn-primary btn-xs" data-confirm="Se volverá a diagnosticar y se borrará los datos del Diagnóstico existente"  >
+                    <i class="fa-regular fa-user-doctor-message fa-beat"></i> Reemplazar Análisis de Resultado
+                  </button>     
+                <% end %>
+              <% end %>               
+            </div>  
+            <% end %> 
+
+            <% if @rem_report_detail.inf_display.to_i == 1 %>
+            <div id="inflamas" class="tab-pane">
+              <%= render partial: "im_management/rem_reports/partials/form_add_details_inflamas_tab", :locals => {  :rem_report_detail => @rem_report_detail , :main_model => @main_model }   %>  
+
+              <% if @main_model.oil_type_id == 1 %>
+                <%= form_for [:im_management, @rem_report_detail] do |f| %>  
+                  <%= f.hidden_field :inf_comment,:value => nil %>
+                  <button id="button_save" name="button" type="submit" class="btn btn-primary btn-xs" data-confirm="Se volverá a diagnosticar y se borrará los datos del Diagnóstico existente"  >
+                    <i class="fa-regular fa-user-doctor-message fa-beat"></i> Reemplazar Análisis de Resultado
+                  </button>     
+                <% end %>
+              <% end %>                
+            </div>  
+            <% end %>             
+
+            <% if @rem_report_detail.flu_display.to_i == 1 %>
+            <div id="fluids" class="tab-pane">
+              <%= render partial: "im_management/rem_reports/partials/form_add_details_fluids_tab", :locals => {  :rem_report_detail => @rem_report_detail , :main_model => @main_model }   %>  
+
+              <% if @main_model.oil_type_id == 1 %>
+                <%= form_for [:im_management, @rem_report_detail] do |f| %>  
+                  <%= f.hidden_field :flu_comment,:value => nil %>
+                  <button id="button_save" name="button" type="submit" class="btn btn-primary btn-xs" data-confirm="Se volverá a diagnosticar y se borrará los datos del Diagnóstico existente"  >
+                    <i class="fa-regular fa-user-doctor-message fa-beat"></i> Reemplazar Análisis de Resultado
+                  </button>     
+                <% end %>
+              <% end %>                
+            </div>  
+            <% end %>   
+
+            <% if @rem_report_detail.inh_display.to_i == 1 %>
+            <div id="inhibidores" class="tab-pane">
+              <%= render partial: "im_management/rem_reports/partials/form_add_details_inhibidores_tab", :locals => {  :rem_report_detail => @rem_report_detail , :main_model => @main_model }   %>  
+
+              <% if @main_model.oil_type_id == 1 %>
+                <%= form_for [:im_management, @rem_report_detail] do |f| %>  
+                  <%= f.hidden_field :inh_comment,:value => nil %>
+                  <button id="button_save" name="button" type="submit" class="btn btn-primary btn-xs" data-confirm="Se volverá a diagnosticar y se borrará los datos del Diagnóstico existente"  >
+                    <i class="fa-regular fa-user-doctor-message fa-beat"></i> Reemplazar Análisis de Resultado
+                  </button>     
+                <% end %>
+              <% end %>                   
+            </div>  
+            <% end %>  
+
+            <% if @rem_report_detail.pol_display.to_i == 1 %>
+            <div id="polis" class="tab-pane">
+              <%= render partial: "im_management/rem_reports/partials/form_add_details_polis_tab", :locals => {  :rem_report_detail => @rem_report_detail , :main_model => @main_model }   %>  
+
+              <% if @main_model.oil_type_id == 1 %>
+                <%= form_for [:im_management, @rem_report_detail] do |f| %>  
+                  <%= f.hidden_field :pol_comment,:value => nil %>
+                  <button id="button_save" name="button" type="submit" class="btn btn-primary btn-xs" data-confirm="Se volverá a diagnosticar y se borrará los datos del Diagnóstico existente"  >
+                    <i class="fa-regular fa-user-doctor-message fa-beat"></i> Reemplazar Análisis de Resultado
+                  </button>     
+                <% end %>
+              <% end %>                
+            </div>  
+            <% end %>              
+
+            <% if @rem_report_detail.pas_display.to_i == 1 %>
+            <div id="pasivadores" class="tab-pane">
+              <%= render partial: "im_management/rem_reports/partials/form_add_details_pasivadores_tab", :locals => {  :rem_report_detail => @rem_report_detail , :main_model => @main_model }   %>  
+
+              <% if @main_model.oil_type_id == 1 %>
+                <%= form_for [:im_management, @rem_report_detail] do |f| %>  
+                  <%= f.hidden_field :pas_comment,:value => nil %>
+                  <button id="button_save" name="button" type="submit" class="btn btn-primary btn-xs" data-confirm="Se volverá a diagnosticar y se borrará los datos del Diagnóstico existente"  >
+                    <i class="fa-regular fa-user-doctor-message fa-beat"></i> Reemplazar Análisis de Resultado
+                  </button>     
+                <% end %>
+              <% end %>                
+            </div>  
+            <% end %>  
+
+            <% if @error.present?%>
+            <% else %>
+            <div id="signatures" class="tab-pane">
+              <%= render partial: "im_management/rem_reports/partials/form_add_details_signatures_tab", :locals => {  :rem_report_detail => @rem_report_detail , :main_model => @main_model }   %>  
+            </div>  
+            <% end %>
+
+          </div>
+    </div>
+  </div>
+</div>     
+ 
+ 
+
+</div><!-- trick to froze footer -->
+
+<!-- Begin Footer -->
+<div class="modal-footer pt-1 pb-1" style="justify-content: center;">
+  <a href="/im_management/rems/<%= @main_model.rem_correlative.rem_id %>/show_reports" class="btn btn-secondary btn-xs"type="button" >
+    <i class="fa-solid fa-xmark"></i> Cerrar
+  </a> 
+ <%#= form_for @main_model, :url => {:action => "update_state"},:html=>{:class=>"needs-validation",:autocomplete =>"off",'data-parsley-validate'=>"true"},:method =>"post" do |f| %> 
+  <%= form_for @main_model, :url => {:action => "add_details_autodiagnostic"},:html=>{:class=>"needs-validation",:autocomplete =>"off",'data-parsley-validate'=>"true"}, :method =>"post" do |f| %>  
+  <button id="button_save" name="button" type="submit" class="btn btn-primary btn-xs" disabled="true">
+    <i class="fa-regular fa-user-doctor-message fa-beat"></i> Diagnóstico Automático
+  </button>     
+  <% end %>
+
+</div>
+<!-- End Footer -->

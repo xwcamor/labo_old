@@ -1,0 +1,16 @@
+<h1 class="text-center text-red">
+  <b><i class="fa fa-info-circle"></i> Advertencia</b>
+</h1>
+ 
+<div class="note note-danger note-with-start-icon mb-2">
+  <div class="note-content text-start text-white">
+    <p><h2>Se eliminarán los datos de la Muestra <%#= @main_model.str_date_rehearsal %></h2></p>
+    <p>
+      <h2>Nº Muestra:
+       <%  @sub_detail_name = LabSubDetail.find_by(lab_detail_id:  params[:lab_detail_id] )  %>
+       <%= @sub_detail_name.name rescue "-" %>	
+      </h2>
+    </p>
+    <p><h2>¿Está realmente seguro?</h2></p>
+  </div>
+</div>

@@ -1,0 +1,109 @@
+<h1>DIGIDEZ DIELECTRICA ELECTRODOS PLANOS - ASTM D877 </h1>
+
+<table class="table table-bordered table-sm text-black">
+<thead>
+ <tr>
+ 	<th class="text-center">Usar</th>
+ 	<th>Descripción</th>
+ 	<th>Valor</th>
+ </tr>	
+</thead>
+<tbody>
+  <!-- INICIO CONMUTADOR-->
+  <% if params[:transformer_type_id].to_i == 10 %>
+  <tr>
+    <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="30.0 - mínimo" /></td>
+    <td>CONMUTADOR NUEVO</td>
+    <td>30.0 - mínimo</td>
+  </tr>
+
+  <tr>
+    <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="25.0 - mínimo" /></td>
+    <td>CONMUTADOR EN SERVICIO  </td>
+    <td>25.0 - mínimo</td>
+  </tr>
+  <!-- FIN CONMUTADOR-->  
+  <% else %>  
+    <!-- INICIO MINERAL-->
+    <% if params[:transformer_oil_type_id].to_i == 1 %> 
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="-" /></td>
+      <td>MINERAL SIN VALOR</td>
+      <td>-</td>
+    </tr>
+ 
+    <!-- FIN MINERAL-->
+
+    <!-- INICIO SILICONA-->
+    <% elsif params[:transformer_oil_type_id].to_i == 4 %> 
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="35.0 - mínimo" /></td>
+      <td>SILICONA NUEVO</td>
+      <td>35.0 - mínimo</td>
+    </tr>  
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="30.0 - mínimo" /></td>
+      <td>SILICONA NUEVO EN TRAFO</td>
+      <td>30.0 - mínimo</td>
+    </tr> 
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="25.0 - mínimo" /></td>
+      <td>SILICONA USADO</td>
+      <td>25.0 - mínimo</td>
+    </tr> 
+    
+    <!-- FIN SILICONA-->
+
+    <!-- INICIO MIDEL-->
+    <% elsif params[:transformer_oil_type_id].to_i == 7 %> 
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="-" /></td>
+      <td>MIDEL SIN VALOR</td>
+      <td>-</td>
+    </tr> 
+    <!-- FIN MIDEL-->  
+
+    <!-- INICIO VEGETAL-->
+    <% elsif params[:transformer_oil_type_id].to_i == 5 or params[:transformer_oil_type_id].to_i == 6 %> 
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="30.0 - mínimo" /></td>
+      <td>VEGETAL NUEVO</td>
+      <td>30.0 - mínimo</td>
+    </tr> 
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="-" /></td>
+      <td>VEGETAL ANTES DE ENERGIZAR </td>
+      <td>-</td>
+    </tr> 
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="-" /></td>
+      <td>VEGETAL USADO </td>
+      <td>-</td>
+    </tr>
+ 
+    <!-- FIN VEGETAL-->
+    <% else %>
+    <!-- INICIO SIN VALOR-->
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="-" /></td>
+      <td>SIN VALOR </td>
+      <td> - </td>
+    </tr>    
+    <% end %>
+  
+
+  <% end %>
+
+
+</tbody>
+</table>
+
+
+
+<input type="hidden" name="rem_report_detail[rigep_ori]" id="save_value" />
+
+ 

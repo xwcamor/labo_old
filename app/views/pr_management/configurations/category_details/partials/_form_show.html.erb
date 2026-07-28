@@ -1,0 +1,26 @@
+<table id="data-table-buttons-filter" class="table   align-middle">
+  <thead>
+    <tr valign="middle" align="center">
+      <th>Categoría</th>   
+      <th>Nombre</th>   
+      <th>Posición</th>
+      <th>Agrupado por Fecha</th>
+      <th>Fórmula de los Campos</th>
+      <th>Detalles de Uso</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="main_info text-black text-center" valign="middle">      
+      <td class="text-center"><%= @main_model.lab_category_detail_type.name %></td>
+      <td class="text-center"><%= @main_model.name %></td>
+      <td class="text-center"><%= @main_model.num_pos %></td>
+      <td class="text-center"><%= @main_model.str_grouped %></td>
+      <td class="text-center"><%= @main_model.blur_calculation %></td>
+      <td class="text-start">
+        <div class="alert alert-danger" role="alert">
+          <b><%= @main_model.description.html_safe %></b>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>

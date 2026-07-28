@@ -1,0 +1,35 @@
+<!-- Begin form -->
+<%= form_for [:im_management, @main_model],:html=>{:class=>"mt-4 needs-validation",:autocomplete =>"off",:novalidate=> :true} do |f| %> 
+
+<%= f.hidden_field :id , :value=> params[:rem_report_id] %>
+
+
+<%= f.hidden_field :rem_signature_id , :value=> nil %>
+
+
+<h1 class="text-center text-success"><b><i class="fa fa-check"></i> Cambiar Estado</b></h1>
+<hr>
+<div class="note note-success note-with-start-icon mb-2">
+  <div class="note-content text-start text-white">
+      <div class="form-group row m-b-15 text-black">
+      
+        <div class="col-md-12 col-sm-8">
+          <%= f.select :state, [ ["Desbloquear",1]],{},class: "form-control text-black text-center",'data-parsley-required'=>"true",:id=>"select-required" %>
+          <div class="invalid-feedback">Requerido</div>
+        </div>
+      </div>  
+      <input type="hidden" value="1" name="state">
+  </div>
+</div>
+<!-- Begin Footer -->
+<div class="modal-footer">
+  <a href="/im_management/rems/<%= @main_model.rem_correlative.rem_id %>/show_reports" class="btn btn-secondary"type="button" >
+    <i class="fa-solid fa-close"></i> Cerrar
+  </a>
+  <%= button_tag(:id=> "button_save", :class => "btn btn btn-primary" ) do %>
+  <i class='fa-solid fa-floppy-disk'></i> Cambiar de Estado
+  <% end %>       
+</div>
+<!-- End Footer -->
+<% end %> 
+<!-- End Form -->

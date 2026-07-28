@@ -1,0 +1,66 @@
+<div class="card-header bg-info bg-opacity-75">
+  <!-- Step progress -->
+  <ul class="step-progress my-4">
+    <li>
+      <span class="step-label text-muted"><i class='fa fa-buildings'></i> Cliente</span>
+    </li>
+    <li>
+      <span class="step-label text-muted"><i class='fa-solid fa-upload'></i> Archivo</span>
+    </li>
+    <li class="active">
+      <span class="step-label"><i class='fa fa-check'></i> Confirmación</span>
+    </li>
+    <li>
+      <span class="step-label text-muted"><i class='fa fa-check-double'></i> Completado</span>
+    </li>
+  </ul>
+  <!-- END : Step progress -->
+</div>
+<!-- Begin Alert -->
+<%= flash_messages %>
+<!-- End Alert --> 
+<br>
+<%= form_for @transformer, url: step4_im_management_import_transformers_path(customer_id: params[:customer_id]), html: { method: 'post' }    do %> 
+
+<div class="form-group row m-b-15 text-black">
+  <h2>Cliente: <%= @customer.name %></h2>
+</div>
+
+<div class="table-responsive">
+  <%= render partial: "im_management/import_transformers/partials/form_step3_table" %> 
+</div>
+ 
+</div><!-- trick to froze footer -->
+
+<!-- Begin Footer -->
+<div class="modal-footer" style="justify-content: center;">
+  <a href="/im_management/transformers" class="btn btn-secondary"type="button" >
+    <i class="fa-solid fa-xmark"></i> Cerrar
+  </a>
+
+  <a href="/im_management/import_transformers/step1" class="btn btn-dark"type="button" >
+    <i class="fa-solid fa-buildings"></i> Selección de Cliente
+  </a>
+
+  <a href="/im_management/import_transformers/step2?search_customer=<%= params[:customer_id] %>" class="btn btn-dark"type="button" >
+    <i class="fa-solid fa-upload"></i> Subir Archivo Nuevamente
+  </a>
+
+
+ 
+  <button name="button" type="submit" id="button_save" class="btn btn-primary" data-confirm="Sólo se subirán los registros que no tengan errores" 
+  <% if @error_col.present? or @list_array.size == 0 %>
+  disabled="true"
+  <% end %>
+ 
+  >
+    <i class="fa-solid fa-check"></i> Continuar Proceso
+  </button>
+
+</div>
+<!-- End Footer -->
+<% end %>
+ 
+<!-- BEGIN Style for form steps -->
+<link rel="stylesheet" href="/assets/vendors/zangdar/zangdar.min.css">
+<!-- END Style for form steps --> 

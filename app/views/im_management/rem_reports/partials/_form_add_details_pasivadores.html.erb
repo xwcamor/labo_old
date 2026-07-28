@@ -1,0 +1,87 @@
+<%#= @rem_report_detail.rem_report_id %>
+<%= f.fields_for :rem_report_details  do |nested_form| %>
+
+<div class="row">
+  <div class="col-xl-3">
+    <table class="table  text-black   table-bordered text-center">
+      <tbody>
+        <tr class="bg-light text-black">
+          <td><b>Pasivador</b></td>
+        </tr>
+        <tr>
+          <td>
+            <!-- Busca el id de la columna -->
+            <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.pas_lab_detail_id, lab_category_sub_detail_id: 156 ) %>
+            <% if @lab_sub_detail.nil? %>
+              <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Pasivadores" ) %>
+            <% else %>            
+              <%= @pas_value= @lab_sub_detail.name rescue "" %>
+              <% RemReportDetail.update(@rem_report_detail.id , pas_val: @lab_sub_detail.name) %>
+              <!-- INICIO condiciones adicionales -->
+              <%# @rem_report_detail.pas_val.to_f  %>
+              <% if @rem_report_detail.pas_val.to_f < 50 %>
+               <% @ori_value = "< 50 (CONDICIÓN: DEFICIENTE)" %>
+              <% RemReportDetail.update(@rem_report_detail.id , pas_ori: @ori_value) %>
+              <% end %>
+              <% if @rem_report_detail.pas_val.to_f >= 50 && @rem_report_detail.pas_val.to_f <= 70 %>
+               <% @ori_value = "50 A 70 (CONDICIÓN: CUESTIONABLE)" %>
+              <% RemReportDetail.update(@rem_report_detail.id , pas_ori: @ori_value) %>
+              <% end %>
+              <% if @rem_report_detail.pas_val.to_f > 70 %>
+               <% @ori_value = "> 70 (CONDICIÓN: BUENO)" %>
+              <% RemReportDetail.update(@rem_report_detail.id , pas_ori: @ori_value) %>
+              <% end %>  
+              <!-- FIN condiciones adicionales -->          
+            <% end %>
+          </td> 
+        </tr>
+      </tbody>
+    </table>    
+  </div> 
+  <div class="col-xl-6">
+
+    <div class="row text-black">
+      <div class="col-xl-6">
+      <b>Fecha de Análisis </b>
+      <% if @rem_report_detail.pas_date.nil? %>
+      <input class="form-control text-black" data-parsley-required="true" value="<%=@rem_report_detail.pas_lab_detail.lab.date_rehearsal %>" type="date" name="rem_report[rem_report_details_attributes][0][pas_date]" >
+      <% else %>
+      <%= nested_form.date_field :pas_date, class: "form-control text-black",'data-parsley-required'=>"true" %>
+      <% end %>
+      </div>
+    </div>
+
+    <br>
+    <div class="row">
+      <p class="text-black"><b>Análisis de Resultado</b></p>
+      <textarea  id="textarea_npsp15" rows="8" cols="90" class="form-control text-black" data-parsley-required="true"  required="required" name="rem_report[rem_report_details_attributes][0][pas_comment]" >
+      <% if @rem_report_detail.pas_comment.nil? or @rem_report_detail.pas_comment == ""%>
+        <%= render partial: "im_management/rem_reports/partials/form_add_details_pasivadores_default_values" %>
+      <% else %>
+        <%= @rem_report_detail.pas_comment %>
+      <% end %>
+      </textarea>
+    </div>
+    <br>
+    <button id="button_save" name="button" type="submit" class="btn btn-primary">
+      <i class="fa-solid fa-floppy-disk"></i> Guardar Pasivador
+    </button>      
+    <% end %>
+
+
+
+  </div>
+</div>  
+
+ 
+
+  
+
+
+<script>
+function rm15() {
+ var ta15 = document.getElementById("textarea_npsp15");
+ ta15.value = ta15.value.replace(/^\s*|\s*$/g,"");   
+}
+window.onload=rm15();
+</script>     

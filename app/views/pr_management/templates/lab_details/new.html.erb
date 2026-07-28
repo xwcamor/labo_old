@@ -1,0 +1,44 @@
+<% title "Nueva Muestra" %>
+
+<% @lab_category_detail = LabCategoryDetail.find(params[:lab_category_detail_id] ) %>
+<!-- Modal View -->
+<div class="modal" id="modal-form" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog modal-fullscreen">
+    <%= nested_form_for @main_model, :url => @main_url,:html=>{:class=>"needs-validation",:autocomplete =>"off",'data-parsley-validate'=>"true"}, method: :post do |f| %> 
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="staticBackdropLabel"><%= @lab_category_detail.name %> - Nueva Muestra</h5>
+        <a href="<%= @lab_url %>" class="btn-close" type="button" title="Cerrar"></a>
+      </div>
+      <div class="modal-body">
+        <div class="table-responsive">
+        <%= render partial: "pr_management/templates/lab_details/partials/form_new", :locals => {:f => f} %> 
+        </div>
+        <!-- START Has Calculations? -->
+        <%= render :partial =>"pr_management/templates/lab_details/partials/form_has_calculation" %>
+        <!-- END Has Calculations? --> 
+      </div>
+      <div class="modal-footer" style="justify-content: center;">
+        <a href="<%= @lab_url %>" class="btn btn-secondary"type="button"  title="Cerrar">
+          <i class="fa-solid fa-close"></i> Cerrar
+        </a>                   
+        <%= button_tag(:id=> "button_save", :class => "btn btn-primary", 'data-confirm'=>"Click en Aceptar para validar los campos") do %>
+          <i class='fa-solid fa-floppy-disk'></i> Guardar Información
+        <% end %>
+      </div>
+    </div>
+    <% end %>
+  </div>
+</div>
+
+<!-- START Popup View-->
+ <%= render partial: "layouts/popup_view" %> 
+<!-- END Popup View-->
+
+<!-- START script-->
+<%= render :partial =>"layouts/form_validation" %>
+<!-- END script-->
+
+<!-- START script-->
+<%= render :partial =>"layouts/remove_spaces" %>
+<!-- END script-->

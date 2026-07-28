@@ -1,0 +1,231 @@
+<%#= @rem_report_detail.rem_report_id %>
+<%= f.fields_for :rem_report_details  do |nested_form| %>
+
+<div class="row">
+  <div class="col-xl-3">
+
+    <div class="row">
+      <div class="col-xl-6 pb-2">
+        <b>Metales</b>
+      </div>
+      <div class="col-xl-6 pb-2">
+        <b>Resultados</b>       
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-xl-6 pb-2">
+        Aluminio (Al) 
+      </div>
+      <div class="col-xl-6 pb-2">
+            <!-- Busca el id de la columna -->
+            <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.met_lab_detail_id, lab_category_sub_detail_id: 131 ) %>
+            <% if @lab_sub_detail.nil? %>
+              <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Metales Aluminio" ) %>
+            <% else %>            
+              <%= @met1_value = @lab_sub_detail.name rescue "" %>
+              
+              <% if @met1_value.to_f > 0.05 %>
+                <% @met1_error = 1 %>
+              <% end %>
+
+              <% RemReportDetail.update(@rem_report_detail.id , met_val: @lab_sub_detail.name) %>
+            <% end %>        
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-xl-6 pb-2">
+        Cobre (Cu) 
+      </div>
+      <div class="col-xl-6 pb-2">
+            <!-- Busca el id de la columna -->
+            <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.met_lab_detail_id, lab_category_sub_detail_id: 132 ) %>
+            <% if @lab_sub_detail.nil? %>
+              <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Metales Cobre" ) %>
+            <% else %>             
+              <%= @met2_value= @lab_sub_detail.name rescue "" %>
+
+              <% if @met2_value.to_f > 0.05 %>
+                <% @met2_error = 1 %>
+              <% end %>
+
+              <% RemReportDetail.update(@rem_report_detail.id , met2_val: @lab_sub_detail.name) %>
+            <% end %>
+      </div>
+    </div>    
+
+    <div class="row">
+      <div class="col-xl-6 pb-2">
+        Fierro (Fe)  
+      </div>
+      <div class="col-xl-6 pb-2">
+            <!-- Busca el id de la columna -->
+            <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.met_lab_detail_id, lab_category_sub_detail_id: 133 ) %>
+            <% if @lab_sub_detail.nil? %>
+              <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Metales Fierro" ) %>
+            <% else %>             
+              <%= @met3_value= @lab_sub_detail.name rescue "" %>
+
+              <% if @met3_value.to_f > 0.05 %>
+                <% @met3_error = 1 %>
+              <% end %>
+
+              <% RemReportDetail.update(@rem_report_detail.id , met3_val: @lab_sub_detail.name) %>
+            <% end %>
+      </div>
+    </div>    
+
+    <div class="row">
+      <div class="col-xl-6 pb-2">
+        Plomo (Pb) 
+      </div>
+      <div class="col-xl-6 pb-2">
+            <!-- Busca el id de la columna -->
+            <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.met_lab_detail_id, lab_category_sub_detail_id: 134 ) %>
+            <% if @lab_sub_detail.nil? %>
+              <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Metales Plomo" ) %>
+            <% else %>             
+              <%= @met4_value= @lab_sub_detail.name rescue "" %>
+
+              <% if @met4_value.to_f > 0.05 %>
+                <% @met4_error = 1 %>
+              <% end %>
+
+              <% RemReportDetail.update(@rem_report_detail.id , met4_val: @lab_sub_detail.name) %>
+            <% end %>
+      </div>
+    </div>    
+
+    <div class="row">
+      <div class="col-xl-6 pb-2">
+         Plata (Ag) 
+      </div>
+      <div class="col-xl-6 pb-2">
+            <!-- Busca el id de la columna -->
+            <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.met_lab_detail_id, lab_category_sub_detail_id: 135 ) %>
+            <% if @lab_sub_detail.nil? %>
+              <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Metales Estaño" ) %>
+            <% else %>             
+              <%= @met5_value= @lab_sub_detail.name rescue "" %>
+
+              <% if @met5_value.to_f > 0.05 %>
+                <% @met5_error = 1 %>
+              <% end %>
+
+              <% RemReportDetail.update(@rem_report_detail.id , met5_val: @lab_sub_detail.name) %>
+            <% end %>
+      </div>
+    </div>    
+ 
+    <div class="row">
+      <div class="col-xl-6 pb-2">
+         Estaño (Sn) 
+      </div>
+      <div class="col-xl-6 pb-2">
+            <!-- Busca el id de la columna -->
+            <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.met_lab_detail_id, lab_category_sub_detail_id: 136 ) %>
+            <% if @lab_sub_detail.nil? %>
+              <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Metales Zinc" ) %>
+            <% else %>             
+              <%= @met6_value= @lab_sub_detail.name rescue "" %>
+
+              <% if @met6_value.to_f > 0.05 %>
+                <% @met6_error = 1 %>
+              <% end %>
+
+              <% RemReportDetail.update(@rem_report_detail.id , met6_val: @lab_sub_detail.name) %>
+            <% end %>
+      </div>
+    </div>    
+
+    <div class="row">
+      <div class="col-xl-6 pb-2">
+         Zinc (Zn) 
+      </div>
+      <div class="col-xl-6 pb-2">
+            <!-- Busca el id de la columna -->
+            <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.met_lab_detail_id, lab_category_sub_detail_id: 137 ) %>
+            <% if @lab_sub_detail.nil? %>
+              <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Metales Silicio" ) %>
+            <% else %>             
+              <%= @met7_value= @lab_sub_detail.name rescue "" %>
+
+              <% if @met7_value.to_f > 0.05 %>
+                <% @met7_error = 1 %>
+              <% end %>
+
+              <% RemReportDetail.update(@rem_report_detail.id , met7_val: @lab_sub_detail.name) %>
+            <% end %>
+      </div>
+    </div> 
+
+    <div class="row">
+      <div class="col-xl-6 pb-2">
+        Silicio (Si) 
+      </div>
+      <div class="col-xl-6 pb-2">
+            <!-- Busca el id de la columna -->
+            <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.met_lab_detail_id, lab_category_sub_detail_id: 138 ) %>
+            <% if @lab_sub_detail.nil? %>
+              <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Metales Aluminio" ) %>
+            <% else %>             
+              <%= @met8_value= @lab_sub_detail.name rescue "" %>
+
+              <% if @met8_value.to_f > 0.05 %>
+                <% @met8_error = 1 %>
+              <% end %>
+
+              <% RemReportDetail.update(@rem_report_detail.id , met8_val: @lab_sub_detail.name) %>
+            <% end %>
+      </div>
+    </div> 
+
+          
+  </div>
+  <div class="col-xl-6">
+    <div class="row text-black">
+      <div class="col-xl-6">
+       <b> Fecha de Análisis </b>
+      <% if @rem_report_detail.met_date.nil? %>
+      <input class="form-control text-black" data-parsley-required="true" value="<%=@rem_report_detail.met_lab_detail.lab.date_rehearsal %>" type="date" name="rem_report[rem_report_details_attributes][0][met_date]" >
+      <% else %>
+      <%= nested_form.date_field :met_date, class: "form-control text-black",'data-parsley-required'=>"true" %>
+      <% end %>
+      </div>
+    </div>
+
+    <br>
+    <div class="row">
+      <p class="text-black"><b>Análisis de Resultado</b></p>
+      <textarea id="textarea_npsp8" rows="5" cols="70" class="form-control text-black" data-parsley-required="true"  required="required" name="rem_report[rem_report_details_attributes][0][met_comment]" >
+        <% if @rem_report_detail.met_comment.nil? or @rem_report_detail.met_comment == "" %>
+          <%= render partial: "im_management/rem_reports/partials/form_add_details_metales_default_values" %>
+        <% else %>
+          <%= @rem_report_detail.met_comment %>
+        <% end %>
+      </textarea>
+    </div>
+    <br>
+    <button id="button_save" name="button" type="submit" class="btn btn-primary">
+      <i class="fa-solid fa-floppy-disk"></i> Guardar Valores Metales
+    </button>        
+
+    <% end %>
+
+
+  </div>
+</div>
+ 
+
+ 
+
+
+
+<script>
+function rm8() {
+ var ta8 = document.getElementById("textarea_npsp8");
+ ta8.value = ta8.value.replace(/^\s*|\s*$/g,"");   
+}
+window.onload=rm8();
+</script>     

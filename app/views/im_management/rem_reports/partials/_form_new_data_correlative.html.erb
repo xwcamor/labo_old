@@ -1,0 +1,68 @@
+<div class="row text-black">
+  <div class="col-xl-3">
+      <div class="form-group row m-b-15">
+        <label class="col-md-3 col-sm-4 col-form-label">Nº de Reporte</label>
+        <div class="col-md-9 col-sm-8">
+          <%#= @last_num_year.num_report_year %>
+          <% if DateTime.now.year >= @last_num_year.num_report_year.to_i%>
+          <!-- Genera nuevos còdigos -->
+          <!-- si no hay codigo inicial crear primero -->
+
+          <% @rem_reports = RemReport.where("deleted=0 AND num_report_year = ?",DateTime.now.year).size %>
+          <% if @rem_reports.to_i == 0 %>
+          <input class="form-control text-black" autocomplete="off" data-parsley-required="true" required="required" value="REP-LAB-<%= DateTime.now.year %>-<%= '%04i' % 1 %>" type="text" name="num_report" readonly="true" >
+          <input type="hidden" value="1"                       name="num_report_small" >
+          <input type="hidden" value="<%= DateTime.now.year %>"name="num_report_year"  >
+
+          <!-- si ya hay codigo inicial continuar -->
+          <% else %>
+           <% @new_max_value = RemReport.where("deleted=0 AND num_report_year = ?",DateTime.now.year).maximum(:num_report_small).to_i + 1  %>
+          <input class="form-control text-black" autocomplete="off" data-parsley-required="true" required="required" value="REP-LAB-<%= DateTime.now.year %>-<%= '%04i' % @new_max_value  %>" type="text" name="num_report" readonly="true" >
+          <input type="hidden" value="<%= @new_max_value %>"   name="num_report_small" >
+          <input type="hidden" value="<%= DateTime.now.year %>"name="num_report_year"  >          
+          <% end %>
+          
+          
+          <% else %>
+          <!-- Genera codigos de año actual -->
+          <input class="form-control text-black" autocomplete="off" data-parsley-required="true" required="required" value="REP-LAB-<%= DateTime.now.year %>-<%= '%04i' % @max_value %>" type="text" name="rem_report[num_report]" readonly="true" >
+
+          <input type="hidden" value="<%= @max_value %>"       name="num_report_small" >
+          <input type="hidden" value="<%= DateTime.now.year %>"name="num_report_year"  >
+          <% end %>
+
+          <div class="invalid-feedback">Requerido</div>
+        </div>
+      </div>      
+  </div>
+
+  <div class="col-xl-3">
+      <div class="form-group row m-b-15">
+        <label class="col-md-3 col-sm-4 col-form-label">Nº de Muestra</label>
+        <div class="col-md-9 col-sm-8">
+          <input class="form-control text-black" autocomplete="off" data-parsley-required="true" required="required" value="<%= @rem_correlative.str_correlative_number  %>" type="text" readonly="true" >
+          <div class="invalid-feedback">Requerido</div>
+        </div>
+      </div>      
+  </div>
+
+  <div class="col-xl-3">
+      <div class="form-group row m-b-15">
+        <label class="col-md-3 col-sm-4 col-form-label">Fecha de Muestra</label>
+        <div class="col-md-9 col-sm-8">
+           <%= f.date_field :date_mue, class: 'form-control text-black', autocomplete: "off",'data-parsley-required'=>"true",:required=> true,:value=> @rem_correlative.rem.date_received.to_date %>
+          <div class="invalid-feedback">Requerido</div>
+        </div>
+      </div>         
+  </div> 
+
+  <div class="col-xl-3">
+      <div class="form-group row m-b-15">
+        <label class="col-md-3 col-sm-4 col-form-label">En operación</label>
+        <div class="col-md-9 col-sm-8">
+          <%= f.select :operation, [["Si",1],["No",0],["-",2]],{},class: "form-control text-black",'data-parsley-required'=>"true",:id=>"select-required" %>
+          <div class="invalid-feedback">Requerido</div>
+        </div>
+      </div>         
+  </div>     
+</div>    

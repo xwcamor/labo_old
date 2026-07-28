@@ -1,0 +1,150 @@
+<%= form_for [:user_management, @user],:html=>{'data-parsley-validate'=>"true",:autocomplete=>"off"} do |f| %>   
+<!-- begin row -->
+<div class="row">
+  <!-- begin col-6 -->
+  <div class="col-xl-6">
+    <!-- begin card -->
+    <div class="card border-2 border-primary" >
+      <!-- begin card-body -->
+      <div class="card-body">
+        <div class="card-title">
+          <h4>Información</h4>
+        </div>        
+        <div class="form-group row m-b-15">
+          <label class="col-md-4 col-sm-4 col-form-label">País</label>
+          <div class="col-md-8 col-sm-8">
+             <%= f.text_field :country_id, class: 'form-control','data-parsley-required'=>"true" , readonly: "true",:value=> @user.country.name rescue ""  %>
+          </div>
+        </div>
+        <br>        
+        <div class="form-group row m-b-15">
+          <label class="col-md-4 col-sm-4 col-form-label">Nombres</label>
+          <div class="col-md-8 col-sm-8">
+              <%= f.text_field :name, class: 'form-control','data-parsley-required'=>"true" , readonly: "true"  %>
+          </div>
+        </div>
+        <br>
+        <div class="form-group row m-b-15">
+          <label class="col-md-4 col-sm-4 col-form-label">Apellido Paterno</label>
+          <div class="col-md-8 col-sm-8">
+              <%= f.text_field :lastname1, class: 'form-control','data-parsley-required'=>"true", readonly: "true"   %>
+          </div>
+        </div>
+        <br>
+        <div class="form-group row m-b-15">
+          <label class="col-md-4 col-sm-4 col-form-label">Apellido Materno</label>
+          <div class="col-md-8 col-sm-8">
+              <%#= f.text_field :lastname2, class: 'form-control','data-parsley-required'=>"true", readonly: "true"   %>
+          </div>
+        </div>
+        <br>
+        <div class="form-group row m-b-15">
+          <label class="col-md-4 col-sm-4 col-form-label">Email</label>
+          <div class="col-md-8 col-sm-8">
+              <%= f.text_field :email, class: 'form-control','data-parsley-required'=>"true",'data-parsley-type'=>"email", readonly: "true"  %>
+          </div>
+        </div>
+        <br>
+        <div class="form-group row m-b-15">
+          <label class="col-md-4 col-sm-4 col-form-label">N° Documento</label>
+          <div class="col-md-8 col-sm-8">
+              <%= f.text_field :num_doc, class: 'form-control','data-parsley-required'=>"true", readonly: "true"   %>
+          </div>
+        </div>
+        <br>
+        <div class="form-group row m-b-15">
+          <label class="col-md-4 col-sm-4 col-form-label">Foto</label>
+          <div class="col-md-8 col-sm-8">
+              <%= f.file_field :avatar, class: 'input-sm validate[optional]'  %>
+          </div>
+        </div>         
+      </div>
+      <!-- end panel-body -->
+    </div>
+    <!-- end card -->
+  </div>
+  <!-- end col-6 -->
+
+  <!-- begin col-6 -->
+  <div class="col-xl-6">
+    <!-- begin card -->
+    <div class="card border-2 border-primary" >
+      <!-- begin card-body -->
+      <div class="card-body">
+        <div class="card-title">
+          <h4>Supervisores en OS</h4>
+        </div>        
+        <h6>Muestra la lista de supervisores que accederan a la OS</h6> 
+            <% @user.user_supervisors.each do |user_supervisor|%>
+                <span class="badge bg-primary rounded text-white">
+                    <%= user_supervisor.supervisor.str_complete_name %>
+                </span>
+          <% end %>
+      </div>
+      <!-- end card-body -->
+    </div>
+    <!-- end card -->
+  </div>
+  <!-- end col-6 -->
+</div>
+<br>
+<div class="row">
+  <!-- begin col-6 -->
+  <div class="col-xl-6">
+    <!-- begin card -->
+    <div class="card border-2 border-primary" >
+      <!-- begin card-body -->
+      <div class="card-body">
+        <div class="card-title">
+          <h4>Accesos</h4>
+        </div>        
+        <div class="form-group row m-b-15">
+          <label class="col-md-4 col-sm-4 col-form-label">Perfil</label>
+          <div class="col-md-8 col-sm-8">
+            <%= f.text_field :profile_id , class: 'form-control','data-parsley-required'=>"true",readonly: 'true' ,:value=> @user.profile.name rescue ""  %>
+          </div>
+        </div>
+        <br>
+        <div class="form-group row m-b-15">
+          <label class="col-md-4 col-sm-4 col-form-label">Estado</label>
+          <div class="col-md-8 col-sm-8">
+            <%= f.text_field :state , class: 'form-control','data-parsley-required'=>"true",readonly: 'true' ,:value=> @user.str_state  %>
+          </div>
+        </div>          
+           
+      </div>
+      <!-- end card-body -->
+    </div>
+    <!-- end card -->
+  </div>
+  <!-- end col-6 -->
+
+  <!-- begin col-6 -->
+  <div class="col-xl-6 ">
+    <!-- begin card -->
+    <div class="card border-2 border-primary" >
+      <!-- begin card-body -->
+      <div class="card-body">
+        <div class="card-title">
+          <h4>Seguridad</h4>
+        </div>        
+        <div class="form-group row m-b-15">
+          <label class="col-md-4 col-sm-4 col-form-label">Nombre de Ingreso</label>
+          <div class="col-md-8 col-sm-8">
+              <%= f.text_field :username, class: 'form-control','data-parsley-required'=>"true",readonly: 'true'  %>
+          </div>
+        </div>
+        <br>
+        
+        
+      
+      </div>
+      <!-- end panel-body -->
+    </div>
+    <!-- end panel -->
+  </div>
+  <!-- end col-6 -->
+</div>
+<!-- end row -->
+  
+<% end %>

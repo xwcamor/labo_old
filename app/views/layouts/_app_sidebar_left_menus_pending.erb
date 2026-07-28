@@ -1,0 +1,316 @@
+<% if @popup_display == "activo" %>
+<% else %>
+<div class="mainnav__category py-3">
+  <h6 class="mainnav__caption mt-0 px-3 fw-bold">Dashboard</h6>
+  <ul class="mainnav__menu nav flex-column">
+    <li class="nav-item" >
+      <a href="/user_management/authentications" class="nav-link mininav-toggle collapsed <%= active_link_to_class(user_management_authentications_path, :active => :inclusive)  %>"> 
+        <i class="fa-regular fa-triangle-exclamation fs-5 me-2"></i>
+        <span class="nav-label mininav-content ms-1">Alerta de Pendientes</span>
+      </a>
+    </li>
+ 
+    
+  </ul>
+</div>
+
+<% if @user_permission.include?(40) %>
+<div class="mainnav__category py-3">
+  <h6 class="mainnav__caption mt-0 px-3 fw-bold"> Ingreso de Muestras  </h6>
+  <ul class="mainnav__menu nav flex-column">
+    <li class="nav-item" >
+      <a href="<%= im_management_rems_path %>" class="nav-link mininav-toggle collapsed <%= active_link_to_class(im_management_rems_path, :active => :inclusive)  %><%= active_link_to_class(im_management_rem_fulls_path, :active => :inclusive)  %>"> 
+        <i class="fa-solid fa-list fs-5 me-2"></i>
+        <span class="nav-label mininav-content ms-1">Registros
+        <%# @alerts = RemCorrelative.joins(:rem).where("rems.deleted=0 AND rem_correlatives.deleted=0 AND ( rems.correlative_confirmed = 0 OR rem_correlatives.pending_tr = 1 OR rem_correlatives.pending_tk = 1 OR rem_correlatives.pending_va = 1 ) ")%>
+        <%# if @alerts.size > 0 %><span class="badge bg-danger" title="Alerta" style="display: none">Alerta</span><%# end %>
+        </span>
+      </a>
+    </li>
+
+    <% if @user_permission.include?(45) %>
+    <li class="nav-item has-sub">
+      <a href="#" class="mininav-toggle nav-link collapse collapsed <%= active_link_to_class(im_management_rem_user_signatures_path, :active => :inclusive)  %>">
+        <i class="fa-solid fa-gear fs-5 me-2"></i>
+        <span class="nav-label ms-1"> Ajustes Adicionales <span class="badge bg-info" title="Ajustes Adicionales">Admin</span>
+        </span>
+      </a>
+      <ul class="mininav-content nav collapse" style="">
+        <li class="nav-item has-sub">
+          <a href="#" class="mininav-toggle nav-link collapsed <%= active_link_to_class(im_management_customers_path, :active => :inclusive)  %>"> Clientes
+          </a>
+          <ul class="mininav-content nav collapse">
+            <li class="nav-item"><a href="/im_management/customers" class="nav-link  <%= active_link_to_class(im_management_customers_path, :active => :inclusive)  %>
+            "> Listado de Clientes</a></li>
+          </ul>
+        </li>  
+
+        <li class="nav-item has-sub">
+          <a href="#" class="mininav-toggle nav-link collapsed 
+          <%= active_link_to_class(im_management_transformers_path, :active => :inclusive) %>
+          <%= active_link_to_class(im_management_marks_path, :active => :inclusive) %>
+          <%= active_link_to_class(im_management_transformer_types_path, :active => :inclusive) %>
+          <%= active_link_to_class(im_management_oil_types_path, :active => :inclusive) %>
+          <%= active_link_to_class(im_management_transformer_oil_marks_path, :active => :inclusive) %>
+          <%= active_link_to_class(im_management_conmutation_types_path, :active => :inclusive) %>
+          <%= active_link_to_class(im_management_transformer_preservations_path, :active => :inclusive) %>
+          <%= active_link_to_class(im_management_transformer_oil_units_path, :active => :inclusive) %>
+          <%= active_link_to_class(im_management_transformer_points_path, :active => :inclusive) %>"> Transformadores
+          </a>
+          <ul class="mininav-content nav collapse">
+            <li class="nav-item"><a href="/im_management/transformers" class="nav-link  <%= active_link_to_class(im_management_transformers_path, :active => :inclusive)  %>
+            "> Listado de Transformadores</a></li>
+
+            <li class="nav-item"><a href="/im_management/transformer_uploads" class="nav-link  <%= active_link_to_class(im_management_transformer_uploads_path, :active => :inclusive)  %>
+            "> Importar Transformadores</a></li>        
+
+
+            <li class="nav-item"><a href="/im_management/import_transformers/step1" class="nav-link  <%= active_link_to_class(im_management_import_transformers_path, :active => :inclusive)  %>
+            "> Revisión de Archivo Importar Transformadores</a></li>    
+
+
+            <li class="nav-item"><a href="/im_management/marks" class="nav-link  <%= active_link_to_class(im_management_marks_path, :active => :inclusive)  %>
+            "> Listado de Fabricantes</a></li>
+
+            <li class="nav-item"><a href="/im_management/transformer_types" class="nav-link  <%= active_link_to_class(im_management_transformer_types_path, :active => :inclusive)  %>
+            "> Listado de Tipos de Equipo</a></li>        
+            
+            <% if @user_permission.include?(15) %>
+            <li class="nav-item"><a href="/im_management/oil_types" class="nav-link  <%= active_link_to_class(im_management_oil_types_path, :active => :inclusive)  %>
+            "> Listado de Tipos de Aceite</a></li>   
+            <% end %>
+
+            <li class="nav-item"><a href="/im_management/transformer_oil_marks" class="nav-link  <%= active_link_to_class(im_management_transformer_oil_marks_path, :active => :inclusive)  %>
+            "> Listado de Marcas de Aceite</a></li>       
+
+            <li class="nav-item"><a href="/im_management/conmutation_types" class="nav-link  <%= active_link_to_class(im_management_conmutation_types_path, :active => :inclusive)  %>
+            "> Listado de Conmutadores</a></li>           
+
+            <li class="nav-item"><a href="/im_management/transformer_preservations" class="nav-link  <%= active_link_to_class(im_management_transformer_preservations_path, :active => :inclusive)  %>
+            "> Listado de Sistemas de Expansión</a></li>     
+
+            <li class="nav-item"><a href="/im_management/transformer_oil_units" class="nav-link  <%= active_link_to_class(im_management_transformer_oil_units_path, :active => :inclusive)  %>
+            "> Listado de Unidades de Medida para aceite</a></li>   
+
+            <li class="nav-item"><a href="/im_management/transformer_points" class="nav-link  <%= active_link_to_class(im_management_transformer_points_path, :active => :inclusive)  %>
+            "> Listado de Puntos de Muestreo</a></li> 
+
+          </ul>
+        </li>          
+
+        <li class="nav-item has-sub">
+          <a href="#" class="mininav-toggle nav-link collapsed <%= active_link_to_class(im_management_rem_user_signatures_path, :active => :inclusive)  %>"> Personal de Labotorio que firma
+          </a>
+          <ul class="mininav-content nav collapse">
+            <li class="nav-item"><a href="/im_management/rem_user_signatures" class="nav-link  <%= active_link_to_class(im_management_rem_user_signatures_path, :active => :inclusive)  %>
+            "> Personal de Laboratorio</a></li>
+          </ul>
+        </li>        
+
+        <li class="nav-item has-sub">
+          <a href="#" class="mininav-toggle nav-link collapsed <%= active_link_to_class(im_management_samplers_path, :active => :inclusive)  %>"> Muestreadores
+          </a>
+          <ul class="mininav-content nav collapse">
+            <li class="nav-item"><a href="/im_management/samplers" class="nav-link  <%= active_link_to_class(im_management_samplers_path, :active => :inclusive)  %>
+            "> Personal de Muestreo</a></li>
+          </ul>
+        </li>          
+               
+        <li class="nav-item has-sub">
+          <a href="#" class="mininav-toggle nav-link collapsed <%= active_link_to_class(im_management_rem_signatures_path, :active => :inclusive)  %>"> Firmas para Reporte
+          </a>
+          <ul class="mininav-content nav collapse">
+            <li class="nav-item"><a href="/im_management/rem_signatures" class="nav-link  <%= active_link_to_class(im_management_rem_signatures_path, :active => :inclusive)  %>
+            "> Firmas</a></li>
+          </ul>
+        </li>     
+
+      </ul>
+    </li>
+    <% end %>
+    
+  </ul>
+</div>
+<% end %>
+
+<% if @user_permission.include?(49) %>
+<div class="mainnav__category py-3">
+  <h6 class="mainnav__caption mt-0 px-3 fw-bold">Reportes</h6>
+  <ul class="mainnav__menu nav flex-column">
+    <% if @user_permission.include?(50) %>
+    <li class="nav-item" >
+      <a href="<%= report_management_rlabs_path %>" class="nav-link mininav-toggle collapsed <%= active_link_to_class(report_management_rlabs_path, :active => :inclusive)  %>"> 
+        <i class="fa-solid fa-file-excel fs-5 me-2"></i>
+        <span class="nav-label mininav-content ms-1">Análisis de Laboratorio</span>
+      </a>
+    </li>
+    <% end %>
+    
+    <% if @user_permission.include?(51) %>
+    <li class="nav-item" >
+      <a href="<%= report_management_rems_path %>" class="nav-link mininav-toggle collapsed <%= active_link_to_class(report_management_rems_path, :active => :inclusive)  %>"> 
+        <i class="fa-solid fa-file-excel fs-5 me-2"></i>
+        <span class="nav-label mininav-content ms-1">Registro de Muestras Detallado</span>
+      </a>
+    </li>
+    <% end %>
+    
+    <% if @user_permission.include?(52) %>
+    <li class="nav-item" >
+      <a href="<%= report_management_fims_path %>" class="nav-link mininav-toggle collapsed <%= active_link_to_class(report_management_fims_path, :active => :inclusive)  %>"> 
+        <i class="fa-solid fa-file-excel fs-5 me-2"></i>
+        <span class="nav-label mininav-content ms-1">Formato de Registro de Ingreso de Muestras</span>
+      </a>
+    </li>
+    <% end %>
+
+    <% if @user_permission.include?(53) %>
+    <li class="nav-item" >
+      <a href="<%= report_management_jobs_path %>" class="nav-link mininav-toggle collapsed <%= active_link_to_class(report_management_jobs_path, :active => :inclusive)  %>"> 
+        <i class="fa-solid fa-file-excel fs-5 me-2"></i>
+        <span class="nav-label mininav-content ms-1">Registro de Muestras</span>
+      </a>
+    </li>
+    <% end %>
+    
+    <% if @user_permission.include?(54) %>
+    <li class="nav-item" >
+      <a href="<%= report_management_ents_path %>" class="nav-link mininav-toggle collapsed <%= active_link_to_class(report_management_ents_path, :active => :inclusive)  %>"> 
+        <i class="fa-solid fa-file-excel fs-5 me-2"></i>
+        <span class="nav-label mininav-content ms-1">Reportes Entregados</span>
+      </a>
+    </li>
+    <% end %>
+
+    <% if @user_permission.include?(55) %>
+    <li class="nav-item" >
+      <a href="<%= im_management_reports_path %>" class="nav-link mininav-toggle collapsed <%= active_link_to_class(im_management_reports_path, :active => :inclusive)  %>"> 
+        <i class="fa-solid fa-file-excel fs-5 me-2"></i>
+        <span class="nav-label mininav-content ms-1">Listado de Reportes</span>
+      </a>
+    </li>
+    <% end %> 
+    
+  </ul>
+</div>
+<% end %>
+
+<% if @user_permission.include?(56) %>
+<div class="mainnav__category py-3">
+  <h6 class="mainnav__caption mt-0 px-3 fw-bold">Inventario de Laborario</h6>
+  <ul class="mainnav__menu nav flex-column">
+    <% if @user_permission.include?(57) %>
+    <li class="nav-item" >
+      <a href="<%= stock_management_stocks_path %>" class="nav-link mininav-toggle collapsed <%= active_link_to_class(stock_management_stocks_path, :active => :inclusive)  %>"> 
+        <i class="fa-solid fa-container-storage fs-5 me-2"></i>
+        <span class="nav-label mininav-content ms-1">Listado de Stock</span>
+      </a>
+    </li>
+    <% end %>
+    
+    <% if @user_permission.include?(58) %>
+    <li class="nav-item" >
+      <a href="<%= stock_management_stock_details_path %>" class="nav-link mininav-toggle collapsed <%= active_link_to_class(stock_management_stock_details_path, :active => :inclusive)  %>"> 
+        <i class="fa-solid fa-shelves fs-5 me-2"></i>
+        <span class="nav-label mininav-content ms-1">Seguimiento de Stock</span>
+      </a>
+    </li>    
+    <% end %>
+     
+  </ul>
+</div>
+<% end %>
+
+<% if @user_permission.include?(33) %>
+<div class="mainnav__category py-3">
+  <h6 class="mainnav__caption mt-0 px-3 fw-bold"> Pruebas de Muestras</h6>
+  <ul class="mainnav__menu nav flex-column">
+    <%= render :partial =>"layouts/sidebar_tests" %> 
+  </ul>
+</div>
+<% end %> 
+
+<% if @user_permission.include?(60) %>
+<div class="mainnav__category py-3">
+  <h6 class="mainnav__caption mt-0 px-3 fw-bold">Gestión en TR APP</h6>
+  <ul class="mainnav__menu nav flex-column">
+    <% if @user_permission.include?(60) %>
+    <li class="nav-item" >
+      <a href="<%= step1_trapp_management_import_transformers_path %>" class="nav-link mininav-toggle collapsed <%= active_link_to_class(step1_trapp_management_import_transformers_path, :active => :inclusive)  %>"> 
+        <i class="fa-solid fa-transformer-bolt fs-5 me-2"></i>
+        <span class="nav-label mininav-content ms-1"> Importar Transformadores al TR APP</span>
+      </a>
+    </li>   
+    <% end %>
+     
+    <% if @user_permission.include?(61) %> 
+    <li class="nav-item" >
+      <a href="<%= step1_trapp_management_import_cromas_path %>" class="nav-link mininav-toggle collapsed <%= active_link_to_class(step1_trapp_management_import_cromas_path, :active => :inclusive)  %>"> 
+        <i class="fa-solid fa-syringe fs-5 me-2"></i>
+        <span class="nav-label mininav-content ms-1"> Importar Cromatografías al TR APP</span>
+      </a>
+    </li>   
+    <% end %> 
+
+    <% if @user_permission.include?(62) %>
+    <li class="nav-item" >
+      <a href="<%= step1_trapp_management_import_fiquis_path %>" class="nav-link mininav-toggle collapsed <%= active_link_to_class(step1_trapp_management_import_fiquis_path, :active => :inclusive)  %>"> 
+        <i class="fa fa-bong fs-5 me-2"></i>
+        <span class="nav-label mininav-content ms-1"> Importar FQ al TR APP</span>
+      </a>
+    </li>   
+    <% end %> 
+
+    <% if @user_permission.include?(63) %>
+    <li class="nav-item" >
+      <a href="<%= step1_trapp_management_import_furanos_path %>" class="nav-link mininav-toggle collapsed <%= active_link_to_class(step1_trapp_management_import_furanos_path, :active => :inclusive)  %>"> 
+        <i class="fa-solid fa-hourglass-clock fs-5 me-2"></i>
+        <span class="nav-label mininav-content ms-1"> Importar Furanos al TR APP</span>
+      </a>
+    </li>   
+    <% end %> 
+
+ 
+    
+  </ul>
+</div>
+<% end %>
+
+<% if @user_permission.include?(24) %>
+<div class="mainnav__category py-3">
+  <h6 class="mainnav__caption mt-0 px-3 fw-bold">Auditoría del Sistema</h6>
+  <ul class="mainnav__menu nav flex-column">
+    <li class="nav-item" >
+      <a href="<%= audit_management_audits_path %>" class="nav-link mininav-toggle collapsed <%= active_link_to_class(audit_management_audits_path, :active => :inclusive)  %>"> 
+        <i class="fa-solid fa-user-secret fs-5 me-2"></i>
+        <span class="nav-label mininav-content ms-1">Auditoría
+          <span class="badge bg-info" title="Ajustes Adicionales">Admin</span>
+        </span>
+
+      </a>
+    </li>
+  </ul>
+</div>
+<% end %>
+
+<% if @user_permission.include?(26) %>
+<div class="mainnav__category py-3">
+  <h6 class="mainnav__caption mt-0 px-3 fw-bold">Ajustes del Sistema</h6>
+  <ul class="mainnav__menu nav flex-column">
+    <li class="nav-item" >
+      <a href="<%= configuration_management_configurations_path %>" class="nav-link mininav-toggle collapsed 
+        <%= active_link_to_class(configuration_management_configurations_path, :active => :inclusive)  %>
+        <%= active_link_to_class(user_management_users_path, :active => :inclusive)  %>
+        <%= active_link_to_class(user_management_profiles_path, :active => :inclusive)  %>
+        <%= active_link_to_class(user_management_accesses_path, :active => :inclusive)  %>"> 
+        <i class="fa-solid fa-gears fs-5 me-2"></i>
+        <span class="nav-label mininav-content ms-1">Configuración
+          <span class="badge bg-info" title="Configuración">Admin</span>  
+        </span> 
+      </a>
+    </li>
+  </ul>
+</div>
+<% end %>
+
+<% end %>

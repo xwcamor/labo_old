@@ -1,0 +1,64 @@
+<% @fur_value.to_f %>
+<%#  TIPO DE TRANSFORMADOR
+     potencia = 1 
+     distri= 2 
+     horno = 3
+     corriente = 4
+     voltaje = 5
+     instrumento = 6
+     bushing = 7
+     cables = 8
+     interruptor = 9
+     conmutador = 10
+     reactor = 11
+     termovacio = 12
+     transformador = 13
+     rectificador = 14
+     trafomix = 15
+     NULO = 16
+     AUTOTRANSFORMADOR = 17
+     Electrobomba = 18
+     Magneto = 19
+     Intercambiador = 20
+%>
+
+<%# INICIO ACEITE MINERAL %>   
+<% if @aceite > 0 %>
+  <%# INICIO TIPO: POTENCIA-DISTRIBUCION-HORNO-CONMUTADOR %>  
+  <%# if @tipo == 1 or @tipo == 2 or @tipo == 3 or @tipo == 4 or @tipo == 5 or @tipo == 6 or @tipo == 7 or @tipo == 8 or @tipo == 9 or @tipo == 10 or @tipo == 11 or @tipo == 13 %>
+    <%# INICIO GP≥700  %> 
+    <% if @fur_value.to_f >= 700 %>
+• Según los resultados obtenidos, el aislamiento se encuentra  en buen estado.	 
+    <% end %>
+    <%# FIN GP≥700 %> 
+    <%# INICIO GP entre 450 y <700 %> 
+    <% if @fur_value.to_f >= 450 && @fur_value.to_f < 700 %>
+• Según los resultados obtenidos, el aislamiento se encuentra medianamente envejecido.	
+    <% end %>
+    <%# FIN GP entre 450 y <700 %> 
+    <%# INICIO GP entre 250 y <450 %> 
+    <% if @fur_value.to_f >= 250 && @fur_value.to_f < 450 %>
+• Según los resultados obtenidos, el aislamiento se encuentra envejecido.	
+    <% end %>
+    <%# FIN GP entre 250 y <450 %>     	
+    <%# INICIO GP <250 %> 
+    <% if @fur_value.to_f < 250 %>
+• Según los resultados obtenidos, el aislamiento se encuentra severamente degradado.
+    <% end %>
+    <%# FIN GP entre <250 %>    
+  <%# else %>
+<%# (*) Norma de diagnóstico:  IEC 60599-2022 %>
+<%#No se tiene referencia de valores típicos. %>
+  <%# end %>
+  <%# FIN TIPO: POTENCIA-DISTRIBUCION-HORNO-CONMUTADOR %>  
+<% end %>  
+<%# FIN ACEITE MINERAL %>     
+
+
+													
+
+													
+
+													
+
+														

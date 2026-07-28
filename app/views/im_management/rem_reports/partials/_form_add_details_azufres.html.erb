@@ -1,0 +1,146 @@
+<%#= @rem_report_detail.rem_report_id %>
+<%= f.fields_for :rem_report_details  do |nested_form| %>
+
+<div class="row">
+  <div class="col-xl-6">
+    <% if rem_report_detail.azu_display.to_i == 1 %>
+      <table class="table  text-black   table-bordered text-center">
+        <tbody>
+          <tr class="bg-light text-black">
+            <td><b>Prueba</b></td>
+            <td><b>ASTM 1275</b></td>
+            <td><b>ASTM D130</b></td>
+          </tr>
+          <tr>
+            <td>AZUFRE 1275B</td>
+            <td>
+              <!-- Busca el id de la columna -->
+              <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.azu_lab_detail_id, lab_category_sub_detail_id: 97 ) %>
+              <% if @lab_sub_detail.nil? %>
+                <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Azufre 1275 - 1" ) %>
+              <% else %>            
+                <%= @azu1_value = @lab_sub_detail.name rescue "" %>
+                <% RemReportDetail.update(@rem_report_detail.id , azu_val: @lab_sub_detail.name) %>
+              <% end %>
+            </td> 
+            <td>
+              <!-- Busca el id de la columna -->
+              <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.azu_lab_detail_id, lab_category_sub_detail_id: 96 ) %>
+              <% if @lab_sub_detail.nil? %>
+                <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Azufre 1275 - 2" ) %>
+              <% else %>              
+                <%= @lab_sub_detail.name rescue "" %>
+                <% RemReportDetail.update(@rem_report_detail.id , azu2_val: @lab_sub_detail.name) %>
+              <% end %>
+            </td>         
+          </tr>
+        </tbody>
+      </table>
+    <% end %>
+
+    <% if rem_report_detail.azu48_display.to_i == 1 %>
+      <table class="table  text-black   table-bordered text-center">
+        <tbody>
+          <tr class="bg-light text-black">
+            <td><b>Prueba</b></td>
+            <td><b>IEC 62535</b></td>
+            <td><b>ASTM D130</b></td>
+          </tr>
+          <tr>
+            <td>AZUFRE 62535 (48h)</td>
+            <td>
+              <!-- Busca el id de la columna -->
+              <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.azu48_lab_detail_id, lab_category_sub_detail_id: 102 ) %>
+              <% if @lab_sub_detail.nil? %>
+                <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Azufre 48h - 1" ) %>
+              <% else %>                  
+                <%=  @azu2_value = @lab_sub_detail.name rescue "" %>
+                <% RemReportDetail.update(@rem_report_detail.id , azu48_val: @lab_sub_detail.name) %>
+              <% end %>
+            </td> 
+            <td>
+              <!-- Busca el id de la columna -->
+              <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.azu48_lab_detail_id, lab_category_sub_detail_id: 101 ) %>
+              <% if @lab_sub_detail.nil? %>
+                <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Azufre 48h - 2" ) %>
+              <% else %>             
+                <%= @lab_sub_detail.name rescue "" %>
+                <% RemReportDetail.update(@rem_report_detail.id , azu482_val: @lab_sub_detail.name) %>
+              <% end %>
+            </td>         
+          </tr>
+        </tbody>
+      </table>
+    <% end %>
+
+    <% if rem_report_detail.azu72_display.to_i == 1 %>
+      <table class="table  text-black   table-bordered text-center">
+        <tbody>
+          <tr class="bg-light text-black">
+            <td><b>Prueba</b></td>
+            <td><b>IEC 62535</b></td>
+          </tr>
+          <tr>
+            <td>AZUFRE 62535 (72h)</td>
+            <td>
+              <!-- Busca el id de la columna -->
+              <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.azu72_lab_detail_id, lab_category_sub_detail_id: 106 ) %>
+              <% if @lab_sub_detail.nil? %>
+                <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Azufre 72h" ) %>
+              <% else %>            
+                <%= @azu3_value = @lab_sub_detail.name rescue "" %>
+                <% RemReportDetail.update(@rem_report_detail.id , azu72_val: @lab_sub_detail.name) %>
+              <% end %>
+            </td> 
+          </tr>
+        </tbody>
+      </table>
+    <% end %>
+  </div>
+  
+  <div class="col-xl-6">
+
+    <div class="row text-black">
+      <div class="col-xl-6">
+      <b>Fecha de Análisis </b>
+      <% if @rem_report_detail.azu_date.nil? %>
+      <input class="form-control text-black" data-parsley-required="true" value="<%=@rem_report_detail.azu_lab_detail.lab.date_rehearsal rescue @main_model.date_rec %>" type="date" name="rem_report[rem_report_details_attributes][0][azu_date]" >
+      <% else %>
+      <%= nested_form.date_field :azu_date, class: "form-control text-black",'data-parsley-required'=>"true" %>
+      <% end %>
+      </div>
+    </div>
+
+    <br>
+    <div class="row">
+      <p class="text-black"><b>Análisis de Resultado</b></p>
+      <textarea id="textarea_npsp6" rows="10" cols="55" class="form-control text-black" data-parsley-required="true"  required="required" name="rem_report[rem_report_details_attributes][0][azu_comment]" >
+        <% if @rem_report_detail.azu_comment.nil? or @rem_report_detail.azu_comment == ""%>
+        <%= render partial: "im_management/rem_reports/partials/form_add_details_azufres_default_values" %>
+        <% else %>
+        <%= @rem_report_detail.azu_comment %>
+        <% end %>
+      </textarea>
+    </div>
+    <br>
+    <button id="button_save" name="button" type="submit" class="btn btn-primary">
+      <i class="fa-solid fa-floppy-disk"></i> Guardar Valores Azufre
+    </button>       
+    <% end %>
+
+ 
+
+    
+  </div>
+</div>
+
+<script>
+function rm6() {
+ var ta6 = document.getElementById("textarea_npsp6");
+ ta6.value = ta6.value.replace(/^\s*|\s*$/g,"");   
+}
+window.onload=rm6();
+</script>     
+
+
+

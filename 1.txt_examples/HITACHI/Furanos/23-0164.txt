@@ -1,0 +1,26 @@
+ABB HITACHI-POWERGRIDS S.A. - Laboratorio de Aceites Dielectricos
+Operator: Analista LaChrom
+23-0164
+
+C:\EZChrom Elite\Enterprise\Projects\Furanos\Method\Furanos metodo.met
+
+
+ DAD-CH1 215 nm Results
+ Name                            ESTD concentration                        Area   Retention Time
+ furfuril alcohol                        0.000 BDL
+
+ Totals
+
+
+
+ DAD-CH2 274 nm Results
+ Name                            ESTD concentration                        Area   Retention Time
+ 5-hidroxymethyl-2-furalde                 1.585                          2772           2.687
+ hyde
+ 2-furaldehyde                            11.658                         26946           4.427
+ 2-acetylfuran                         0.000 BDL
+ 5-methyl-2-furaldehyde                    2.333                          3552           6.920
+
+ Totals
+                                           15.576                        33270
+

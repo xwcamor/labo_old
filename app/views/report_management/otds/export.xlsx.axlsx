@@ -1,0 +1,72 @@
+wb = xlsx_package.workbook
+
+bordered_style = wb.styles.add_style(
+  border: { style: :thin, color: '000000' },
+  alignment: { horizontal: :center, vertical: :center }
+)
+
+header_style = wb.styles.add_style(
+  b: true, 
+  sz: 14, 
+  bg_color: 'D8D8D8',
+  border: { style: :thin, color: '000000' },
+  alignment: { horizontal: :center, vertical: :center }
+)
+
+title_style = wb.styles.add_style(
+  sz: 16, 
+  b: true, 
+  alignment: { horizontal: :center, vertical: :center }
+)
+
+correct_style = wb.styles.add_style(
+  bg_color: '00FF00', # green background for correct OTD
+  border: { style: :thin, color: '000000' },
+  alignment: { horizontal: :center, vertical: :center }
+)
+
+incorrect_style = wb.styles.add_style(
+  bg_color: 'FF0000', # red background for incorrect OTD
+  border: { style: :thin, color: '000000' },
+  alignment: { horizontal: :center, vertical: :center }
+)
+
+wb.add_worksheet(name: "Reporte On Time Delivery") do |sheet|
+  # Adding table headers
+  sheet.add_row [
+    "Fecha de Ingreso", "Fecha de Emisión", "Fecha de Entrega", 
+    "OTD OBSERVACIÓN", "OTD (Días)", "Tiempo para emitir (Días)",
+    "Tiempo de entrega (Días)", "Nº Orden de Servicio",
+    "Cliente", "Nº Muestra"
+  ], style: header_style
+
+  # Adding data rows
+  @export_results.each do |array|
+    otd_correct_style = if array.date_emi == array.date_ent
+      correct_style
+    elsif array.date_emi > array.date_ent
+      incorrect_style
+    elsif array.date_emi < array.date_ent
+      correct_style
+    else
+      bordered_style
+    end
+
+    sheet.add_row [
+      array.date_rec&.strftime("%d/%m/%Y") || "Fecha no disponible",
+      array.date_emi&.strftime("%d/%m/%Y") || "Fecha no disponible",
+      array.date_ent&.strftime("%d/%m/%Y") || "Fecha no disponible",
+      array.date_emi && array.date_ent ? (array.date_emi == array.date_ent ? "OTD CORRECTO" : array.date_emi > array.date_ent ? "OTD INCORRECTO" : "OTD CORRECTO") : "Fecha no disponible",
+      array.otd || "Cálculo no disponible",
+      array.time_to_issue || "Cálculo no disponible",
+      array.time_to_delivery || "Cálculo no disponible",
+      array.rem_correlative&.rem&.num_os.present? ? array.rem_correlative.rem.num_os : "Pendiente",
+      array.rem_correlative&.rem&.customer&.name || "",
+      array.rem_correlative&.str_correlative_number || ""
+    ], style: [
+      bordered_style, bordered_style, bordered_style, otd_correct_style,
+      bordered_style, bordered_style, bordered_style, bordered_style,
+      bordered_style, bordered_style
+    ]
+  end
+end

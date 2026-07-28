@@ -1,0 +1,73 @@
+<%#= @rem_report_detail.rem_report_id %>
+<%= f.fields_for :rem_report_details  do |nested_form| %>
+
+<div class="row">
+  <div class="col-xl-3">
+
+    <table class="table  text-black   table-bordered text-center">
+      <tbody>
+        <tr class="bg-light text-black">
+          <td><b>Viscosidad</b></td>
+        </tr>
+        <tr>
+          <td>
+            <!-- Busca el id de la columna -->
+            <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.vis_lab_detail_id, lab_category_sub_detail_id: 118 ) %>
+            <% if @lab_sub_detail.nil? %>
+              <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Visocidad" ) %>
+            <% else %>               
+              <%= @vis_value= @lab_sub_detail.name rescue "" %>
+              <% RemReportDetail.update(@rem_report_detail.id , vis_val: @lab_sub_detail.name) %>
+            <% end %>
+          </td> 
+        </tr>
+      </tbody>
+    </table>    
+
+  </div>
+
+  <div class="col-xl-6">
+    <div class="row text-black">
+      <div class="col-xl-6">
+      <b>Fecha de Análisis </b>
+      <% if @rem_report_detail.vis_date.nil? %>
+      <input class="form-control text-black" data-parsley-required="true" value="<%=@rem_report_detail.vis_lab_detail.lab.date_rehearsal %>" type="date" name="rem_report[rem_report_details_attributes][0][vis_date]" >
+      <% else %>
+      <%= nested_form.date_field :vis_date, class: "form-control text-black",'data-parsley-required'=>"true" %>
+      <% end %>
+      </div>
+    </div>
+
+    <br>
+    <div class="row">
+      <p class="text-black"><b>Análisis de Resultado</b></p>
+      <textarea id="textarea_npsp9" rows="3" cols="80"class="form-control text-black" data-parsley-required="true"  required="required" name="rem_report[rem_report_details_attributes][0][vis_comment]" >
+            <% if @rem_report_detail.vis_comment.nil? or @rem_report_detail.vis_comment == "" %>
+              <%= render partial: "im_management/rem_reports/partials/form_add_details_viscos_default_values" %>
+             <% else %>
+               <%= @rem_report_detail.vis_comment %>
+             <% end %> 
+        
+      </textarea>
+
+    <% end %>
+
+    <br>
+    <button id="button_save" name="button" type="submit" class="btn btn-primary">
+      <i class="fa-solid fa-floppy-disk"></i> Guardar Valores Visocidad
+    </button>        
+    </div>
+
+
+  </div>
+</div>
+           
+
+<script>
+function rm9() {
+ var ta9 = document.getElementById("textarea_npsp9");
+ ta9.value = ta9.value.replace(/^\s*|\s*$/g,"");   
+}
+window.onload=rm9();
+</script>     
+

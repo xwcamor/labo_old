@@ -1,0 +1,30 @@
+<% title  "Valores Constantes" %>
+
+<!-- Modal View -->
+<div class="modal" id="modal-form" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <%= nested_form_for @main_model, :url => url_for(:controller => 'pr_management/templates/patrons', :action => 'update',:id=>@main_model.id) ,:html=>{:class=>"needs-validation",:autocomplete =>"off",'data-parsley-validate'=>"true", method: :put } do |f| %> 
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="staticBackdropLabel">Valores Constantes</h5>
+        <a href="/pr_management/templates/lab_category_details/<%= @main_model.id %>/labs" class="btn-close" type="button" title="Cerrar"></a>
+      </div>
+      <div class="modal-body">
+        <%= render partial: "pr_management/templates/patrons/partials/form_edit", :locals => {:f => f} %> 
+      </div>
+      <div class="modal-footer">
+        <a href="/pr_management/templates/lab_category_details/<%= @main_model.id %>/labs" class="btn btn-secondary"type="button"  title="Cerrar">
+          <i class="fa-solid fa-close"></i> Cerrar
+        </a>                   
+        <%= button_tag(:id=> "button_save", :class => "btn btn-primary") do %>
+          <i class='fa-solid fa-floppy-disk'></i> Guardar Información
+        <% end %>
+      </div>
+    </div>
+    <% end %>
+  </div>
+</div>
+
+<!-- START Popup View-->
+ <%= render partial: "layouts/popup_view" %> 
+<!-- END Popup View-->

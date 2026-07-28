@@ -1,0 +1,505 @@
+<div id="main_logo">
+  <%= render partial: "im_management/rem_reports/partials/report_logo_main", :locals => {:rem_report_detail => @rem_report_detail} %> 
+</div>
+
+<div id="main_info">
+  <%= render partial: "im_management/rem_reports/partials/report_main_info", :locals => {:rem_report_detail => @rem_report_detail} %> 
+</div>
+
+<div id="main_content" style="font-size: 10px;">
+  <div><b style="font-size: 12px;" >RESULTADOS DE ENSAYOS</b></div>
+   
+  <table class="table table-sm border border-dark">
+	<thead>
+	  <tr class="text-center"style="background-color: #E8E8E8">
+	    <td colspan="6" class="border border-dark"><b class="text-center" style="font-size: 14px;">CROMATOGRÁFICO</b></td>	
+	  </tr>
+	  <tr class="text-center border border-dark">
+	    <th class="border border-dark">ITEM</th>
+	    <th class="border border-dark">NORMA</th>
+	    <th class="border border-dark">GAS</th>
+	    <th class="border border-dark">UNIDAD</th>
+	    <th class="border border-dark">VALOR DE ORIENTACIÓN (*)</th>
+	    <th class="border border-dark">RESULTADO</th>
+	  </tr>
+	</thead>		
+	<tbody>
+      <% @word_removed= "(máximo)" %>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center">1</td>
+		<td class="border border-dark text-center">ASTM 3612 - Método C</td>
+		<td class="border border-dark">Hidrogeno (H2) </td>
+		<td class="border border-dark text-center">ppm </td>
+		<td class="border border-dark text-center"><%= rem_report_detail.cro_ori %></td>
+		<td class="border border-dark text-center" style="background-color: #E8E8E8">
+		<% if rem_report_detail.cro_ori == "-" %>	
+		  <% if rem_report_detail.cro_val.to_f < 1 %>
+ 	  	    <b>< 1 </b>
+ 	  	  <% else %>
+ 	  	    <b><%= number_with_precision(rem_report_detail.cro_val, :precision => 1 ) %></b>
+ 	  	  <% end %>		
+		<% else %>
+		  <% @orientation_number_oxi =  (rem_report_detail.cro_ori.strip.delete! @word_removed ).to_f  %>	
+ 	  	  <% if rem_report_detail.cro_val.to_f <= @orientation_number_oxi %>
+ 	  	    <% if rem_report_detail.cro_val.to_f < 1 %>
+ 	  	    <b>< 1 </b>
+ 	  	    <% else %>
+ 	  	    <b><%= number_with_precision(rem_report_detail.cro_val, :precision => 1 )%></b>
+ 	  	    <% end %>
+		  <% else %>
+			<% if rem_report_detail.cro_val.to_f < 1 %>
+ 	  	    <b class="text-danger">< 1 </b>
+ 	  	    <% else %>
+ 	  	    <b class="text-danger"><%= number_with_precision(rem_report_detail.cro_val, :precision => 1 ) %></b>
+ 	  	    <% end %>	
+
+ 		  <% end %>
+ 		<% end %>
+		</td>
+	  </tr>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center">2</td>
+		<td class="border border-dark text-center">ASTM 3612 - Método C</td>
+		<td class="border border-dark">Oxígeno (O2) </td>
+		<td class="border border-dark text-center">ppm </td>
+		<td class="border border-dark text-center"><%= rem_report_detail.cro2_ori %></td>
+		<td class="border border-dark text-center" style="background-color: #E8E8E8">
+ 	  	    <% if rem_report_detail.cro2_val.to_f < 105.4 %>
+ 	  	    <b>< 105.4 </b>
+ 	  	    <% else %>
+ 	  	    <b><%= number_with_precision(rem_report_detail.cro2_val, :precision => 1 ) %></b>
+ 	  	    <% end %>
+
+		</td>
+	  </tr>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center">3</td>
+		<td class="border border-dark text-center">ASTM 3612 - Método C</td>
+		<td class="border border-dark">Nitrógeno (N2) </td>
+		<td class="border border-dark text-center">ppm </td>
+		<td class="border border-dark text-center"><%= rem_report_detail.cro3_ori %></td>
+		<td class="border border-dark text-center" style="background-color: #E8E8E8">
+ 	  	    <% if rem_report_detail.cro3_val.to_f < 396.2 %>
+ 	  	    <b>< 396.2 </b>
+ 	  	    <% else %>
+ 	  	    <b><%= number_with_precision(rem_report_detail.cro3_val, :precision => 1  )%></b>
+ 	  	    <% end %>
+		</td>
+	  </tr>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center">4</td>
+		<td class="border border-dark text-center">ASTM 3612 - Método C</td>
+		<td class="border border-dark">Metano (CH4) </td>
+		<td class="border border-dark text-center">ppm </td>
+		<td class="border border-dark text-center"><%= rem_report_detail.cro4_ori %></td>
+		<td class="border border-dark text-center" style="background-color: #E8E8E8">
+		<% if rem_report_detail.cro4_ori == "-" %>	
+		  <% if rem_report_detail.cro4_val.to_f < 0.3 %>
+ 	  	    <b>< 0.3 </b>
+ 	  	  <% else %>
+ 	  	    <b><%= number_with_precision(rem_report_detail.cro4_val, :precision => 1 ) %></b>
+ 	  	  <% end %>		  
+		<% else %>
+		  <% @orientation_number_met = (rem_report_detail.cro4_ori.strip.delete! @word_removed ).to_f  %>	
+ 	  	  <% if rem_report_detail.cro4_val.to_f <= @orientation_number_met %>
+			<% if rem_report_detail.cro4_val.to_f < 0.3 %>
+ 	  	    <b>< 0.3 </b>
+ 	  	    <% else %>
+ 	  	    <b><%= number_with_precision(rem_report_detail.cro4_val, :precision => 1 ) %></b>
+ 	  	    <% end %>
+		  <% else %>
+			<% if rem_report_detail.cro4_val.to_f < 0.3 %>
+ 	  	    <b class="text-danger">< 0.3 </b>
+ 	  	    <% else %>
+ 	  	    <b class="text-danger"><%= number_with_precision(rem_report_detail.cro4_val, :precision => 1 ) %></b>
+ 	  	    <% end %>		  
+		
+ 		  <% end %>	
+ 		<% end %>	
+        </td>
+	  </tr>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center">5</td>
+		<td class="border border-dark text-center">ASTM 3612 - Método C</td>
+		<td class="border border-dark">Monóxido de Carbono(CO) </td>
+		<td class="border border-dark text-center">ppm </td>
+		<td class="border border-dark text-center"><%= rem_report_detail.cro5_ori %></td>
+		<td class="border border-dark text-center" style="background-color: #E8E8E8">
+		<% if rem_report_detail.cro5_ori == "-" %>	
+		  <% if rem_report_detail.cro5_val.to_f < 0.3 %>
+ 	  	    <b>< 0.3 </b>
+ 	  	  <% else %>
+ 	  	    <b><%= number_with_precision(rem_report_detail.cro5_val, :precision => 1 ) %></b>
+ 	  	  <% end %>		
+		<% else %>
+		  <% @orientation_number_mon = (rem_report_detail.cro5_ori.strip.delete! @word_removed ).to_f  %>	
+ 	  	  <% if rem_report_detail.cro5_val.to_f <= @orientation_number_mon %>
+			<% if rem_report_detail.cro5_val.to_f < 0.3 %>
+ 	  	    <b>< 0.3 </b>
+ 	  	    <% else %>
+ 	  	    <b><%= number_with_precision(rem_report_detail.cro5_val, :precision => 1 ) %></b>
+ 	  	    <% end %>
+		  <% else %>
+			<% if rem_report_detail.cro5_val.to_f < 0.3 %>
+ 	  	    <b class="text-danger">< 0.3 </b>
+ 	  	    <% else %>
+ 	  	    <b class="text-danger"><%= number_with_precision(rem_report_detail.cro5_val, :precision => 1 ) %></b>
+ 	  	    <% end %>		  
+ 
+ 		  <% end %>	
+ 		<% end %>	
+		</td>
+	  </tr>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center">6</td>
+		<td class="border border-dark text-center">ASTM 3612 - Método C</td>
+		<td class="border border-dark">Dióxido de Carbono (CO2) </td>
+		<td class="border border-dark text-center">ppm </td>
+		<td class="border border-dark text-center"><%= rem_report_detail.cro6_ori %></td>
+		<td class="border border-dark text-center" style="background-color: #E8E8E8">
+		<% if rem_report_detail.cro6_ori == "-" %>	
+		  <% if rem_report_detail.cro6_val.to_f < 4.0 %>
+ 	  	    <b>< 4.0 </b>
+ 	  	  <% else %>
+ 	  	    <b><%= number_with_precision(rem_report_detail.cro6_val, :precision => 1 ) %></b>
+ 	  	  <% end %>	
+		<% else %>
+		  <% @orientation_number_dio = (rem_report_detail.cro6_ori.strip.delete! @word_removed ).to_f  %>	
+ 	  	  <% if rem_report_detail.cro6_val.to_f <= @orientation_number_dio %>
+			<% if rem_report_detail.cro6_val.to_f < 4.0 %>
+ 	  	    <b>< 4.0 </b>
+ 	  	    <% else %>
+ 	  	    <b><%= number_with_precision(rem_report_detail.cro6_val, :precision => 1 ) %></b>
+ 	  	    <% end %>
+		  <% else %>
+			<% if rem_report_detail.cro6_val.to_f < 4.0 %>
+ 	  	    <b class="text-danger">< 4.0 </b>
+ 	  	    <% else %>
+ 	  	    <b class="text-danger"><%= number_with_precision(rem_report_detail.cro6_val, :precision => 1 ) %></b>
+ 	  	    <% end %>		  
+ 
+ 		  <% end %>	
+ 		<% end %>	
+		</td>
+	  </tr>	  	
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center">7</td>
+		<td class="border border-dark text-center">ASTM 3612 - Método C</td>
+		<td class="border border-dark">Etileno (C2H4) </td>
+		<td class="border border-dark text-center">ppm </td>
+		<td class="border border-dark text-center"><%= rem_report_detail.cro7_ori %></td>
+		<td class="border border-dark text-center" style="background-color: #E8E8E8">
+		<% if rem_report_detail.cro7_ori == "-" %>	
+		  <% if rem_report_detail.cro7_val.to_f < 0.3 %>
+ 	  	    <b>< 0.3 </b>
+ 	  	  <% else %>
+ 	  	    <b><%= number_with_precision(rem_report_detail.cro7_val, :precision => 1 ) %></b>
+ 	  	  <% end %>		
+		<% else %>
+		  <% @orientation_number_eti = (rem_report_detail.cro7_ori.strip.delete! @word_removed ).to_f  %>	
+ 	  	  <% if rem_report_detail.cro7_val.to_f <= @orientation_number_eti %>
+			<% if rem_report_detail.cro7_val.to_f < 0.3 %>
+ 	  	    <b>< 0.3 </b>
+ 	  	    <% else %>
+ 	  	    <b><%= number_with_precision(rem_report_detail.cro7_val, :precision => 1 ) %></b>
+ 	  	    <% end %>
+		  <% else %>
+			<% if rem_report_detail.cro7_val.to_f < 0.3 %>
+ 	  	    <b class="text-danger">< 0.3 </b>
+ 	  	    <% else %>
+ 	  	    <b class="text-danger"><%= number_with_precision(rem_report_detail.cro7_val, :precision => 1 ) %></b>
+ 	  	    <% end %>		  
+		     
+ 		  <% end %>	
+ 		<% end %>
+		</td>
+	  </tr>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center">8</td>
+		<td class="border border-dark text-center">ASTM 3612 - Método C</td>
+		<td class="border border-dark">Etano (C2H6) </td>
+		<td class="border border-dark text-center">ppm </td>
+		<td class="border border-dark text-center"><%= rem_report_detail.cro8_ori %></td>
+		<td class="border border-dark text-center" style="background-color: #E8E8E8">
+		<% if rem_report_detail.cro8_ori == "-" %>	
+		  <% if rem_report_detail.cro8_val.to_f < 0.3 %>
+ 	  	    <b>< 0.3 </b>
+ 	  	  <% else %>
+ 	  	    <b><%= number_with_precision(rem_report_detail.cro8_val, :precision => 1 ) %></b>
+ 	  	  <% end %>		
+		<% else %>
+		  <% @orientation_number_eta = (rem_report_detail.cro8_ori.strip.delete! @word_removed ).to_f  %>	
+ 	  	  <% if rem_report_detail.cro8_val.to_f <= @orientation_number_eta %>
+			<% if rem_report_detail.cro8_val.to_f < 0.3 %>
+ 	  	    <b>< 0.3 </b>
+ 	  	    <% else %>
+ 	  	    <b><%= number_with_precision(rem_report_detail.cro8_val, :precision => 1 ) %></b>
+ 	  	    <% end %>
+		  <% else %>
+			<% if rem_report_detail.cro8_val.to_f < 0.3 %>
+ 	  	    <b class="text-danger">< 0.3 </b>
+ 	  	    <% else %>
+ 	  	    <b class="text-danger"><%= number_with_precision(rem_report_detail.cro8_val, :precision => 1 ) %></b>
+ 	  	    <% end %>		  
+		 
+ 		  <% end %>	
+ 		<% end %>
+		</td>
+	  </tr>
+  	  <tr class="border border-dark">
+	    <td class="border border-dark text-center">9</td>
+		<td class="border border-dark text-center">ASTM 3612 - Método C</td>
+		<td class="border border-dark">Acetileno (C2H2) </td>
+		<td class="border border-dark text-center">ppm </td>
+		<td class="border border-dark text-center"><%= rem_report_detail.cro9_ori %></td>
+		<td class="border border-dark text-center" style="background-color: #E8E8E8">
+		<% if rem_report_detail.cro9_ori == "-" %>	
+		  <% if rem_report_detail.cro9_val.to_f < 0.4 %>
+ 	  	    <b>< 0.4 </b>
+ 	  	  <% else %>
+ 	  	    <b><%= number_with_precision(rem_report_detail.cro9_val, :precision => 1 ) %></b>
+ 	  	  <% end %>	
+		<% else %>
+		  <% @orientation_number_ace = (rem_report_detail.cro9_ori.strip.delete! @word_removed ).to_f  %>	
+ 	  	  <% if rem_report_detail.cro9_val.to_f <= @orientation_number_ace %>
+			<% if rem_report_detail.cro9_val.to_f < 0.4 %>
+ 	  	    <b>< 0.4 </b>
+ 	  	    <% else %>
+ 	  	    <b><%= number_with_precision(rem_report_detail.cro9_val, :precision => 1 ) %></b>
+ 	  	    <% end %>
+		  <% else %>
+			<% if rem_report_detail.cro9_val.to_f < 0.4 %>
+ 	  	    <b class="text-danger">< 0.4 </b>
+ 	  	    <% else %>
+ 	  	    <b class="text-danger"><%= number_with_precision(rem_report_detail.cro9_val, :precision => 1 ) %></b>
+ 	  	    <% end %>		  
+		   
+ 		  <% end %>	
+ 		<% end %>
+ 		</td>
+	  </tr>
+  	  <tr class="border border-dark" style="display: none">
+	    <td class="border border-dark text-center">10</td>
+		<td class="border border-dark text-center">ASTM 3612 - Método C</td>
+		<td class="border border-dark">Tot. Gases Combustibles </td>
+		<td class="border border-dark text-center">ppm </td>
+		<td class="border border-dark text-center"> </td>
+		<td class="border border-dark text-center" style="background-color: #E8E8E8"><b><%= rem_report_detail.cro10_val %></b></td>
+	  </tr>
+  	  <tr class="border border-dark" style="display: none">
+	    <td class="border border-dark text-center">11</td>
+		<td class="border border-dark text-center">ASTM 3612 - Método C</td>
+		<td class="border border-dark">Total de Gases </td>
+		<td class="border border-dark text-center">ppm </td>
+		<td class="border border-dark text-center"> </td>
+		<td class="border border-dark text-center" style="background-color: #E8E8E8"><b><%= rem_report_detail.cro11_val %></b></td>
+	  </tr>
+	</tbody>	
+  </table>
+
+  <small>
+	<i>Esta prueba está acreditada bajo la acreditación del laboratorio ISO/IEC 17025 emitida por la Junta Nacional de Acreditación ANSI-ASQ. Consulte el certificado y el alcance de la acreditación AT-2596.<br>
+	This test is accredited under the laboratory’s ISO/IEC 17025 accreditation issued by the ANSI-ASQ National Accreditation Board. Refer to certificate and scope of accreditation AT-2596.</i></small>
+
+<div style="display: none">
+h2:     <%= @h2_val = rem_report_detail.cro_val.to_f  %><br>
+o2:     <%= @o2_val = rem_report_detail.cro2_val.to_f %><br>
+n2:     <%= @n2_val = rem_report_detail.cro3_val.to_f %><br>
+ch4:   <%= @ch4_val = rem_report_detail.cro4_val.to_f %><br>
+co:     <%= @co_val = rem_report_detail.cro5_val.to_f %><br>
+co2:   <%= @co2_val = rem_report_detail.cro6_val.to_f %><br>
+c2h4: <%= @c2h4_val = rem_report_detail.cro7_val.to_f %><br>
+c2h6: <%= @c2h6_val = rem_report_detail.cro8_val.to_f %><br>
+c2h2: <%= @c2h2_val = rem_report_detail.cro9_val.to_f %><br>
+TGC: <%= @tgc_val = @co_val + @h2_val + @ch4_val + @c2h6_val + @c2h4_val + @c2h2_val %><br>
+S(C1-C2): <%= @sc1c2_val = @ch4_val + @c2h6_val + @c2h4_val + @c2h2_val %>
+</div>
+  <br><br> 
+  <b>RELACIONES</b>
+  <table class="table table-sm border border-dark">
+    <tr>
+      <td class="border border-dark">
+      	<div class="row">
+      	  <div class="col-2"></div>
+      	  <div class="col-3">TG:</div>
+      	  <div class="col-3"><% @relacionest0 = rem_report_detail.cro11_val.to_f %><% if @relacionest0.nan? %>0.0<% else %><%= number_with_precision( @relacionest0, :precision => 2 )  %><% end %></div>
+      	  <div class="col-4" style="display: none">Lím < 601</div>
+      	</div>      	
+      	<div class="row">
+      	  <div class="col-2"></div>
+      	  <div class="col-3">TGC:</div>
+      	  <div class="col-3"><% @relacionest1 = rem_report_detail.cro10_val.to_f %><% if @relacionest1.nan? %>0.0<% else %><%= number_with_precision( @relacionest1, :precision => 2 )  %><% end %></div>
+      	  <div class="col-4" style="display: none">Lím < 601</div>
+      	</div>
+      	<div class="row">
+      	  <div class="col-2"></div>
+      	  <div class="col-3">TGC-CO:</div>
+      	  <div class="col-3"><% @relacionest2 = @tgc_val - @co_val %><% if @relacionest2.nan? %>0.0<% else %><%= number_with_precision( @relacionest2, :precision => 2 )  %><% end %></div>
+      	  <div class="col-4" style="display: none">Lím < 201</div>
+      	</div>  
+      	<div class="row" style="display: none">
+      	  <div class="col-2"></div>	
+      	  <div class="col-3">S(C1-C2):</div>
+      	  <div class="col-3"><% @relacionest3 = @sc1c2_val %><% if @relacionest3.nan? %>0.0<% else %><%= number_with_precision( @relacionest3, :precision => 2 )  %><% end %></div>
+      	  <div class="col-4" style="display: none">Lím < 151</div>
+      	</div>
+      	 
+      </td>
+      <td class="border border-dark">
+      	<div class="row">
+      	  <div class="col-2"></div>
+      	  <div class="col-3">TGC(%):</div> 
+      	  <div class="col-5"><% @relacionest5 = (@relacionest1/@relacionest0)*100 %><% if @relacionest5.nan? %>0.0<% else %><%= number_with_precision( @relacionest5, :precision => 2 )  %><% end %></div>
+      	</div>    
+      	   	
+      </td>
+       
+    </tr>	  	
+    <tr>
+      <td class="border border-dark">
+      	<div class="row">
+      	  <div class="col-2"></div>
+      	  <div class="col-3">CH4/H2:</div>
+      	  <div class="col-5"><% @relaciones1 = @ch4_val/@h2_val %><% if @relaciones1.nan? %>0.0<% else %><%= number_with_precision( @relaciones1, :precision => 2 )  %><% end %></div>
+      	</div>
+      	<div class="row">
+      	  <div class="col-2"></div>
+      	  <div class="col-3">C2H2/H2:</div>
+      	  <div class="col-5"><% @relaciones1a = @c2h2_val/@h2_val %><% if @relaciones1a.nan? %>0.0<% else %><%= number_with_precision( @relaciones1a, :precision => 2 )  %><% end %></div>
+      	</div>      	
+      	<div class="row" style="display: none">
+      	  <div class="col-2"></div>
+      	  <div class="col-3">C2H2/CH4:</div>
+      	  <div class="col-5"><% @relaciones2 = @c2h2_val/@ch4_val %><% if @relaciones2.nan? %>0.0<% else %><%= number_with_precision( @relaciones2, :precision => 2 )  %><% end %></div>
+      	</div>  
+      	<div class="row">
+      	  <div class="col-2"></div>	
+      	  <div class="col-3">C2H2/C2H4:</div>
+      	  <div class="col-5"><% @relaciones3 = @c2h2_val/@c2h4_val %><% if @relaciones3.nan? %>0.0<% else %><%= number_with_precision( @relaciones3, :precision => 2 )  %><% end %></div>
+      	</div>
+      	<div class="row">
+      	  <div class="col-2"></div>	
+      	  <div class="col-3">C2H2/C2H6:</div>
+      	  <div class="col-5"><% @relaciones4 = @c2h2_val/@c2h6_val %><% if @relaciones4.nan? %>0.0<% else %><%= number_with_precision( @relaciones4, :precision => 2 )  %><% end %></div>
+      	</div>
+      	<div class="row" style="display: none">
+      	  <div class="col-2"></div>
+      	  <div class="col-3">C2H4/CH4:</div>
+      	  <div class="col-5"><% @relaciones5 = @c2h4_val/@ch4_val %><% if @relaciones5.nan? %>0.0<% else %><%= number_with_precision( @relaciones5, :precision => 2 )  %><% end %></div>
+      	</div>
+      	<div class="row" style="display: none">
+      	  <div class="col-2"></div>	
+      	  <div class="col-3">C2H6/CH4:</div>
+      	  <div class="col-5"><% @relaciones6 = @c2h6_val/@ch4_val %><% if @relaciones6.nan? %>0.0<% else %><%= number_with_precision( @relaciones6, :precision => 2 )  %><% end %></div>
+      	</div>   
+      	<div class="row">
+      	  <div class="col-2"></div>
+      	  <div class="col-3">C2H4/C2H6:</div>
+      	  <div class="col-5"><% @relaciones7 = @c2h4_val/@c2h6_val %><% if @relaciones7.nan? %>0.0<% else %><%= number_with_precision( @relaciones7, :precision => 2 )  %><% end %></div>
+      	</div>
+      	 
+      	<div class="row">
+      	  <div class="col-2"></div>
+      	  <div class="col-3">CO2/CO:</div>
+      	  <div class="col-5"><% @relaciones10 = @co2_val/@co_val %><% if @relaciones10.nan? %>0.0<% else %><%= number_with_precision( @relaciones10, :precision => 2 )  %><% end %></div>
+      	</div>    
+      	<div class="row" style="display: none">
+      	  <div class="col-2"></div>
+      	  <div class="col-3">N2/O2:</div>
+      	  <div class="col-5"><% @relaciones11 = @n2_val/@o2_val %><% if @relaciones11.nan? %>0.0<% else %><%= number_with_precision( @relaciones11, :precision => 2 )  %><% end %></div>
+      	</div>   
+      	<div class="row">
+      	  <div class="col-2"></div>
+      	  <div class="col-3">O2/N2:</div>
+      	  <div class="col-5"><% @relaciones11a = @o2_val/@n2_val %><% if @relaciones11a.nan? %>0.0<% else %><%= number_with_precision( @relaciones11a, :precision => 2 )  %><% end %></div>
+      	</div>         	    	   	      	
+      </td>
+     
+      <td class="border border-dark">
+      	<div class="row">
+      	  <div class="col-2"></div>
+      	  <div class="col-3">%H2:</div> 
+      	  <div class="col-5"><% @relaciones12 = ( @h2_val/(@sc1c2_val + @h2_val ) )*100 %><% if @relaciones12.nan? %>0.0<% else %><%= number_with_precision( @relaciones12, :precision => 2 )  %><% end %></div>
+      	</div>
+      	<div class="row">
+      	  <div class="col-2"></div>
+      	  <div class="col-3">%CH4:</div> 
+      	  <div class="col-5"><% @relaciones13 = ( @ch4_val/(@sc1c2_val + @h2_val ) )*100 %><% if @relaciones13.nan? %>0.0<% else %><%= number_with_precision( @relaciones13, :precision => 2 )  %><% end %></div>
+      	</div>    
+      	<div class="row">
+      	  <div class="col-2"></div>
+      	  <div class="col-3">%C2H6:</div> 
+      	  <div class="col-5"><% @relaciones14 = ( @c2h6_val/(@sc1c2_val + @h2_val ) )*100 %><% if @relaciones14.nan? %>0.0<% else %><%= number_with_precision( @relaciones14, :precision => 2 )  %><% end %></div>
+      	</div>  
+      	<div class="row">
+      	  <div class="col-2"></div>
+      	  <div class="col-3">%C2H4:</div> 
+      	  <div class="col-5"><% @relaciones15 = ( @c2h4_val/(@sc1c2_val + @h2_val ) )*100 %><% if @relaciones15.nan? %>0.0<% else %><%= number_with_precision( @relaciones15, :precision => 2 )  %><% end %></div>
+      	</div>     
+      	<div class="row">
+      	  <div class="col-2"></div>
+      	  <div class="col-3">%C2H2:</div> 
+      	  <div class="col-5"><% @relaciones16 = ( @c2h2_val/(@sc1c2_val + @h2_val ) )*100 %><% if @relaciones16.nan? %>0.0<% else %><%= number_with_precision( @relaciones16, :precision => 2 )  %><% end %></div>
+      	</div>        	   	       	  	
+      </td>
+    </tr>	
+    <tr>
+      <td class="border border-dark" colspan="3">
+      	<div class="row">
+      	  <div class="col-1"><b>TGC</b><br><b>TGC-CO</b></div>
+      	  <div class="col-3">= CO+H2+CH4+C2H6+C2H4+C2H2<br>= H2+CH4+C2H6+C2H4+C2H2</div>
+      	  <div class="col-1"><b>%GAS</b><br><b>TGC(%)</b></div>
+      	  <div class="col-3">= GAS/(TGC-CO)x100<br>= TGC/TG x100</div>  
+      	  <div class="col-1"><b>TG</b><br><b>TGC</b></div>  
+      	  <div class="col-3">= Total de Gases<br>= Total de Gases Combustibles</div>    	  
+      	</div>
+      </td>
+    </tr>	
+  </table>
+   
+  <div class="row pt-1">
+  	<div class="col-5">
+	  <table class="table-sm border border-dark" style="width:400px">
+	    <tbody>
+		  <tr class="border border-dark">	
+		    <td class="border border-dark"><b>(*) Norma de referencia</b> </td>
+			<td class="border border-dark"><%= rem_report_detail.cro_norm.name rescue "-" %></td>
+		  </tr>
+		  <tr class="border border-dark">	
+		  	<td class="border border-dark"><b>Fecha de Análisis</b></td>	
+			<td class="border border-dark"><%= rem_report_detail.str_cro_date rescue "-" %></td>
+		  </tr>
+		  <tr class="border border-dark">	
+		    <td class="border border-dark"><b>Presión Atmosférica Lab</b> </td>
+			<td class="border border-dark"><%= rem_report_detail.cro_lab_pre rescue "-" %> hPa</td>
+		  </tr>   
+		  <tr class="border border-dark">	
+			<td class="border border-dark"><b>Temperatura Lab</b> </td>	
+			<td class="border border-dark"><%= rem_report_detail.cro_lab_tem rescue "-" %> °C</td>
+		  </tr>      
+		  <tr class="border border-dark">	
+		    <td class="border border-dark"><b>Humedad Relativa Lab</b> </td>
+			<td class="border border-dark"><%= rem_report_detail.cro_lab_hum rescue "-" %> %HR</td>
+		  </tr>               
+		</tbody>	
+	  </table>
+  	</div>
+  	<div class="col-7">
+	  <div class="row">
+	    <div class="col-1"></div>
+	    <div class="col-3 text-right"><br><br><br> Reportado por:
+	    </div>
+	    <div class="col-6 text-center">
+
+	      <img src="<%= root_url + @main_model.rem_signature.signature_url rescue "-" %>" width="150" height="40">
+	      <hr class="border-dark">
+	 
+	       <%= @main_model.rem_signature.name rescue "" %><br>
+	       <%= @main_model.rem_signature.description rescue "" %>
+	    </div>
+	    <div class="col-2"></div>                 
+	  </div>
+  	</div>
+  </div>
+
+</div>

@@ -1,0 +1,187 @@
+<!-- Begin Alert -->
+<%= flash_messages %>
+<!-- End Alert -->
+<!-- Begin Form -->
+<%= form_for [ :im_management, @main_model],:html=>{:class=>"mt-4 needs-validation",'data-parsley-validate'=>"true",:autocomplete=>"off"} do |f| %> 
+<!-- begin Body -->
+<div class="row">
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Cliente</label>
+      <div class="col-md-9 col-sm-8">
+        <%= text_field_tag "campo",@campo, :value => @main_model.customer.name ,  class: 'form-control text-black',:readonly=> true  %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>  
+  </div>
+
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Nº Serie</label>
+      <div class="col-md-9 col-sm-8">
+        <%= f.text_field :num_serie,  class: 'form-control text-black','data-parsley-required'=>"true" , placeholder: "Requerido.",:readonly=> true  %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>     
+  </div>
+
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Locación</label>
+      <div class="col-md-9 col-sm-8">
+        <%= f.text_field :location,  class: 'form-control text-black','data-parsley-required'=>"true" , placeholder: "Requerido.",:readonly=> true  %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>  
+  </div>  
+
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Fabricante</label>
+      <div class="col-md-9 col-sm-8">
+        <%= text_field_tag "campo",@campo, :value => @main_model.mark.name ,  class: 'form-control text-black',:readonly=> true  %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>       
+  </div>  
+</div>
+
+<br>
+<div class="row">
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Tensión (Kv)</label>
+      <div class="col-md-9 col-sm-8">
+        <%= f.text_field :num_ten,  class: 'form-control text-black','data-parsley-required'=>"true" , placeholder: "Requerido.",:readonly=> true  %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>   
+  </div>
+     
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Potencia (MVA)</label>
+      <div class="col-md-9 col-sm-8">
+        <%= f.text_field :num_pot,  class: 'form-control text-black','data-parsley-required'=>"true" , placeholder: "Requerido.",:readonly=> true  %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>       
+  </div>  
+
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Tipo de Equipo</label>
+      <div class="col-md-9 col-sm-8">
+        <%= text_field_tag "campo",@campo, :value => @main_model.transformer_type.name ,  class: 'form-control text-black',:readonly=> true  %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>   
+  </div>
+     
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Tipo de Aceite</label>
+      <div class="col-md-9 col-sm-8">
+        <%= text_field_tag "campo",@campo, :value => @main_model.oil_type.name ,  class: 'form-control text-black',:readonly=> true  %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>       
+  </div>  
+</div>
+
+<br>
+<div class="row">
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Marca de Aceite</label>
+      <div class="col-md-9 col-sm-8">
+        <%= text_field_tag "campo",@campo, :value => @main_model.transformer_oil_mark.name ,  class: 'form-control text-black',:readonly=> true  %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>   
+  </div>  
+
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Año de Fabricación</label>
+      <div class="col-md-9 col-sm-8">
+        <%= f.text_field :age,  class: 'form-control text-black','data-parsley-required'=>"true",'data-parsley-type'=>"number" , placeholder: "Requerido.",:readonly=> true %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>       
+  </div>
+
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Conmutador</label>
+      <div class="col-md-9 col-sm-8">
+        <%= text_field_tag "campo",@campo, :value => @main_model.conmutation_type.name ,  class: 'form-control text-black',:readonly=> true  %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>   
+  </div>
+     
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Sistema de Expansión</label>
+      <div class="col-md-9 col-sm-8">
+        <%= text_field_tag "campo",@campo, :value => @main_model.transformer_preservation.name ,  class: 'form-control text-black',:readonly=> true  %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>       
+  </div>  
+</div>
+
+<br>
+<div class="row">
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Cantidad de Aceite</label>
+      <div class="col-md-9 col-sm-8">
+        <div class="row">
+          <div class="col-7">
+            <%= f.text_field :oil_qty,  class: 'form-control text-black','data-parsley-required'=>"true",'data-parsley-type'=>"number" , placeholder: "Requerido.",:readonly=> true %>
+          </div>
+          <div class="col-5">
+            <%= text_field_tag "campo",@campo, :value => @main_model.transformer_oil_unit.name ,  class: 'form-control text-black',:readonly=> true  %>
+        
+          </div>
+        </div>
+        <div class="invalid-feedback">Requerido</div>
+        
+      </div>
+    </div>   
+  </div>
+<!--      
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Punto de Muestreo</label>
+      <div class="col-md-9 col-sm-8">
+        <%#= text_field_tag "campo",@campo, :value => @main_model.transformer_point.name ,  class: 'form-control text-black',:readonly=> true  %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>       
+  </div> -->
+
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Código del Cliente / TAG</label>
+      <div class="col-md-9 col-sm-8">
+        <%= f.text_field :num_tag,  class: 'form-control text-black','data-parsley-required'=>"true", placeholder: "Requerido.",:readonly=> true  %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>       
+  </div>     
+ 
+</div>
+ 
+<!-- End Body -->
+<!-- Begin Footer -->
+<div class="modal-footer">
+  <a href="/im_management/transformers" class="btn btn-secondary"type="button" >
+    <i class="fa-solid fa-close"></i> Cerrar
+  </a>
+</div>
+<!-- End Footer -->
+<% end %>
+<!-- End form -->

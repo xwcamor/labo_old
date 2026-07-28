@@ -1,0 +1,105 @@
+<!-- Begin Alert -->
+<%= flash_messages %>
+<!-- End Alert -->
+<!-- Begin Table -->
+<table id="data-table-buttons-filter" class="table  table-hover table-bordered border border-dark  ">
+  <thead>
+    <tr class="text-center">
+      <th>F.Préstamo</th> 
+      <th>Detalles del Préstamo</th>  
+      <th>Descripción del Préstamo</th>      
+      <th>Historial de Devolución</th>  
+      <th>Pendientes de Devolución</th> 
+      <th>Estado</th>      
+      <th>Información de Devolución</th>   
+      <th data-orderable="false" class="sorting_disabled">Acciones</th>             
+    </tr>
+
+    <tr  class="text-center filter_row">
+      <th>Buscar</th>
+      <th>Buscar</th>   
+      <th>Buscar</th>      
+      <th>Buscar</th>    
+      <th>Buscar</th>  
+      <th>Buscar</th> 
+      <td></td>
+      <td></td>
+    </tr>      
+  </thead>
+  <tbody>
+  <% @list_array.each do |array| %>
+    <tr class="text-black text-center" valign="middle">
+      <td data-sort='<%= array.date_loan %>'>  <%= array.str_date_loan %></td>
+
+      <td>
+        <% array.stock_detail_moves.where("deleted=0").each do |stock_detail_move|%>
+          <%= stock_detail_move.stock.name %>: <%= stock_detail_move.qty %> <br>
+        <% end%>
+      </td>
+      <td><%= array.description %></td>  
+
+      <td>
+        <% array.stock_detail_moves.each do |stock_detail_move| %>
+          <% if stock_detail_move.stock_detail_returns.size > 0%>
+            <b><%= stock_detail_move.stock.name %></b>:<br>
+            <div class="row">
+              <div class="col-6 bg-light text-black">Fecha: </div>
+              <div class="col-6 bg-light text-black">Cantidad: </div>
+            </div>          
+
+            <% stock_detail_move.stock_detail_returns.each do |stock_detail_return|%>
+            <div class="row">
+              <div class="col-6"><%= stock_detail_return.str_date_return %></div>
+              <div class="col-6"><%= stock_detail_return.qty_return %></div>            
+            </div>
+            <% end %>
+          <% else %>
+           No hay Devoluciones<br>
+          <% end %>
+        <% end %>          
+      </td>  
+
+      <td>
+
+        <% array.stock_detail_moves.each.with_index do |stock_detail_move,index| %>
+          
+               
+               <%= stock_detail_move.stock.name %>:    
+              <% @pendiente_parcial = StockDetailReturn.where("deleted=0 AND stock_detail_move_id = ?",stock_detail_move.id).sum(:qty_return) %>
+              
+              <% @pendiente_total = stock_detail_move.qty.to_i - @pendiente_parcial.to_i %>
+              
+            
+               <%= @pendiente_total %><br>
+             
+        <% end %>
+        
+      </td>  
+
+      <td>
+        <% @total_loan = array.count_stock_detail_moves  %>
+        <% @total_return =  array.count_stock_detail_returns %>
+        <% @pending = @total_loan - @total_return  %>
+        <% if @pending.to_i > 0 %>
+          <span class="badge bg-danger">Falta Devolver</span>
+        <% else %>
+          <span class="badge bg-success">Devolución Completa</span>
+        <% end %>
+      </td>
+
+      <td> <a href="/stock_management/stock_details/<%= array.id %>/historical" class="btn btn-xs bg-primary text-white" type="button" title="Ver" ><i class='fa fa-eye text-white'></i> Historial   </a></td>
+
+      <td data-orderable="false" class="sorting_disabled">
+        <div class="btn-group"> 
+         <a href="/stock_management/stock_details/<%= array.id %>" class="btn btn-xs bg-success text-white" type="button" title="Ver" ><i class='fa fa-eye text-white'></i>    </a> 
+           
+          <a href="/stock_management/stock_details/<%= array.id %>/edit" class="btn btn-xs bg-warning text-white" type="button" title="Editar" ><i class='fa fa-pencil text-white'></i>    </a>
+            
+          <a href="/stock_management/stock_details/<%= array.id %>/delete" class="btn btn-xs bg-danger text-white" type="button" title="Eliminar" ><i class='fa fa-trash text-white'></i>    </a>
+         
+        </div>        
+      </td>        
+    </tr>
+  <% end %>                  
+  </tbody>
+</table>

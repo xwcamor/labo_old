@@ -1,0 +1,15 @@
+<% @main_url = "/conditions_management/pcbs/" + @main_model.id.to_s %>
+
+<%= form_for @main_model, :url => @main_url ,:html=>{:class=>"needs-validation",:autocomplete =>"off",'data-parsley-validate'=>"true"}, method: :patch do |f| %> 
+   
+  <% if params[:pcb_display].to_i == 1 %>
+  <%= render partial: "conditions_management/pcbs/partials/pcb_conditions" %> 
+  <% end %>
+ 
+<% end %> 
+
+
+<script>
+  $('.radiogroup').on('change', function() { $('#save_value').val( this.value ); });
+  $('input[type=radio]').on('change', function() { $(this).closest("form").submit(); });
+</script>

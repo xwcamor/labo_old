@@ -1,0 +1,54 @@
+<%= search_form_for @query, url: "/pr_management/templates/lab_category_details/#{@search_lab_category_detail_id}/labs/search",:html=>{:class=>"needs-validation2",:autocomplete =>"off",'data-parsley-validate'=>"true" ,:autocomplete=>"off", method: 'post', remote: false }  do |f|%> 
+<div class="row text-black">
+  <div class="col-xl-3 pt-2">
+    <b data-bs-toggle="popover" title="Filtrar Resultados Por:" data-bs-content="Nº de Muestra" data-bs-trigger="hover focus" data-bs-placement="top">Nº de Muestra</b>
+    <%= select_tag "search_num_test" , "<option value=\"Todos\">Todos</option>".html_safe+options_for_select(@num_tests.map{ |e| [e.num_test ,e.num_test] },params[:search_num_test].to_s ), class: "form-control default-select2 text-black", :style=>"width: 100%",:required=> true %> 
+  </div>
+
+  <div class="col-xl-3 pt-2">
+    <b data-bs-toggle="popover" title="Filtrar Resultados Por:" data-bs-content="Nº Órden de Servicio" data-bs-trigger="hover focus" data-bs-placement="top"> </b> 
+    <b data-bs-toggle="popover" title="Filtrar Resultados Por:" data-bs-content="Estado del Registro" data-bs-trigger="hover focus" data-bs-placement="top">Estado</b>
+      <%= select_tag "search_state", options_for_select([["Todos", 2],["Desbloqueado", 0],["Bloqueado",1] ],params[:search_state] ), class: "form-select default-selecta2 text-black", :style=>"width: 100%",:required=> true %>
+  </div>
+
+  <div class="col-xl-3 pt-2">
+    <b data-bs-toggle="popover" title="Filtrar Resultados Por:" data-bs-content="F.Muestra Desde" data-bs-trigger="hover focus" data-bs-placement="top">F.Muestra Desde</b> 
+    <%= date_field_tag "search_date_ini" ,@search_date_ini   , class: "form-control text-black"  %> 
+  </div>
+
+  <div class="col-xl-3 pt-2">
+    <b data-bs-toggle="popover" title="Filtrar Resultados Por:" data-bs-content="F.Muestra Hasta" data-bs-trigger="hover focus" data-bs-placement="top">F.Muestra Hasta</b> 
+    <%= date_field_tag "search_date_end" ,@search_date_end   , class: "form-control text-black"  %> 
+  </div>
+</div>
+
+<div id="display_panel_f" class="collapse
+<% if @search_user_id.to_i > 0  %>
+show
+<% end %>
+">
+  
+   
+  <div class="row text-black">
+    
+
+    <div class="col-xl-3 pt-2">
+      <b data-bs-toggle="popover" title="Filtrar Resultados Por:" data-bs-content="Prioridad del Registro" data-bs-trigger="hover focus" data-bs-placement="top">Creado Por</b> 
+      <%= select_tag "search_user_id" , "<option value=\"Todos\">Todos</option>".html_safe+options_for_select(@users.map{ |e| [e.name ,e.id] },params[:search_user_id].to_s ), class: "form-control default-select2 text-black", :style=>"width: 100%",:required=> true %> 
+    </div>
+
+    
+  </div>
+</div>
+
+<div class="d-flex justify-content-center pt-2 gap-2">
+  <button type="submit" class="btn bg-primary text-white text-center" data-bs-toggle="popover" title="Realizar Búsqueda" data-bs-content="Realiza la Búsqueda de datos usando los filtros seleccionados" data-bs-trigger="hover focus" data-bs-placement="top">
+    <i class='fa fa-search'></i> Realizar Búsqueda
+  </button>   
+
+  <a href="/pr_management/templates/lab_category_details/<%= @search_lab_category_detail_id  %>/labs" class="btn bg-gray-900 text-white text-center" data-bs-toggle="popover" title="Borrar Filtros" data-bs-content="Borra los filtros seleccionados" data-bs-trigger="hover focus" data-bs-placement="top">
+    <i class='fa fa-broom'></i> 
+  </a>              
+</div>
+<% end %>
+

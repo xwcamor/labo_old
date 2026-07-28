@@ -1,0 +1,61 @@
+<% title "Datos de Ingreso de Muestra" %>
+
+<div class="content__wrap">
+  <!-- Begin Card -->
+  <div class="card border border-dark">
+    <div class="card-header toolbar bg-primary ">
+      <div class="toolbar-start">
+        <h5 class="m-0 text-white"><i class='fa fa-database'></i> Datos del Registro</h5>
+      </div>
+      <div class="toolbar-end">
+        <% if @user_permission.include?(47) %>
+        <a href="/im_management/rems/<%= @main_model.id %>/partial_report.xls" class="btn   bg-light text-black" type="button" data-bs-toggle="popover" title="Descargar todos los datos:" data-bs-content="Descargar Toda la información en Excel, datos principales, datos adicionales, correlativos y reportes creados" data-bs-trigger="hover focus" data-bs-placement="bottom"><i class="fa fa-download"></i> Descargar Todo</a>
+        <% end %>
+
+        <button type="button" class="btn btn-light" data-bs-toggle="collapse" data-bs-target="#display_panel_1" title="Mostrar Más Filtros de Búsqueda"><i class='fa fa-star'></i> Más Información</button>
+      </div>
+    </div>    
+    <div class="card-body">
+      <%= render partial: "im_management/rems/partials/form_show_main_info" %>
+      <div id="display_panel_1" class="collapse">
+      <%= render partial: "im_management/rems/partials/form_show_secondary_info" %>
+      </div>
+    </div>
+  </div>
+  <!-- End Card -->  
+  <br>
+  <!-- Begin Card -->
+  <div class="card border border-dark">
+    <div class="card-header toolbar bg-primary ">
+      <div class="toolbar-start">
+        <ul class="nav nav-tabs gap-2 " >
+          <li class="nav-item" >
+            <% @link1 = active_link_to_class(im_management_rem_path(@main_model.id), :active => :exclusive) %> 
+            <% @link2 = active_link_to_class(im_management_rem_show_reports_path(@main_model.id), :active => :exclusive) %> 
+            
+            <a <%# if @link2.present? %>href="/im_management/rems/<%= @main_model.id %>"<%#end %> class="nav-link  <%= active_link_to_class(im_management_rem_path(@main_model.id), :active => :exclusive) %>" data-bs-toggle="popover" title="Muestras Creadas:" data-bs-content="Muestra el listado de las muestras creadas" data-bs-trigger="hover focus" data-bs-placement="bottom"  ><i class="fa-solid fa-list fs-5 me-2"></i> Muestras</a>
+          </li>
+          <li class="nav-item" >
+            <a <%# if @link1.present? %>href="/im_management/rems/<%= @main_model.id %>/show_reports"<%# end %> class="nav-link <%= active_link_to_class(im_management_rem_show_reports_path(@main_model.id), :active => :exclusive) %>"  data-bs-toggle="popover" title="Reportes Generados:" data-bs-content="Muestra el listado de las reportes creados y enviados al cliente." data-bs-trigger="hover focus" data-bs-placement="bottom"><i class="fa-solid fa-file fs-5 me-2"></i> Reportes</a>
+          </li>
+        </ul>
+
+        
+      </div>
+      <div class="toolbar-end">
+        <%#= render partial: "im_management/rems/partials/search_results_options" %>
+      </div>
+    </div>    
+    <div class="card-body">
+      <h4> <i class='fa fa-table'></i> Listado de Nº de Reportes ( Total:  <b class="counter-count2"><%= @list_rem_reports.size %></b> registros )</h4>      
+      <div class="table-responsive">
+        <%= render partial: "im_management/rems/partials/form_show_list_tests_admin" %>
+      </div>
+    </div>
+  </div>
+  <!-- End Card -->  
+</div>   
+
+<!-- START script-->
+<%= render :partial =>"layouts/table_manage_buttons" %>
+<!-- END script-->

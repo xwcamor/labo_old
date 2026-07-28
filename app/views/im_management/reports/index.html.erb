@@ -1,0 +1,61 @@
+<% title "Listado  de Reportes" %>
+
+<div class="content__wrap">
+  <div class="row">
+    <div class="col-xl-8">
+      <div class="card mb-4">
+        <div class="card-body text-black">
+          <h5 class="card-title"> Filtros de Búsqueda</h5>
+
+          <%= search_form_for @query, url: search_im_management_reports_path, html: { method: 'post',id: "form_id"}  do |f|%>         
+           <p>
+             <label class="tas">Fecha de Recepción desde:</label> 
+             <%= date_field_tag "search_date_ini", @search_date_ini , class: "form-control-sm" %>
+
+             
+             <label class="tas">Fecha de Recepción hasta:</label>
+             <%= date_field_tag "search_date_end",@search_date_end, :class => "form-control-sm" %>
+           </p> 
+
+           <p>
+            <a class="btn btn-lg btn-light" href="/im_management/reports" title="Limpiar"><i class="fa fa-broom"></i> Limpiar Filtros</a>
+
+            <button type="submit" class="btn btn-lg bg-primary text-white" title="Buscar">
+               <i class='fa fa-search'></i> Realizar Búsqueda
+            </button>
+            
+            <%= link_to "<i class='fa fa-file-excel'></i> Exportar Excel".html_safe,{:action=>"index", :format=>"xls",  search_date_ini:  @search_date_ini , search_date_end:  @search_date_end ,:page => params[:page] } ,{class: "btn btn-lg bg-dark text-white", title: "Exportar"}  %>
+
+           </p> 
+          <% end %>
+
+        </div>
+      </div>
+    </div>
+ 
+    <div class="col-xl-4">
+      <div class="card mb-4">
+        <div class="card-body text-center">
+         <p class="h1 display-1 text-primary counter-count"><%= @export_results_count %></p>
+         <p class="h6 mb-0"><i class="fa-regular fa-database"></i> Total de Registros</p>
+        </div>
+     </div>
+    </div>
+  </div>
+
+  <section id="animations-tips" class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Listado de Reportes  
+      
+      </h5>
+     
+      <div class="table-responsive">
+        <%= render partial: "im_management/reports/partials/table" %> 
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- START script-->
+<%= render :partial =>"layouts/table_manage_buttons" %>
+<!-- END script-->

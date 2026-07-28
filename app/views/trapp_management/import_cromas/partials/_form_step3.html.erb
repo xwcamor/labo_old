@@ -1,0 +1,134 @@
+<div class="card-header bg-info bg-opacity-75" >
+  <!-- Step progress -->
+  <ul class="step-progress my-4">
+    <li>
+      <span class="step-label text-muted"><i class='fa fa-buildings'></i> Cliente</span>
+    </li>
+    <li>
+      <span class="step-label text-muted"><i class='fa fa-transformer-bolt'></i> Transformadores</span>
+    </li>
+    <li class="active">
+      <span class="step-label"><i class='fa-solid fa-check'></i> Confirmación</span>
+    </li>
+    <li>
+      <span class="step-label text-muted"><i class='fa fa-check-double'></i> Completado</span>
+    </li>
+  </ul>
+  <!-- END : Step progress -->
+</div>
+
+<br>
+<div class="alert alert-danger">
+  Si hay TAGS o Series que no existen en TRAPP no se podrá subir la informaciòn por incoherencia de datos.
+</div>
+
+<%= form_for @query, url: step4_trapp_management_import_cromas_path(transformer_series: params[:transformer_series]), html: { method: 'post'}  do %> 
+<!-- Begin Responsive -->
+<div class="table-responsive">
+  <!-- Begin Table -->
+  <table class="table  table-bordered  ">
+    <thead>
+      <tr class="text-center">
+        <th>Nº</th>
+        <th>CLIENTE</th>
+        <th>TIPO</th>
+        <th>Nº SERIE</th>   
+        <th>Nº TAG</th>   
+        <th>TRAPP</th>   
+        <th>FECHA DE MUESTREO</th>
+        <th>HIDRÓGENO</th>      
+        <th>OXÍGENO</th>
+        <th>NITRÓGENO</th>
+        <th>METANO</th>
+        <th>MONÓXIDO DE CARBONO</th>
+        <th>DIÓXIDO DE CARBONO</th>
+        <th>ETILENO</th>
+        <th>ETANO</th>
+        <th>ACETILENO</th>
+      </tr>
+    </thead>
+    <tbody>
+    <%
+      # Obtiene todos los num_tag activos en TR APP
+      existing_tags = TransformerTrapp.where(deleted: '0').pluck(:num_tag)
+      has_missing_tags = @list_array.any? { |array| !existing_tags.include?(array.transformer.num_tag) }
+    %>
+
+    <% @list_array.each_with_index do |array,index| %>
+      <tr class="text-black text-center" valign="middle">
+        <td><%= index + 1 %></td>
+        <td><%= array.transformer.customer.name rescue "-" %></td>  
+        <td><%= array.transformer.transformer_type.str_transformer_type_trapp rescue "-" %></td>      
+        <td><%= array.transformer.num_serie rescue "-" %></td>
+        <td><%= array.transformer.num_tag rescue "-" %></td>
+        <td>
+          <% if existing_tags.include?(array.transformer.num_tag) %>
+            <span class="text-success">Correcto</span>
+          <% else %>
+            <span class="text-danger">EL TAG no existe en TRAPP</span>
+          <% end %>
+        </td>
+        <td><%= array.str_date_mue rescue "-" rescue "-" %></td>
+        <td><%= array.rem_report_details.first.cro_val rescue "-" %></td>
+        <td><%= array.rem_report_details.first.cro2_val rescue "-" %></td>
+        <td><%= array.rem_report_details.first.cro3_val rescue "-" %></td>
+        <td><%= array.rem_report_details.first.cro4_val rescue "-" %></td>
+        <td><%= array.rem_report_details.first.cro5_val rescue "-" %></td>
+        <td><%= array.rem_report_details.first.cro6_val rescue "-" %></td>
+        <td><%= array.rem_report_details.first.cro7_val rescue "-" %></td>
+        <td><%= array.rem_report_details.first.cro8_val rescue "-" %></td>
+        <td><%= array.rem_report_details.first.cro9_val rescue "-" %></td>          
+      </tr>
+    <% end %>                  
+    </tbody>
+  </table>
+  <!-- End Table -->
+</div>
+<!-- End Responsive -->    
+  
+
+</div><!-- trick to froze footer -->
+
+<!-- Begin Footer -->
+<div class="modal-footer" style="justify-content: center;">
+  <a href="/user_management/authentications" class="btn btn-secondary"type="button" >
+    <i class="fa-solid fa-xmark"></i> Cerrar
+  </a>
+
+  <a href="/trapp_management/import_cromas/step1" class="btn btn-dark"type="button" >
+    <i class="fa-solid fa-buildings"></i> Selección de Cliente
+  </a> 
+
+  <a href="/trapp_management/import_cromas/step2?search_customer=<%= params[:search_customer] %>" class="btn btn-dark"type="button" >
+    <i class="fa-solid fa-transformer-bolt"></i> Selección de Transformadores
+  </a>
+
+  
+  <%= button_tag(:id => "button_save", class: "btn btn-primary", disabled: has_missing_tags) do %>
+    <i class='fa-solid fa-upload'></i> Subir Datos al TR APP
+  <% end %>
+
+
+
+</div>
+<!-- End Footer -->
+<% end %>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  // Busca cualquier elemento con la clase text-danger
+  let hasMissing = document.querySelectorAll(".text-danger").length > 0;
+  
+  let btn = document.getElementById("button_save");
+  if (hasMissing) {
+    btn.disabled = true;
+    btn.title = "No se puede subir: hay transformadores que no existen en TR APP";
+  }
+});
+</script>
+
+
+<!-- BEGIN Style for form steps -->
+<link rel="stylesheet" href="/assets/vendors/zangdar/zangdar.min.css">
+<!-- END Style for form steps -->

@@ -1,0 +1,16 @@
+<div class="container" style="font-size: 10px;"> 
+  <div class="row">
+    <div class="col-2"></div>
+    <div class="col-2 text-right"><br><br><br> Reportado por:
+    </div>
+    <div class="col-4 text-center">
+
+      <img src="<%= root_url + @main_model.rem_signature.signature_url rescue "-" %>" width="150" height="40">
+      <hr class="border-dark">
+ 
+       <%= @main_model.rem_signature.name rescue "" %><br>
+       <%= @main_model.rem_signature.description rescue "" %>
+    </div>
+    <div class="col-4"></div>                 
+  </div>
+</div> 

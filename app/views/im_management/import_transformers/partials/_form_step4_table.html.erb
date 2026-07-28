@@ -1,0 +1,113 @@
+<% if @errors.present? %>
+  <div >
+    <fieldset>
+      <legend>
+        <label class="text-black">Corregir Errores:</label>
+      </legend>
+      <b>Las siguientes series no se han subido:</b>
+
+      <% @errors.each do |message| %>
+      <p><code><%= message %></code></p>
+      <% end %>
+    </fieldset>
+  </div>
+  <table id="data-table-buttons-filter" class="table  table-hover text-black">
+		<thead>
+			<tr>
+				<th>Locación</th>    
+				<th>Nº Serie</th> 
+				<th>Tag</th> 
+				<th>Voltaje (Kv)</th> 
+				<th>Potencia (MVA)</th> 
+				<th>Marca</th> 
+				<th>Año de Fabricación</th>
+				<th>Tipo de Aceite</th> 
+				<th>Tipo de Equipo</th> 
+				<th>Marca de Aceite</th> 
+				<th>Cantidad de Aceite</th> 
+				<th>Unidad de Medida del Aceite</th>  
+				<th>Conmutador</th> 
+				<th>Sistema de Expansión</th> 
+			</tr>
+			<tr  class="text-center filter_row">
+				<th>Buscar</th>    
+				<th>Buscar</th>    
+				<th>Buscar</th>    
+				<th>Buscar</th>    
+				<th>Buscar</th>    
+				<th>Buscar</th>    
+				<th>Buscar</th>    
+				<th>Buscar</th>    
+				<th>Buscar</th>    
+				<th>Buscar</th>    
+				<th>Buscar</th>    
+				<th>Buscar</th>    
+				<th>Buscar</th>     
+				<th>Buscar</th>    
+			</tr>  		
+		</thead>
+		<tbody>
+			<% @list_array.each do |array| %>
+			<tr>
+				<td><%= array.location %></td>
+
+				<td><%= array.num_serie %></td>
+
+				<td><%= array.num_tag %></td>
+
+				<td><%= array.num_ten %></td> 
+
+				<td><%= array.num_pot %></td>
+
+				<td>
+				
+					<%= array.mark %>
+				</td>
+
+				<td><%= array.age %></td> 
+
+				<td>
+				
+					<%= array.oil_type %>
+				</td>   
+
+				<td>
+					
+					<%= array.transformer_type %>
+				</td>   
+
+				<td>
+					
+					<%= array.transformer_oil_mark %>
+					 
+				</td>  
+
+				<td><%= @tr_oil_qty = array.oil_qty rescue "" %></td>
+
+				<td>
+					
+					<%= array.transformer_oil_unit %>
+				</td>  
+
+				<td>
+					
+					<%= array.conmutation_type %>
+				</td>  
+
+				<td>
+					
+					<%= array.transformer_preservation %>
+				</td>
+
+
+			</tr>
+
+
+			<% end %>
+		</tbody>
+  </table>  
+<% else %>
+  <div class="alert alert-success">
+    <h1>No se encontraron errores</h1>
+  </div>
+<% end %>

@@ -1,0 +1,41 @@
+Protocolo de medición
+
+Ensayador disruptivo
+DPA 75C Versión:  1.07
+Número de serie: 1201911034
+20/12/2022 11:12
+_____________________________
+
+Información sobre el ensayo
+
+Nombre de protocolo:		.......................
+Número de muestra: 		0000000000
+Medición según norma: 		IEC 60156:1995
+Forma de electrodos: 		IEC156 Fig. II
+Distancia entre electrodos: 		2.5 mm
+Frec. del ensayo: 	60 Hz
+
+_____________________________
+
+Config. según norma 
+
+agitación perm.
+_____________________________
+
+Valores de medición
+
+Temperatura: 		23 °C
+
+Medición 1:			65.0  kV
+Medición 2:			53.9  kV
+Medición 3:			62.7  kV
+Medición 4:			58.2  kV
+Medición 5:			62.2  kV
+Medición 6:			61.1  kV
+
+Valor medio:				60.5  kV
+Desviación estándar: 			3.9  kV
+Desviación estándar/val. medio:	6.5  %
+
+
+Ensayo ejecutado por:	.......................

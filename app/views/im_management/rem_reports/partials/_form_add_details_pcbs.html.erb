@@ -1,0 +1,122 @@
+<%#= @rem_report_detail.rem_report_id %>
+<%= f.fields_for :rem_report_details  do |nested_form| %>
+
+<div class="row">
+  <div class="col-xl-6 pb-2">
+    <table class="table  text-black   table-bordered text-center">
+      <tbody>
+        <tr class="bg-light text-black">
+          <td><b>Aroclor 1242</b></td>
+          <td><b>Aroclor 1254</b></td>
+          <td><b>Aroclor 1260</b></td>
+          <td><b>Contenido Total de PCB</b></td>
+        </tr>
+        <tr>
+          <td>
+            <!-- Busca el id de la columna -->
+            <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.pcb_lab_detail_id, lab_category_sub_detail_id: 74 ) %>
+            <% if @lab_sub_detail.nil? %>
+              <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "PCB - 1" ) %>
+            <% else %>            
+              <%= @lab_sub_detail.name rescue "" %>
+              <% RemReportDetail.update(@rem_report_detail.id , pcb_val: @lab_sub_detail.name) %>
+            <% end %>
+          </td>    
+          <td>
+            <!-- Busca el id de la columna -->
+            <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.pcb_lab_detail_id, lab_category_sub_detail_id: 75 ) %>
+            <% if @lab_sub_detail.nil? %>
+              <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "PCB - 2" ) %>
+            <% else %>           
+              <%= @lab_sub_detail.name rescue "" %> 
+              <% RemReportDetail.update(@rem_report_detail.id , pcb2_val: @lab_sub_detail.name) %>
+            <% end %>
+          </td>   
+          <td>
+            <!-- Busca el id de la columna -->
+            <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.pcb_lab_detail_id, lab_category_sub_detail_id: 76 ) %>
+            <% if @lab_sub_detail.nil? %>
+              <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "PCB - 3" ) %>
+            <% else %>           
+              <%= @lab_sub_detail.name rescue "" %> 
+              <% RemReportDetail.update(@rem_report_detail.id , pcb3_val: @lab_sub_detail.name) %>
+            <% end %>
+          </td>   
+          <td>
+            <!-- Busca el id de la columna -->
+            <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.pcb_lab_detail_id, lab_category_sub_detail_id: 77 ) %>
+            <% if @lab_sub_detail.nil? %>
+              <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "PCB - 4" ) %>
+            <% else %>           
+              <%= @pcb_value = @lab_sub_detail.name rescue "" %> 
+              <% RemReportDetail.update(@rem_report_detail.id , pcb4_val: @lab_sub_detail.name) %>
+            <% end %>
+          </td>                           
+        </tr>
+        <tr class="bg-light text-black text-center">
+          <td colspan="4">
+            <b>VALOR DE ORIENTACION</b>
+            <a class="btn btn-xs btn-dark" onclick="window.open('/conditions_management/pcbs/<%= rem_report_detail.id %>/edit?transformer_oil_type_id=<%= @main_model.oil_type_id %>&transformer_type_id=<%= @main_model.transformer_type_id %>&pcb_display=1','Ratting','width=750,height=500,left=250,top=200') ">
+                   <i class="fa-solid fa-magnifying-glass"></i>
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td></td>
+          <td colspan="2">
+             <textarea id="textarea_npsp" class="form-control text-black" data-parsley-required="true"  required="required" name="rem_report[rem_report_details_attributes][0][pcb_ori]"><% if @rem_report_detail.pcb_ori.nil? %>Libre de PCB <2<% else %><%= @rem_report_detail.pcb_ori %><% end %></textarea>
+          </td>
+   
+          <td></td>    
+        </tr>      
+      </tbody>
+    </table>
+  </div>
+  <div class="col-xl-6 pb-2">
+
+    <div class="row text-black">
+      <div class="col-xl-6">
+      <b>Norma</b>
+      <%= nested_form.select :pcb_norm_id, @norms.collect { |t| [t.name,t.id]},{prompt: "Requerido."},class: "form-control default-select2 text-black",'data-parsley-required'=>"true" , :style=>"width: 100%",:required=> true    %>
+      </div>
+
+      <div class="col-xl-6">
+      <b>Fecha de Análisis </b>
+      <% if @rem_report_detail.pcb_date.nil? %>
+      <input class="form-control text-black" data-parsley-required="true" value="<%=@rem_report_detail.pcb_lab_detail.lab.date_rehearsal %>" type="date" name="rem_report[rem_report_details_attributes][0][pcb_date]" >
+      <% else %>
+      <%= nested_form.date_field :pcb_date, class: "form-control text-black",'data-parsley-required'=>"true" %>
+      <% end %>
+      </div>
+    </div>
+
+    <br>
+    <div class="row">
+      <p class="text-black"><b>Análisis de Resultado</b></p>
+      <textarea id="textarea_npsp3" rows="13" cols="50" class="form-control text-black" data-parsley-required="true"  required="required" name="rem_report[rem_report_details_attributes][0][pcb_comment]" >
+        <% if @rem_report_detail.pcb_comment.nil? or @rem_report_detail.pcb_comment == ""%>
+        <%= render partial: "im_management/rem_reports/partials/form_add_details_pcbs_default_values" %>
+        <% else %>
+        <%= @rem_report_detail.pcb_comment %>
+        <% end %>
+      </textarea>
+    </div>
+    <br>
+    <button id="button_save" name="button" type="submit" class="btn btn-primary">
+      <i class="fa-solid fa-floppy-disk"></i> Guardar Valores PCB
+    </button>   
+
+  </div>
+</div>
+ 
+
+
+<% end %>
+
+<script>
+function rm3() {
+ var ta3 = document.getElementById("textarea_npsp3");
+ ta3.value = ta3.value.replace(/^\s*|\s*$/g,"");   
+}
+window.onload=rm3();
+</script>     

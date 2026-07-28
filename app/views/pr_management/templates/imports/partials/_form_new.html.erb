@@ -1,0 +1,10 @@
+<%= f.hidden_field :lab_category_detail_id,:value=>params[:lab_category_detail_id] %>
+<%= f.hidden_field :lab_id,:value=>params[:lab_id] %>
+
+<div class="form-group row m-b-15">
+  <label class="col-md-2 col-sm-4 col-form-label text-black">Seleccione Archivo</label>
+  <div class="col-md-10 col-sm-8">
+    <%= f.file_field :name, class: 'form-control', :accept=>".txt" ,'data-parsley-required'=>"true", :required=>"true"  %>
+    <div class="invalid-feedback">Requerido</div>
+  </div>
+</div>     

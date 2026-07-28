@@ -1,0 +1,94 @@
+<div class="row text-black">
+  <div class="col-xl-3">
+      <div class="form-group row m-b-15">
+        <label class="col-md-3 col-sm-4 col-form-label">Órden de Servicio</label>
+        <div class="col-md-9 col-sm-8">
+          <%= text_field_tag "data", @rem_correlative.rem.num_os, class: 'form-control text-black', readonly: "true"  %>
+          <div class="invalid-feedback">Requerido</div>
+        </div>
+      </div>      
+  </div>
+
+  <div class="col-xl-3">
+      <div class="form-group row m-b-15">
+        <label class="col-md-3 col-sm-4 col-form-label">Razón de Análisis</label>
+        <div class="col-md-9 col-sm-8">
+           <%= f.select :rem_report_reason_id, @rem_report_reasons.collect { |t| [t.name,t.id]},{},class: "form-select default-select2 text-black",'data-parsley-required'=>"true", :style=>"width: 100%",:required=> true   %>
+          <div class="invalid-feedback">Requerido</div>
+        </div>
+      </div>         
+  </div> 
+
+  <div class="col-xl-3">
+      <div class="form-group row m-b-15">
+        <label class="col-md-3 col-sm-4 col-form-label">Contacto del Cliente</label>
+        <div class="col-md-9 col-sm-8">
+          <%= f.text_area :contact_info, class: 'form-control text-black','data-parsley-required'=>"true" , autocomplete: "off",:required => "true",:value=> @rem_correlative.rem.customer.contact_info %>
+          <div class="invalid-feedback">Requerido</div>
+        </div>
+      </div>         
+  </div> 
+
+  <div class="col-xl-3">
+      <div class="form-group row m-b-15">
+        <label class="col-md-3 col-sm-4 col-form-label">Fecha de Recepción</label>
+        <div class="col-md-9 col-sm-8">
+          <%= f.date_field :date_rec, class: 'form-control text-black','data-parsley-required'=>"true" , autocomplete: "off",:required => "true",:value=> @rem_correlative.rem.date_received.to_date %>
+          <div class="invalid-feedback">Requerido</div>
+        </div>
+      </div>         
+  </div>            
+</div>
+
+<div class="row text-black pt-1">
+    <div class="col-xl-12">
+      <div class="form-group row m-b-15">
+        <label class="col-md-1 col-sm-4 col-form-label">Descripción Muestra</label>
+        <div class="col-md-11 col-sm-8">
+          <%= f.text_area :description, class: 'form-control text-black','data-parsley-required'=>"true" , autocomplete: "off",:required => "true",:value=>"Se recibió muestra según procedimiento P-PG-TR-LA-18-20." %>
+          <div class="invalid-feedback">Requerido</div>
+        </div>
+      </div>     
+    </div>
+    
+</div>  
+
+<div class="row text-black pt-1">
+    <div class="col-xl-3">
+      <div class="form-group row m-b-15">
+        <label class="col-md-3 col-sm-4 col-form-label">Usuario Final</label>
+        <div class="col-md-9 col-sm-8">
+          <%= f.text_field :end_user, class: 'form-control text-black','data-parsley-required'=>"true" , autocomplete: "off",:required => "true" ,:value=> @rem_correlative.rem.customer.name %>
+          <div class="invalid-feedback">Requerido</div>
+        </div>
+      </div>      
+    </div>
+    <div class="col-xl-3">
+      <div class="form-group row m-b-15">
+        <label class="col-md-3 col-sm-4 col-form-label">Fecha de Emisión</label>
+        <div class="col-md-9 col-sm-8">
+           <%= f.date_field :date_emi, class: 'form-control text-black','data-parsley-required'=>"true" , autocomplete: "off",:required => "true" ,:value=> Date.today %>
+          <div class="invalid-feedback">Requerido</div>
+        </div>
+      </div>         
+    </div> 
+    <div class="col-xl-3">
+      <div class="form-group row m-b-15">
+        <label class="col-md-3 col-sm-4 col-form-label">Muestra extraída por</label>
+        <div class="col-md-9 col-sm-8">
+          <%= f.select :sampler_id, @samplers.collect { |t| [t.name,t.id]},{ :selected => @rem_correlative.rem.sampler_id},class: "form-select default-select2 text-black",'data-parsley-required'=>"true", :style=>"width: 100%",:required=> true%>
+          <div class="invalid-feedback">Requerido</div>
+        </div>
+      </div>         
+    </div> 
+    <div class="col-xl-3">
+      <div class="form-group row m-b-15">
+        <label class="col-md-3 col-sm-4 col-form-label">Fecha de Entrega</label>
+        <div class="col-md-9 col-sm-8">
+          <%= f.date_field :date_ent, class: 'form-control text-black','data-parsley-required'=>"true" , autocomplete: "off",:required => "true",:value=> Date.today   %>
+          <div class="invalid-feedback">Requerido</div>
+        </div>
+      </div>         
+    </div>            
+</div>  
+   

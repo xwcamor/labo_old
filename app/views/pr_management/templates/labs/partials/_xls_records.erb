@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+</head>
+<body>
+<table>
+<thead>
+<tr align="center">
+<th bgcolor="D8D8D8">Fecha</th>
+<th bgcolor="D8D8D8">Tipo</th>
+<% @lab_category_sub_details.each do |label| %>
+<th bgcolor="D8D8D8"><%= simple_format(label.name) %></th>
+<% end %>    
+<th bgcolor="D8D8D8">Creado Por</th>    
+ 
+</tr>
+</thead>
+<tbody>
+
+<% @lab_details = LabDetail.includes([:lab],[:user],[:lab_detail_type]).where("deleted=0 AND lab_id IN (?)",@export_results.map { |e| e.id }  )%>
+<%# @custom_export_results = LabSubDetail.where("deleted=0 AND"%>
+
+<% @lab_details.each do |array|%>
+<tr align="center">
+  <td><%= array.lab.date_rehearsal %></td>
+
+  <td><%= array.lab_detail_type.name %></td> 
+
+  <% array.lab_sub_details.includes([:lab_category_sub_detail]).where("deleted=0 AND lab_detail_id = ?",array.id).each do |sub_array| %>
+  <td>
+  	<%#= sub_array.name %>
+  	<% @html_tag = sub_array.lab_category_sub_detail.lab_category_sub_detail_type_id %>
+  	<!-- HTML TAGS: INPUT =1,2   SELECT: 3     DATE: 4 -->
+  	<% if @html_tag.to_i == 1 or @html_tag.to_i == 2 %>
+  	<% if params[:lab_category_detail_id].to_i == 16 %>
+  	<%= sub_array.str_two_values.html_safe rescue ""%>
+  	<% else %>
+  	<%= sub_array.name %>
+  	<% end %>
+  	<% elsif @html_tag.to_i == 3 %>
+  	<% @option = LabCategorySubDetailOption.find(sub_array.name)rescue "" %>
+  	<%= @option.name rescue ""%>
+  	<% elsif @html_tag.to_i == 4 %>
+  	<% @date = sub_array.name.to_datetime %><%= @date.strftime("%d-%m-%Y %H:%M:%S") %>
+  	<% end %>
+
+  </td>  
+  <% end %>
+
+  <td><%= array.user.str_complete_name %></td>
+
+</tr>
+<% end %>
+
+
+
+</tbody>
+</table>

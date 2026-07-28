@@ -1,0 +1,35 @@
+<!-- Begin Alert -->
+<%= flash_messages %>
+<!-- End Alert -->
+<!-- Begin Table -->
+
+<table class="table table-bordered table-sm table-hover">
+  <thead>
+    <%= render partial: "audit_management/audits/partials/search_ordering" %>
+  </thead>
+  <tbody>
+    <% @list_array.each do |array| %>
+    <tr align="center" class="text-black">
+      <td data-sort='<%= array.id %>'><%= array.str_created_at %></td>
+      <td><%= array.user.str_complete_name %></td>
+      <td><%= array.str_action %></td>
+      <td><%= array.str_auditable_type %></td>
+      <td><%= simple_format(array.str_auditable_type_details) %></td>
+      <td><%= array.audited_changes %></td>
+    </tr>
+    <% end %>   
+  </tbody>
+</table>
+ 
+
+<div class="row text-center">
+  <div class="col-xl-4"></div>
+  <div class="col-xl-6">
+    <%= will_paginate @list_array, :params => params,:q => @query, :class => 'pagination', :previous_label=>"<i class='fa fa-arrow-left'></i>", :next_label => "<i class='fa fa-arrow-right'></i>",inner_window: 1, outer_window: 1  %>  
+    <%#= js_will_paginate @list_array, :params => params, :class => 'pagination', :previous_label=>"<i class='fa fa-arrow-left'></i>", :next_label => "<i class='fa fa-arrow-right'></i>",inner_window: 1, outer_window: 1  %>
+  </div>
+  <div class="col-xl-2"></div>
+</div>
+
+
+  <%#= js_will_paginate @recipes %>

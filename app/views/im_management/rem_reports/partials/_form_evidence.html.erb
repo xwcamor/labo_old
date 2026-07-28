@@ -1,0 +1,46 @@
+<!-- Begin Alert -->
+<%= flash_messages %>
+<!-- End Alert -->
+<!-- Begin Form -->
+<%= nested_form_for [ :im_management, @main_model],:html=>{:class=>"needs-validation",:autocomplete =>"off",'data-parsley-validate'=>"true"} do |f| %> 
+<%= hidden_field_tag "state",params[:state],:value=>1 %>
+
+<%= f.text_area :customer_evidence, :class => 'ckeditor border', id: "Resolution" %>
+
+<!-- End Body -->
+<!-- Begin Footer -->
+<div class="modal-footer"style="justify-content: center;">
+  <a href="/im_management/rems/<%= @main_model.rem_correlative.rem_id %>" class="btn btn-secondary"type="button" >
+    <i class="fa-solid fa-close"></i> Cerrar
+  </a>
+  <button id="button_save" name="button" type="submit" class="btn btn-primary" data-confirm="¿Está seguro de Guardar?">
+    <i class="fa-solid fa-floppy-disk"></i> Guardar Información
+  </button>        
+</div>
+<!-- End Footer -->
+<% end %>
+<!-- End form -->
+ 
+
+<!-- required files -->
+<script src="/assets/plugins/ckeditor/ckeditor.js"></script>
+ <script>
+    CKEDITOR.replace( 'Resolution', {
+        height: 500
+    } );
+    </script>
+
+ <script>
+ 	CKEDITOR.on("instanceReady", function(event) {
+    event.editor.on("beforeCommandExec", function(event) {
+        // Show the paste dialog for the paste buttons and right-click paste
+        if (event.data.name == "paste") {
+            event.editor._.forcePasteDialog = true;
+        }
+        // Don't show the paste dialog for Ctrl+Shift+V
+        if (event.data.name == "pastetext" && event.data.commandData.from == "keystrokeHandler") {
+            event.cancel();
+        }
+    })
+});
+ </script>

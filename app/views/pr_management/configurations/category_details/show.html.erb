@@ -1,0 +1,33 @@
+<% title @secondary_name + " - Información" %>
+<%= links  link_to @main_name, @main_url %> 
+
+<%= form_for @main_model, :url => @main_url,:html=>{:class=>"needs-validation",:autocomplete =>"off",'data-parsley-validate'=>"true"}, method: :post do |f| %> 
+
+<div class="content__wrap">
+  <section class="card mb-4">
+    <!-- begin alert --> 
+    <%= flash_messages %>
+    <!-- end alert -->        
+    <div class="card-body ">
+      <h2 class="text-black">Datos </h2>
+      <div id="main_data" class="table-responsive-lg">
+        <%= render :partial => @main_url.to_s + '/partials/form_show', :locals => {:f => f} %>
+      </div>  
+
+      <h2 class="text-black">Columnas </h2>
+      <div id="nested_data" class="table-responsive-lg">
+        <%= render :partial => @main_url.to_s + '/partials/form_show_nested', :locals => {:f => f} %>
+      </div>   
+
+    </div>
+      <!-- Begin Footer -->
+      <div class="modal-footer text-center"> 
+        <a href="<%= @main_url %>" class="btn btn-secondary"type="button" title="Regresar">
+          <i class="fa-solid fa-arrow-left"></i> Regresar 
+        </a>  
+      </div>
+      <!-- End Footer -->    
+  </section>
+ 
+</div>
+<% end %> 

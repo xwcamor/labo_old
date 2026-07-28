@@ -1,0 +1,30 @@
+<% title "Nuevo Reporte" %>
+
+<!-- Modal View -->
+<div class="modal" id="modal-form" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog modal-fullscreen">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="staticBackdropLabel">Nuevo Reporte</h5>
+        <a href="/im_management/rems/<%= @rem_correlative.rem_id %>" class="btn-close" type="button" ></a>
+      </div>
+      <div class="modal-body">
+        <% if @rem_correlative.rem.num_os.nil? or @rem_correlative.rem.num_os.blank? %>
+        <%= render partial: "im_management/rem_reports/partials/notification" %> 
+        <% end %>
+        <%#= render partial: "im_management/rem_reports/partials/notification2" %> 
+        <%= render partial: "im_management/rem_reports/partials/form_new" %> 
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- START Popup View-->
+<%= render partial: "layouts/popup_view" %> 
+<!-- END Popup View-->
+
+<!-- START script-->
+<%= render :partial =>"layouts/form_validation" %>
+<%= render :partial =>"layouts/form_select2_modal" %>
+<!-- END script--> 

@@ -1,0 +1,34 @@
+<% title  "Límites de Tendencias" %>
+
+<!-- Modal View -->
+<div class="modal" id="modal-form" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <%= form_for @main_model, :url => url_for(:controller => 'pr_management/templates/patron_tendences', :action => 'update',:id=>@main_model.id) ,:html=>{:class=>"needs-validation",:autocomplete =>"off",'data-parsley-validate'=>"true", method: :put } do |f| %> 
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="staticBackdropLabel">Límites de Tendencias</h5>
+        <a href="/pr_management/templates/lab_category_details/<%= @main_model.id %>/tendences" class="btn-close" type="button" title="Cerrar"></a>
+      </div>
+      <div class="modal-body">
+        <% if params[:id].to_i == 10 %>
+        <%= render partial: "pr_management/templates/patron_tendences/partials/form_edit_cromas", :locals => {:f => f} %> 
+        <% else %>
+        <%= render partial: "pr_management/templates/patron_tendences/partials/form_edit", :locals => {:f => f} %> 
+        <% end %>
+      </div>
+      <div class="modal-footer">
+        <a href="/pr_management/templates/lab_category_details/<%= @main_model.id %>/tendences" class="btn btn-secondary"type="button"  title="Cerrar">
+          <i class="fa-solid fa-close"></i> Cerrar
+        </a>                   
+        <%= button_tag(:id=> "button_save", :class => "btn btn-primary") do %>
+          <i class='fa-solid fa-floppy-disk'></i> Guardar Información
+        <% end %>
+      </div>
+    </div>
+    <% end %>
+  </div>
+</div>
+
+<!-- START Popup View-->
+ <%= render partial: "layouts/popup_view" %> 
+<!-- END Popup View-->

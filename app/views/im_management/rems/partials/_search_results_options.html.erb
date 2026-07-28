@@ -1,0 +1,28 @@
+<% if @user_permission.include?(41) %>
+<a href="/im_management/rems/new" class="btn btn-light" type="button" data-bs-toggle="popover" title="Agregar Nuevo Registro" data-bs-content="Crea un nuevo Registro de Ingreso de Muestras" data-bs-trigger="hover focus" data-bs-placement="top"><i class="fa fa-plus"></i> Agregar Registro </a>
+<% end %>
+
+<% if @search_customer.present?  %>
+<%= link_to "<i class='fa fa-file-excel'></i> Exportar Registros".html_safe,{:action => "index", :format => "xlsx",
+search_sampler:            params[:search_sampler],
+search_num_os:             params[:search_num_os],
+search_date_ini:           params[:search_date_ini],
+search_date_end:           params[:search_date_end],
+search_customer:           params[:search_customer],
+search_signature:          params[:search_signature],
+search_qty_num_test_start: params[:search_qty_num_test_start],
+search_qty_num_test_end:   params[:search_qty_num_test_end],
+search_series_done:        params[:search_series_done],
+search_jobs_done:          params[:search_jobs_done],
+search_datas_done:         params[:search_datas_done],
+search_reports_done:       params[:search_reports_done],
+search_state:              params[:search_state],
+search_is_urgent:          params[:search_is_urgent],          
+search_correlativo:        params[:search_correlativo],     
+search_correlativo_year:   params[:search_correlativo_year],   
+search_deliver_ini:        params[:search_deliver_ini],
+search_deliver_end:        params[:search_deliver_end],
+:page => params[:page] } ,{class: "btn btn-light", 'data-bs-toggle'=>"popover", :title=>"Exportar Datos", 'data-bs-content'=>"Exporta los datos en formato EXCEL.", 'data-bs-trigger'=>"hover focus", 'data-bs-placement'=>"bottom"} %>
+<% else %>
+<%= link_to "<i class='fa fa-file-excel'></i> Exportar Registros".html_safe,{:action => "index" , :format=> "xlsx", :page => params[:page] } ,{class: "btn btn-light", 'data-bs-toggle'=>"popover", :title=>"Exportar Datos", 'data-bs-content'=>"Exporta los datos en formato EXCEL.", 'data-bs-trigger'=>"hover focus", 'data-bs-placement'=>"bottom"}   %>
+<% end %>    

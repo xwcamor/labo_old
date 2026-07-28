@@ -1,0 +1,56 @@
+<div class="card-header bg-info bg-opacity-75" >
+  <!-- Step progress -->
+  <ul class="step-progress my-4">
+    <li class="active">
+      <span class="step-label"><i class='fa-solid fa-buildings'></i> Cliente</span>
+    </li>
+    <li>
+      <span class="step-label text-muted"><i class='fa fa-transformer-bolt'></i> Transformadores</span>
+    </li>
+    <li>
+      <span class="step-label text-muted"><i class='fa fa-check'></i> Confirmación</span>
+    </li>
+    <li>
+      <span class="step-label text-muted"><i class='fa fa-check-double'></i> Completado</span>
+    </li>
+  </ul>
+  <!-- END : Step progress -->
+</div>
+
+<%= form_for @query, url: [:step2_trapp_management,:import_furanos], html: { method: 'post' }  do %> 
+<div class="card-body"> 
+  <br>
+  <div class="row">
+    Por favor seleccine Cliente: 
+  </div>
+  <br> 
+  <div class="row">
+        <% @customers_available = @list_array.map { |array|
+          date_furano = FuranoTrapp.select("tr_app_development.transformers.num_serie , tr_app_development.furanos.date_rehearsal").joins("INNER JOIN tr_app_development.transformers ON tr_app_development.transformers.id = tr_app_development.furanos.transformer_id").where("tr_app_development.transformers.deleted = 0 AND tr_app_development.furanos.deleted =0 AND tr_app_development.transformers.num_serie = ? AND tr_app_development.furanos.date_rehearsal = ?", array.transformer.num_serie, array.date_mue) 
+            if date_furano.size == 0  
+              array.transformer.customer_id rescue "-"  
+            end   }
+        %>
+
+        <% @customers = Customer.where("deleted=0 AND id IN (?)",@customers_available ).order("name ASC")  %>
+        <%= select_tag "search_customer" , "<option value=\"0\">Todos</option>".html_safe+options_for_select(@customers.collect{ |e| [e.name ,e.id] },params[:search_customer].to_i ), class: "form-control default-select2 text-black", :style=>"width: 100%",:required=> true %>
+  </div>
+</div>
+
+</div><!-- trick to froze footer -->
+
+<!-- Begin Footer -->
+<div class="modal-footer" style="justify-content: center;">
+	<a href="/user_management/authentications" class="btn btn-secondary"type="button"  title="Cerrar">
+		<i class="fa-solid fa-close"></i> Cerrar
+	</a>                   
+	<%= button_tag(:id=> "button_save", :class => "btn btn-primary") do %>
+	<i class='fa-solid fa-buildings'></i> Continuar Proceso
+	<% end %>
+</div>
+<!-- End Footer -->
+<% end %>
+
+<!-- BEGIN Style for form steps -->
+<link rel="stylesheet" href="/assets/vendors/zangdar/zangdar.min.css">
+<!-- END Style for form steps -->

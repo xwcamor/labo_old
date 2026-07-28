@@ -1,0 +1,25 @@
+<%= form_for @grant, :url => [:user_management,:grants],:html=>{'data-parsley-validate'=>"true",:autocomplete=>"off"} do |f| %> 
+
+<%= f.hidden_field :parent_id,:value=>@obj_grant.id %>
+<div class="well"> 
+ 
+  <%= flash_messages %>
+
+  <fieldset>
+      <p>
+        <label class="label label-info tas">Nombre</label>
+        <%= f.text_field :name, class: 'form-control','data-parsley-required'=>"true",:autofocus => true ,:autocomplete => "off",:placeholder => "Requerido"  %>
+      </p>
+  </fieldset>
+</div>
+
+<br>
+<div class="text-center">
+ <button id="button_save" name="button" type="submit" class="btn btn-lg btn-primary">
+   <i class="fa-solid fa-floppy-disk"></i> Guardar Información
+ </button>
+</div>         
+<br>
+
+<% end %>
+ 

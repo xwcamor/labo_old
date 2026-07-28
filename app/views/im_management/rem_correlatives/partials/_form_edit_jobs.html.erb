@@ -1,0 +1,71 @@
+ 
+<%= nested_form_for [:im_management, @main_model],:html=>{:class=>"mt-4 needs-validation",:autocomplete =>"off",:novalidate=> :true} do |f| %> 
+
+
+<%= f.hidden_field :id %>
+ 
+
+<div class="row">
+  <div class="col-1 text-end  ">
+    <p class="form-switch">
+      <input type="checkbox" id="select-all" class="form-check-input" />
+    </p>
+
+    <%= f.fields_for :rem_jobs, f.object.rem_jobs.joins(:lab_category_detail).order("num_pos ASC")  do |nested_form| %>
+    <p class="text-end form-switch">
+      <%= nested_form.check_box :state ,class: "form-check-input"%>
+    </p>
+    <% end %>
+  </div>  
+  <div class="col-11">
+    <p><label class="form-check-inline">Seleccionar Todos</label></p>
+    <% @list_jobs.each_with_index do |array,index| %>
+    <p><label class="form-check-inline"> 
+      <% if array.lab_category_detail_type.id == 1 %>
+        F.Q - 
+        <%= array.name %>
+      <% elsif array.lab_category_detail_type.id == 2 %>
+        <%= array.name %>        
+      <% else %>
+        <%= array.lab_category_detail_type.name %> - 
+        <%= array.name %>      
+      <% end %> </label>
+    </p>
+    <% end %>     
+  </div>
+
+</div>
+   
+</div>
+
+<!-- Begin Footer -->
+<div class="modal-footer"  style="justify-content: center;">
+  <a href="/im_management/rems/<%= @main_model.rem_id %>" class="btn btn-secondary"type="button" >
+    <i class="fa-solid fa-close"></i> Cerrar
+  </a>
+  <button id="button_save" name="button" type="submit" class="btn btn-primary">
+    <i class="fa-solid fa-floppy-disk"></i> Asignar Pruebas a Realizar
+  </button>        
+</div>
+<!-- End Footer -->
+
+<% end %>
+
+
+
+
+<script>
+// Listen for click on toggle checkbox
+$('#select-all').click(function(event) {   
+    if(this.checked) {
+        // Iterate each checkbox
+        $(':checkbox').each(function() {
+            this.checked = true;                        
+        });
+    } else {
+        $(':checkbox').each(function() {
+            this.checked = false;                       
+        });
+    }
+}); 
+</script>

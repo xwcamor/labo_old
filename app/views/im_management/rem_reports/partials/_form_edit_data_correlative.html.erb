@@ -1,0 +1,41 @@
+<div class="row text-black">
+  <div class="col-xl-3">
+      <div class="form-group row m-b-15">
+        <label class="col-md-3 col-sm-4 col-form-label">Nº de Reporte</label>
+        <div class="col-md-9 col-sm-8">
+          <input class="form-control text-black" value="<%= @main_model.num_report %>" type="text" readonly="true" >
+          <div class="invalid-feedback">Requerido</div>
+        </div>
+      </div>      
+  </div>
+
+  <div class="col-xl-3">
+      <div class="form-group row m-b-15">
+        <label class="col-md-3 col-sm-4 col-form-label">Nº de Muestra</label>
+        <div class="col-md-9 col-sm-8">
+          <input class="form-control text-black" autocomplete="off" data-parsley-required="true" required="required" value="<%= @rem_correlative.str_correlative_number  %>" type="text" readonly="true" >
+          <div class="invalid-feedback">Requerido</div>
+        </div>
+      </div>      
+  </div>
+
+  <div class="col-xl-3">
+      <div class="form-group row m-b-15">
+        <label class="col-md-3 col-sm-4 col-form-label">Fecha de Muestra</label>
+        <div class="col-md-9 col-sm-8">
+           <%= f.date_field :date_mue, class: 'form-control text-black', autocomplete: "off",'data-parsley-required'=>"true",:required=> true  %>
+          <div class="invalid-feedback">Requerido</div>
+        </div>
+      </div>         
+  </div> 
+
+  <div class="col-xl-3">
+      <div class="form-group row m-b-15">
+        <label class="col-md-3 col-sm-4 col-form-label">En operación</label>
+        <div class="col-md-9 col-sm-8">
+          <%= f.select :operation, [["Si",1],["No",0],["-",2] ],{},class: "form-control text-black",'data-parsley-required'=>"true",:id=>"select-required" %>
+          <div class="invalid-feedback">Requerido</div>
+        </div>
+      </div>         
+  </div>     
+</div>    

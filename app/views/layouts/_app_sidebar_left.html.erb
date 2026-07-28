@@ -1,0 +1,35 @@
+<!-- Profile Widget -->
+<div class="mainnav__profile mt-3 d-flex3">
+
+    <div class="mt-2 d-mn-max"></div>
+
+    <!-- Profile picture  -->
+    <div class="mininav-toggle text-center py-2">
+        <% if current_user.avatar_url %>
+          <%= image_tag current_user.avatar.url ,class:"mainnav__avatar img-md rounded-circle border"%>
+        <% else %>
+          <img class="mainnav__avatar img-md rounded-circle border" src="/assets/img/profile-photos/1.png" alt="Profile Picture">
+        <% end %>
+        
+    </div>
+
+    <div class="mininav-content collapse d-mn-max">
+        <div class="d-grid">
+
+            <!-- User name and position -->
+            <button class="d-block btn shadow-none p-2" >
+                <span class=" d-flex justify-content-center align-items-center">
+                    <h6 class="mb-0 me-3"><%= current_user.name %> <%= current_user.lastname1 %></h6>
+                </span>
+                
+            </button>
+
+ 
+
+        </div>
+    </div>
+
+</div>
+<!-- End - Profile widget -->
+
+<%= render :partial =>"layouts/app_sidebar_left_menus" %> 

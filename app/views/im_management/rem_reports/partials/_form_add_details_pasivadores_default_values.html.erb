@@ -1,0 +1,62 @@
+<% @pas_value   %>
+
+<%#  TIPO DE TRANSFORMADOR
+     potencia = 1 
+     distri= 2 
+     horno = 3
+     corriente = 4
+     voltaje = 5
+     instrumento = 6
+     bushing = 7
+     cables = 8
+     interruptor = 9
+     conmutador = 10
+     reactor = 11
+     termovacio = 12
+     transformador = 13
+     rectificador = 14
+     trafomix = 15
+     NULO = 16
+     AUTOTRANSFORMADOR = 17
+     Electrobomba = 18
+     Magneto = 19
+     Intercambiador = 20
+%>
+
+
+<%# INICIO ACEITE MINERAL %>   
+<% if @aceite > 0 %>
+  <%# INICIO TIPO: POTENCIA-DISTRIBUCION-HORNO-CONMUTADOR %>  
+  <%# if @tipo == 1 or @tipo == 2 or @tipo == 3 or @tipo == 4 or @tipo == 5 or @tipo == 6 or @tipo == 7 or @tipo == 8 or @tipo == 9 or @tipo == 10 or @tipo == 11 or @tipo == 13 %>
+    <%# INICIO MAYOR a 2 %> 
+    <% if @pas_value.to_f  < 50  %>
+• De acuerdo al resultado obtenido (<50 ppm), la cantidad de contenido de pasivador es deficiente tomando como referencia la norma IEC 60422-2013.
+
+• Se recomienda  eliminar la fuente de corrosividad cambiando el aceite o eliminando los compuestos corrosivos mediante tratamientos de aceite adecuados, o como una solución a corto plazo, rellene con un pasivador nuevo, hasta al menos 100 ppm. 
+    <% end %>
+    <%# FIN MAYOR a 2 %> 
+
+    <%# INICIO MAYOR a 2 %> 
+    <% if @pas_value.to_f  >= 50 && @pas_value.to_f  <= 70 %>
+• De acuerdo al resultado obtenido (50-70 ppm), la cantidad de contenido de pasivador es justo tomando como referencia la norma IEC 60422-2013.
+
+• Se recomienda mantener un control regular.
+    <% end %>
+    <%# FIN MAYOR a 2 %> 
+
+    <%# INICIO MAYOR a 2 %> 
+    <% if @pas_value.to_f  > 70 %>
+• De acuerdo al resultado obtenido (>70 ppm), la cantidad de contenido de pasivador es bueno tomando como referencia la norma IEC 60422-2013
+
+• Se recomienda realizar menos monitoreos frecuente aceptable.
+    <% end %>
+    <%# FIN MAYOR a 2 %>  
+  <%# else %>
+<%# (*) Norma de diagnóstico:  IEC 60599-2022 %>
+<%#No se tiene referencia de valores típicos. %>
+  <%# end %>
+  <%# FIN TIPO: POTENCIA-DISTRIBUCION-HORNO-CONMUTADOR %>  
+<% end %>  
+<%# FIN ACEITE MINERAL %>       
+
+                        

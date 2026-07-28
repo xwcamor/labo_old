@@ -1,0 +1,49 @@
+<div class="card-header bg-info bg-opacity-75" >
+  <!-- Step progress -->
+  <ul class="step-progress my-4">
+    <li class="active">
+      <span class="step-label"><i class='fa-solid fa-buildings'></i> Cliente</span>
+    </li>
+    <li>
+      <span class="step-label"><i class='fa-solid fa-upload'></i> Archivo</span>
+    </li>
+    <li>
+      <span class="step-label text-muted"><i class='fa fa-check'></i> Confirmación</span>
+    </li>
+    <li>
+      <span class="step-label text-muted"><i class='fa fa-check-double'></i> Completado</span>
+    </li>
+  </ul>
+  <!-- END : Step progress -->
+</div>
+
+<%= form_for @query, url: [:step2_im_management,:import_transformers], html: { method: 'post' }  do %> 
+<div class="card-body"> 
+  <br>
+  <div class="row">
+    Por favor seleccine Cliente: 
+  </div>
+  <br> 
+  <div class="row">
+    <%= select_tag "search_customer" , "<option value=\"\">Seleccione</option>".html_safe+options_for_select(@customers.collect{ |e| [e.name ,e.id] },params[:search_customer].to_i ), class: "form-control default-select2 text-black", :style=>"width: 100%",:required=> true %>
+  </div>
+</div>
+
+
+</div><!-- trick to froze footer -->
+
+<!-- Begin Footer -->
+<div class="modal-footer" style="justify-content: center;">
+	<a href="/im_management/transformers" class="btn btn-secondary"type="button"  title="Cerrar">
+		<i class="fa-solid fa-close"></i> Cerrar
+	</a>                   
+	<%= button_tag(:id=> "button_save", :class => "btn btn-primary") do %>
+	<i class='fa-solid fa-buildings'></i> Continuar Proceso
+	<% end %>
+</div>
+<!-- End Footer -->
+<% end %>
+
+<!-- BEGIN Style for form steps -->
+<link rel="stylesheet" href="/assets/vendors/zangdar/zangdar.min.css">
+<!-- END Style for form steps -->

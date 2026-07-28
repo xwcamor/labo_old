@@ -1,0 +1,162 @@
+<h1>NUMERO ACIDO</h1>
+
+<table class="table table-bordered table-sm text-black">
+<thead>
+ <tr>
+ 	<th class="text-center">Usar</th>
+ 	<th>Descripción</th>
+ 	<th>Valor</th>
+ </tr>	
+</thead>
+<tbody>
+  <!-- INICIO CONMUTADOR-->
+  <% if params[:transformer_type_id].to_i == 10 %>
+  <tr>
+    <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="0.03 - máximo" /></td>
+    <td>CONMUTADOR NUEVO</td>
+    <td>0.03 - máximo</td>
+  </tr>
+
+  <tr>
+    <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="0.2 - máximo" /></td>
+    <td>CONMUTADOR EN SERVICIO NEUTRAL </td>
+    <td>0.2 - máximo</td>
+  </tr>
+
+  <tr>
+    <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="0.2 - máximo" /></td>
+    <td>CONMUTADOR EN SERVICIO  </td>
+    <td>0.2 - máximo</td>
+  </tr>
+  <!-- FIN CONMUTADOR-->  
+  <% else %>  
+    <!-- INICIO MINERAL-->
+    <% if params[:transformer_oil_type_id].to_i == 1 %> 
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="0.03 - máximo" /></td>
+      <td>MINERAL NUEVO</td>
+      <td>0.03 - máximo</td>
+    </tr>
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="0.03 - máximo" /></td>
+      <td>MINERAL ANTES DE ENERGIZAR</td>
+      <td>0.03 - máximo</td>
+    </tr>
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="0.20 - máximo" /></td>
+      <td>MINERAL EN SERVICIO ≤69 KV </td>
+      <td>0.20 - máximo</td>
+    </tr>
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="0.15 - máximo" /></td>
+      <td>MINERAL EN SERVICIO >69-<230KV </td>
+      <td>0.15 - máximo</td>
+    </tr>
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="0.10 - máximo" /></td>
+      <td>MINERAL EN SERVICIO ≥230</td>
+      <td>0.10 - máximo</td>
+    </tr>  
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="0.05 - máximo" /></td>
+      <td>MINERAL TRATADO  </td>
+      <td>0.05 - máximo</td>
+    </tr> 
+    <!-- FIN MINERAL-->
+
+    <!-- INICIO SILICONA-->
+    <% elsif params[:transformer_oil_type_id].to_i == 4 %> 
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="0.01 - máximo" /></td>
+      <td>SILICONA NUEVO</td>
+      <td>0.01 - máximo</td>
+    </tr>  
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="0.01 - máximo" /></td>
+      <td>SILICONA NUEVO EN TRAFO</td>
+      <td>0.01 - máximo</td>
+    </tr> 
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="0.2 - máximo" /></td>
+      <td>SILICONA USADO</td>
+      <td>0.2 - máximo</td>
+    </tr> 
+    
+    <!-- FIN SILICONA-->
+
+    <!-- INICIO MIDEL-->
+    <% elsif params[:transformer_oil_type_id].to_i == 7 %> 
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="0.03 - máximo" /></td>
+      <td>MIDEL NUEVO</td>
+      <td>0.03 - máximo</td>
+    </tr> 
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="2.0 - máximo" /></td>
+      <td>MIDEL USADO</td>
+      <td>2.0 - máximo</td>
+    </tr> 
+   
+    <!-- FIN MIDEL-->  
+
+    <!-- INICIO VEGETAL-->
+    <% elsif params[:transformer_oil_type_id].to_i == 5 or params[:transformer_oil_type_id].to_i == 6 %> 
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="0.06 - máximo" /></td>
+      <td>VEGETAL NUEVO</td>
+      <td>0.06 - máximo</td>
+    </tr> 
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="0.06 - máximo" /></td>
+      <td>VEGETAL ANTES DE ENERGIZAR </td>
+      <td>0.06 - máximo</td>
+    </tr> 
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="0.5 - máximo" /></td>
+      <td>VEGETAL USADO <=69 KV </td>
+      <td>0.5 - máximo</td>
+    </tr>
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="0.3 - máximo" /></td>
+      <td>VEGETAL USADO >69-230 KV </td>
+      <td>0.3 - máximo</td>
+    </tr>
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="0.3 - máximo" /></td>
+      <td>VEGETAL USADO >=230 KV </td>
+      <td>0.3 - máximo</td>
+    </tr>
+    <!-- FIN VEGETAL-->
+    <% else %>
+    <!-- INICIO SIN VALOR-->
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="-" /></td>
+      <td>SIN VALOR </td>
+      <td> - </td>
+    </tr>    
+    <% end %>
+  
+
+  <% end %>
+
+
+</tbody>
+</table>
+
+
+
+<input type="hidden" name="rem_report_detail[aci_ori]" id="save_value" />
+
+ 

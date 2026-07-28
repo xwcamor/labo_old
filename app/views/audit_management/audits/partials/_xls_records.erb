@@ -1,0 +1,31 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+</head>
+<body>
+<table>
+<thead>
+<tr align="center">
+<th bgcolor="D8D8D8">Fecha</th>
+<th bgcolor="D8D8D8">Usuario</th>
+<th bgcolor="D8D8D8">Acción</th>
+<th bgcolor="D8D8D8">Módulo</th>
+<th bgcolor="D8D8D8">Registro</th>
+<th bgcolor="D8D8D8">Parámetros</th>
+</tr>
+</thead>
+<tbody>
+<% @export_results.each do |array| %>
+<tr align="center" class="text-black">
+<td><%= array.str_created_at %></td>
+<td><%= array.user.str_complete_name %></td>
+<td><%= array.str_action %></td>
+<td><%= array.str_auditable_type %></td>
+<td><%= simple_format(array.str_auditable_type_details) %></td>
+<td><%= array.audited_changes %></td>
+</tr>
+<% end %>   
+</tbody>
+</table>

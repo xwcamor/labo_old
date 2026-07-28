@@ -1,0 +1,49 @@
+Data File C:\Chem32\1\Data\MUESTRAS 2023-03-20 2023-03-20 11-38-44\F-004-4-23-0164R.D
+Sample Name: 23-0164
+GC HS 7890 TOGA ABB 03/04/2023 2:37:45 PM Analista GC
+
+=====================================================================
+Acq. Operator   : Analista GC                    Seq. Line :   4
+Acq. Instrument : GC HS 7890 TOGA ABB             Location :   4  (F)
+Injection Date  : 20/03/2023 1:26:05 PM                Inj :   1
+                                                Inj Volume : 0 µl
+Acq. Method     : C:\Chem32\1\Data\MUESTRAS 2023-03-20 2023-03-20 11-38-44\ASTM 3612.M
+Last changed    : 20/03/2023 11:38:44 AM by Analista GC
+Analysis Method : C:\Chem32\1\Data\MUESTRAS 2023-03-20 2023-03-20 11-38-44\ASTM 3612.M (Sequence
+                  Method)
+Last changed    : 03/04/2023 2:37:17 PM by Analista GC
+                  (modified after loading)
+Method Info     : ASTM 3612
+
+Sample Info     : 8121809
+
+Additional Info : Peak(s) manually integrated
+=====================================================================
+                      External Standard Report                       
+=====================================================================
+
+Sorted By             :      Retention Time
+Calib. Data Modified  :      20/03/2023 2:12:29 PM
+Multiplier            :      1.0000
+Dilution              :      1.0000
+Do not use Multiplier & Dilution Factor with ISTDs
+
+Signal 1: FID1 A, Front Signal
+Signal 2: TCD2 B, Back Signal
+
+RetTime Sig Type     Area     Amt/Area    Amount   Grp   Name
+ [min]                                    [ppm]   
+-------|--|------|----------|----------|----------|--|---------------
+  1.901  1 MM     1.03060e4  2.10492e-1 2522.92272    CO2                                               
+  2.424  1 MM     1.29792e4  1.01223e-1 2070.53035    C2H4                                              
+  2.678  1 MM       29.27409 1.09794e-1    4.32942    C2H2                                              
+  2.929  1 MM     2397.50586 1.02566e-1  500.41372    C2H6                                              
+  3.857  2 BB       15.10286    9.26657   62.83836    H2                                                
+  4.177  2 MM     1857.36963   63.47858 5.68293e4     O2                                                
+  4.728  2 MM     5591.11621   94.21911 2.53913e5     N2                                                
+  5.625  1 BV     3753.85522 2.03729e-1  547.57598    CH4                                               
+  9.143  1 BV     1468.68176 2.05413e-1  163.81556    CO                                                
+Totals :                                3.16615e5 
+
+=====================================================================
+                          *** End of Report ***

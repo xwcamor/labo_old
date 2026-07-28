@@ -1,0 +1,572 @@
+<%#= @rem_report_detail.rem_report_id %>
+<%= f.fields_for :rem_report_details  do |nested_form| %>
+
+ 
+<% if @main_model.transformer_type_id == 1 or @main_model.transformer_type_id == 2 or @main_model.transformer_type_id == 3 or @main_model.transformer_type_id == 4 or @main_model.transformer_type_id == 5 or @main_model.transformer_type_id == 10  or @main_model.transformer_type_id == 11 or @main_model.transformer_type_id == 13 %>
+<div class="alert alert-success" style="display: none">
+  Se detectaron los valores de orientación correctamente.
+</div>
+<% else %>
+<div class="alert alert-danger" style="display: none">
+  No hay valores de Orientación para Transformadores de Tipo: <b><%= @main_model.transformer_type.name %></b> usando el Tipo de Aceite <b><%= @main_model.oil_type.name %></b><br>
+  Si no esá de acuerdo con los valores por favor edite el reporte y cambie el tipo de Transformador.
+</div>
+<% end%>
+ 
+
+<div class="row">
+  <div class="col-xl-6 pb-2">
+    <div class="row">
+      <div class="col-4 text-black"><b>Gases</b></div>
+      <div class="col-2 text-black"><b>Valor</b></div>
+      <div class="col-4 text-black">
+        <b>Valor de Orientación <a href="https://docs.google.com/spreadsheets/d/18ZnVKSIglnGM1fJK2RT2wmdDsbpx82yLBJLf2DTy7FQ/edit?usp=sharing" target="_blank"><i class="fa-solid fa-file-excel"></i>  </a>
+        </b>
+      </div>
+      <div class="col-2 text-black"><b>Resultado</b></div>
+    </div>
+
+    <% @word_removed = "(máximo)" %>
+
+    <!-- HIDROGENO -->
+    <div class="row align-items-center pb-2">
+      <div class="col-4 text-black">Hidrogeno (H2)</div>
+      <div class="col-2 text-black">
+          <!-- Busca el id de la columna -->
+          <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.cro_lab_detail_id, lab_category_sub_detail_id: 61 ) %>
+          <% if @lab_sub_detail.nil? %>
+            <%# RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Croma Hidrogeno" ) %>
+          <% else %>
+            <%= @lab_sub_detail.name rescue "" %>
+            <% RemReportDetail.update(@rem_report_detail.id , cro_val: @lab_sub_detail.name) %>
+          <% end %>
+      </div>
+      <div class="col-4 text-black">
+        <div class="row align-items-center">
+          <div class="col-9">
+            <input class="form-control text-black" data-parsley-required="true"  required="required" name="rem_report[rem_report_details_attributes][0][cro_ori]" value="<%= @rem_report_detail.cro_ori %>" placeholder="Hidrogeno (H2)">                   
+          </div>
+          <div class="col-2">
+            <a class="btn btn-xs btn-light" onclick="window.open('/conditions_management/cromas/<%= rem_report_detail.id %>/edit?transformer_oil_type_id=<%= @main_model.oil_type_id %>&transformer_type_id=<%= @main_model.transformer_type_id %>&hid_display=1','Ratting','width=750,height=500,left=250,top=200') "><i class="fa-solid fa-magnifying-glass"></i></a>
+          </div>
+        </div>        
+      </div>
+      <div class="col-2 text-black">
+        <% if rem_report_detail.cro_ori == "-" %> 
+          <% if rem_report_detail.cro_val.to_f < 1 %>
+            < 1  
+          <% else %>
+            <%= number_with_precision(rem_report_detail.cro_val, :precision => 1 ) %>
+          <% end %>   
+        <% else %>
+          <% if @rem_report_detail.cro_ori.present? %> 
+            <% @orientation_number_oxi =  (rem_report_detail.cro_ori.strip.delete! @word_removed ).to_f  %> 
+            <% if rem_report_detail.cro_val.to_f <= @orientation_number_oxi %>
+              <% if rem_report_detail.cro_val.to_f < 1 %>
+                < 1  
+              <% else %>
+                <%= number_with_precision(rem_report_detail.cro_val, :precision => 1 )%> 
+              <% end %>
+            <% else %>
+              <% @hid_error = 1 %>
+              <% if rem_report_detail.cro_val.to_f < 1 %>
+                 < 1  <i class="fa-thin fa-circle-exclamation fa-beat text-danger" title="Fuera del Límite"></i>
+              <% else %>
+                <%= number_with_precision(rem_report_detail.cro_val, :precision => 1 ) %> <i class="fa-thin fa-circle-exclamation fa-beat text-danger" title="Fuera del Límite"></i>
+              <% end %> 
+            <% end %>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+ 
+    <!-- OXIGENO -->
+    <div class="row align-items-center pb-2">
+      <div class="col-4 text-black">Oxígeno (O2)</div>
+      <div class="col-2 text-black">
+          <!-- Busca el id de la columna -->
+          <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.cro_lab_detail_id, lab_category_sub_detail_id: 62 ) %>
+          <% if @lab_sub_detail.nil? %>
+            <%# RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Croma Oxigeno" ) %>
+          <% else %>
+            <%= @lab_sub_detail.name rescue "" %>
+            <% RemReportDetail.update(@rem_report_detail.id , cro2_val: @lab_sub_detail.name) %>
+          <% end %>
+      </div>
+      <div class="col-4 text-black">
+        <div class="row align-items-center">
+          <div class="col-9">
+            <input class="form-control text-black" data-parsley-required="true"  required="required" name="rem_report[rem_report_details_attributes][0][cro2_ori]" value="-" placeholder="Oxígeno (O2)" readonly="true">                   
+          </div>
+          <div class="col-2">
+             
+          </div>
+        </div>        
+      </div>
+      <div class="col-2 text-black">
+        <% if rem_report_detail.cro2_val.to_f < 105.4 %>
+          < 105.4 
+        <% else %>
+          <%= number_with_precision(rem_report_detail.cro2_val, :precision => 1 ) %>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- NITROGENO -->
+    <div class="row align-items-center pb-2">
+      <div class="col-4 text-black">Nitrógeno (N2)</div>
+      <div class="col-2 text-black">
+          <!-- Busca el id de la columna -->
+          <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.cro_lab_detail_id, lab_category_sub_detail_id: 63 ) %>
+          <% if @lab_sub_detail.nil? %>
+            <%# RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Croma Nitrogeno" ) %>
+          <% else %>            
+            <%= @lab_sub_detail.name rescue "" %>
+            <% RemReportDetail.update(@rem_report_detail.id , cro3_val: @lab_sub_detail.name) %>
+          <% end %>
+      </div>
+      <div class="col-4 text-black">
+        <div class="row align-items-center">
+          <div class="col-9">
+            <input class="form-control text-black" data-parsley-required="true"  required="required" name="rem_report[rem_report_details_attributes][0][cro3_ori]" value="-" placeholder="Nitrógeno (N2)" readonly="true">                   
+          </div>
+          <div class="col-2">
+             
+          </div>
+        </div>        
+      </div>
+      <div class="col-2 text-black">
+        <% if rem_report_detail.cro3_val.to_f < 396.2 %>
+           < 396.2
+        <% else %>
+          <%= number_with_precision(rem_report_detail.cro3_val, :precision => 1  )%>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- METANO -->
+    <div class="row align-items-center pb-2">
+      <div class="col-4 text-black">Metano (CH4)</div>
+      <div class="col-2 text-black">
+          <!-- Busca el id de la columna -->
+          <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.cro_lab_detail_id, lab_category_sub_detail_id: 64 ) %>
+          <% if @lab_sub_detail.nil? %>
+            <%# RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Croma Metano" ) %>
+          <% else %>            
+            <%= @lab_sub_detail.name rescue "" %>
+            <% RemReportDetail.update(@rem_report_detail.id , cro4_val: @lab_sub_detail.name) %>
+          <% end %>
+      </div>
+      <div class="col-4 text-black">
+        <div class="row align-items-center">
+          <div class="col-9">
+            <input class="form-control text-black" data-parsley-required="true"  required="required" name="rem_report[rem_report_details_attributes][0][cro4_ori]" value="<%= @rem_report_detail.cro4_ori %>" placeholder="Metano (CH4)" >                   
+          </div>
+          <div class="col-2">
+            <a class="btn btn-xs btn-light" onclick="window.open('/conditions_management/cromas/<%= rem_report_detail.id %>/edit?transformer_oil_type_id=<%= @main_model.oil_type_id %>&transformer_type_id=<%= @main_model.transformer_type_id %>&met_display=1','Ratting','width=750,height=500,left=250,top=200') "><i class="fa-solid fa-magnifying-glass"></i></a>   
+          </div>
+        </div>        
+      </div>
+      <div class="col-2 text-black">
+        <% if rem_report_detail.cro4_ori == "-" %>  
+          <% if rem_report_detail.cro4_val.to_f < 0.3 %>
+             < 0.3
+          <% else %>
+            <%= number_with_precision(rem_report_detail.cro4_val, :precision => 1 ) %></b>
+          <% end %>     
+        <% else %>
+          <% if @rem_report_detail.cro4_ori.present? %> 
+            <% @orientation_number_met = (rem_report_detail.cro4_ori.strip.delete! @word_removed ).to_f  %> 
+            <% if rem_report_detail.cro4_val.to_f <= @orientation_number_met %>
+              <% if rem_report_detail.cro4_val.to_f < 0.3 %>
+                < 0.3
+              <% else %>
+                <%= number_with_precision(rem_report_detail.cro4_val, :precision => 1 ) %>
+              <% end %>
+            <% else %>
+              <% @met_error = 1 %>
+              <% if rem_report_detail.cro4_val.to_f < 0.3 %>
+                < 0.3 <i class="fa-thin fa-circle-exclamation fa-beat text-danger" title="Fuera del Límite"></i>
+              <% else %>
+                <%= number_with_precision(rem_report_detail.cro4_val, :precision => 1 ) %> <i class="fa-thin fa-circle-exclamation fa-beat text-danger" title="Fuera del Límite"></i>
+              <% end %>     
+            <% end %> 
+          <% end %> 
+        <% end %> 
+      </div>
+    </div>
+
+    <!-- MONOXIDO DE CARBONO -->
+    <div class="row align-items-center pb-2">
+      <div class="col-4 text-black">Monóxido de Carbono(CO)</div>
+      <div class="col-2 text-black">
+          <!-- Busca el id de la columna -->
+          <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.cro_lab_detail_id, lab_category_sub_detail_id: 65 ) %>
+          <% if @lab_sub_detail.nil? %>
+            <%# RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Croma Monoxido" ) %>
+          <% else %>            
+            <%= @lab_sub_detail.name rescue "" %> 
+            <% RemReportDetail.update(@rem_report_detail.id , cro5_val: @lab_sub_detail.name) %>
+          <% end %>
+      </div>
+      <div class="col-4 text-black">
+        <div class="row align-items-center">
+          <div class="col-9">
+            <input class="form-control text-black" data-parsley-required="true"  required="required" name="rem_report[rem_report_details_attributes][0][cro5_ori]" value="<%= @rem_report_detail.cro5_ori %>" placeholder="Monóxido de Carbono(CO)" >                   
+          </div>
+          <div class="col-2">
+            <a class="btn btn-xs btn-light" onclick="window.open('/conditions_management/cromas/<%= rem_report_detail.id %>/edit?transformer_oil_type_id=<%= @main_model.oil_type_id %>&transformer_type_id=<%= @main_model.transformer_type_id %>&mon_display=1','Ratting','width=750,height=500,left=250,top=200') "><i class="fa-solid fa-magnifying-glass"></i></a>   
+          </div>
+        </div>        
+      </div>
+      <div class="col-2 text-black">
+        <% if rem_report_detail.cro5_ori == "-" %>
+          <% if rem_report_detail.cro5_val.to_f < 0.3 %>
+            < 0.3 
+          <% else %>
+            <%= number_with_precision(rem_report_detail.cro5_val, :precision => 1 ) %>
+          <% end %>   
+        <% else %>
+          <% if @rem_report_detail.cro5_ori.present? %> 
+            <% @orientation_number_mon = (rem_report_detail.cro5_ori.strip.delete! @word_removed ).to_f  %> 
+            <% if rem_report_detail.cro5_val.to_f <= @orientation_number_mon %>
+              <% if rem_report_detail.cro5_val.to_f < 0.3 %>
+                < 0.3
+              <% else %>
+                <%= number_with_precision(rem_report_detail.cro5_val, :precision => 1 ) %>
+              <% end %>
+            <% else %>
+              <% @mon_error = 1 %>
+              <% if rem_report_detail.cro5_val.to_f < 0.3 %>
+                < 0.3 <i class="fa-thin fa-circle-exclamation fa-beat text-danger" title="Fuera del Límite"></i>
+              <% else %>
+                <%= number_with_precision(rem_report_detail.cro5_val, :precision => 1 ) %> <i class="fa-thin fa-circle-exclamation fa-beat text-danger" title="Fuera del Límite"></i>
+              <% end %>     
+            <% end %> 
+          <% end %> 
+        <% end %> 
+      </div>
+    </div>
+
+    <!-- DIOXIDO DE CARBONO -->
+    <div class="row align-items-center pb-2">
+      <div class="col-4 text-black">Dióxido de Carbono(CO2)</div>
+      <div class="col-2 text-black">
+          <!-- Busca el id de la columna -->
+          <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.cro_lab_detail_id, lab_category_sub_detail_id: 66 ) %>
+          <% if @lab_sub_detail.nil? %>
+            <%# RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Croma Dioxido" ) %>
+          <% else %>            
+            <%= @lab_sub_detail.name rescue "" %>
+            <% RemReportDetail.update(@rem_report_detail.id , cro6_val: @lab_sub_detail.name) %>
+          <% end %>
+      </div>
+      <div class="col-4 text-black">
+        <div class="row align-items-center">
+          <div class="col-9">
+            <input class="form-control text-black" data-parsley-required="true"  required="required" name="rem_report[rem_report_details_attributes][0][cro6_ori]" value="<%= @rem_report_detail.cro6_ori %>" placeholder="Dióxido de Carbono(CO2)" >                   
+          </div>
+          <div class="col-2">
+            <a class="btn btn-xs btn-light" onclick="window.open('/conditions_management/cromas/<%= rem_report_detail.id %>/edit?transformer_oil_type_id=<%= @main_model.oil_type_id %>&transformer_type_id=<%= @main_model.transformer_type_id %>&dio_display=1','Ratting','width=750,height=500,left=250,top=200') "><i class="fa-solid fa-magnifying-glass"></i></a>   
+          </div>
+        </div>        
+      </div>
+      <div class="col-2 text-black">
+        <% if rem_report_detail.cro6_ori == "-" %>  
+          <% if rem_report_detail.cro6_val.to_f < 4.0 %>
+            < 4.0 
+          <% else %>
+            <%= number_with_precision(rem_report_detail.cro6_val, :precision => 1 ) %>
+          <% end %> 
+        <% else %>
+          <% if @rem_report_detail.cro6_ori.present? %>
+            <% @orientation_number_dio = (rem_report_detail.cro6_ori.strip.delete! @word_removed ).to_f  %> 
+            <% if rem_report_detail.cro6_val.to_f <= @orientation_number_dio %>
+              <% if rem_report_detail.cro6_val.to_f < 4.0 %>
+                < 4.0
+              <% else %>
+                <%= number_with_precision(rem_report_detail.cro6_val, :precision => 1 ) %>
+              <% end %>
+            <% else %>
+              <% @dio_error = 1 %>
+              <% if rem_report_detail.cro6_val.to_f < 4.0 %>
+                < 4.0 <i class="fa-thin fa-circle-exclamation fa-beat text-danger" title="Fuera del Límite"></i>
+              <% else %>
+                <%= number_with_precision(rem_report_detail.cro6_val, :precision => 1 ) %> <i class="fa-thin fa-circle-exclamation fa-beat text-danger" title="Fuera del Límite"></i>
+              <% end %>     
+            <% end %> 
+          <% end %> 
+        <% end %> 
+      </div>
+    </div>
+
+    <!-- ETILENO -->
+    <div class="row align-items-center pb-2">
+      <div class="col-4 text-black">Etileno (C2H4)</div>
+      <div class="col-2 text-black">
+          <!-- Busca el id de la columna -->
+          <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.cro_lab_detail_id, lab_category_sub_detail_id: 67 ) %>
+          <% if @lab_sub_detail.nil? %>
+            <%# RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Croma Etileno" ) %>
+          <% else %>            
+            <%= @lab_sub_detail.name rescue "" %>
+            <% RemReportDetail.update(@rem_report_detail.id , cro7_val: @lab_sub_detail.name) %>
+          <% end %>
+      </div>
+      <div class="col-4 text-black">
+        <div class="row align-items-center">
+          <div class="col-9">
+            <input class="form-control text-black" data-parsley-required="true"  required="required" name="rem_report[rem_report_details_attributes][0][cro7_ori]" value="<%= @rem_report_detail.cro7_ori %>" placeholder="Etileno (C2H4)" >                   
+          </div>
+          <div class="col-2">
+            <a class="btn btn-xs btn-light" onclick="window.open('/conditions_management/cromas/<%= rem_report_detail.id %>/edit?transformer_oil_type_id=<%= @main_model.oil_type_id %>&transformer_type_id=<%= @main_model.transformer_type_id %>&eti_display=1','Ratting','width=750,height=500,left=250,top=200') "><i class="fa-solid fa-magnifying-glass"></i></a>   
+          </div>
+        </div>        
+      </div>
+      <div class="col-2 text-black">
+        <% if rem_report_detail.cro7_ori == "-" %>  
+          <% if rem_report_detail.cro7_val.to_f < 0.3 %>
+            < 0.3
+          <% else %>
+            <%= number_with_precision(rem_report_detail.cro7_val, :precision => 1 ) %>
+          <% end %>   
+        <% else %>
+          <% if @rem_report_detail.cro7_ori.present? %>
+            <% @orientation_number_eti = (rem_report_detail.cro7_ori.strip.delete! @word_removed ).to_f  %> 
+            <% if rem_report_detail.cro7_val.to_f <= @orientation_number_eti %>
+              <% if rem_report_detail.cro7_val.to_f < 0.3 %>
+                < 0.3
+              <% else %>
+                <%= number_with_precision(rem_report_detail.cro7_val, :precision => 1 ) %>
+              <% end %>
+            <% else %>
+              <% @eti_error = 1 %>
+              <% if rem_report_detail.cro7_val.to_f < 0.3 %>
+                < 0.3 <i class="fa-thin fa-circle-exclamation fa-beat text-danger" title="Fuera del Límite"></i>
+              <% else %>
+                <%= number_with_precision(rem_report_detail.cro7_val, :precision => 1 ) %> <i class="fa-thin fa-circle-exclamation fa-beat text-danger" title="Fuera del Límite"></i>
+              <% end %>     
+            <% end %> 
+          <% end %> 
+        <% end %>
+      </div>
+    </div>
+
+    <!-- ETANO -->
+    <div class="row align-items-center pb-2">
+      <div class="col-4 text-black">Etano (C2H6)</div>
+      <div class="col-2 text-black">
+          <!-- Busca el id de la columna -->
+          <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.cro_lab_detail_id, lab_category_sub_detail_id: 68 ) %>
+          <% if @lab_sub_detail.nil? %>
+            <%# RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Croma Etano" ) %>
+          <% else %>            
+            <%= @lab_sub_detail.name rescue "" %>
+            <% RemReportDetail.update(@rem_report_detail.id , cro8_val: @lab_sub_detail.name) %>
+          <% end %>
+      </div>
+      <div class="col-4 text-black">
+        <div class="row align-items-center">
+          <div class="col-9">
+            <input class="form-control text-black" data-parsley-required="true"  required="required" name="rem_report[rem_report_details_attributes][0][cro8_ori]" value="<%= @rem_report_detail.cro8_ori %>" placeholder="Etano (C2H6)" >                   
+          </div>
+          <div class="col-2">
+            <a class="btn btn-xs btn-light" onclick="window.open('/conditions_management/cromas/<%= rem_report_detail.id %>/edit?transformer_oil_type_id=<%= @main_model.oil_type_id %>&transformer_type_id=<%= @main_model.transformer_type_id %>&eta_display=1','Ratting','width=750,height=500,left=250,top=200') "><i class="fa-solid fa-magnifying-glass"></i></a>   
+          </div>
+        </div>        
+      </div>
+      <div class="col-2 text-black">
+        <% if rem_report_detail.cro8_ori == "-" %>
+          <% if rem_report_detail.cro8_val.to_f < 0.3 %>
+            < 0.3 
+          <% else %>
+            <%= number_with_precision(rem_report_detail.cro8_val, :precision => 1 ) %>
+          <% end %>   
+        <% else %>
+          <% if @rem_report_detail.cro8_ori.present? %>
+            <% @orientation_number_eta = (rem_report_detail.cro8_ori.strip.delete! @word_removed ).to_f  %> 
+            <% if rem_report_detail.cro8_val.to_f <= @orientation_number_eta %>
+              <% if rem_report_detail.cro8_val.to_f < 0.3 %>
+                < 0.3
+              <% else %>
+                <%= number_with_precision(rem_report_detail.cro8_val, :precision => 1 ) %>
+              <% end %>
+            <% else %>
+              <% @eta_error = 1 %> 
+              <% if rem_report_detail.cro8_val.to_f < 0.3 %>
+                < 0.3 <i class="fa-thin fa-circle-exclamation fa-beat text-danger" title="Fuera del Límite"></i>
+              <% else %>
+                <%= number_with_precision(rem_report_detail.cro8_val, :precision => 1 ) %> <i class="fa-thin fa-circle-exclamation fa-beat text-danger" title="Fuera del Límite"></i>
+              <% end %>     
+            <% end %> 
+          <% end %> 
+        <% end %>
+      </div>
+    </div>
+
+    <!-- ACETILENO -->
+    <div class="row align-items-center pb-2">
+      <div class="col-4 text-black">Acetileno (C2H2)</div>
+      <div class="col-2 text-black">
+          <!-- Busca el id de la columna -->
+          <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.cro_lab_detail_id, lab_category_sub_detail_id: 69 ) %>
+          <% if @lab_sub_detail.nil? %>
+            <%# RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Croma Acetileno" ) %>
+          <% else %>                
+            <%= @lab_sub_detail.name rescue "" %>
+            <% RemReportDetail.update(@rem_report_detail.id , cro9_val: @lab_sub_detail.name) %>
+          <% end %>
+      </div>
+      <div class="col-4 text-black">
+        <div class="row align-items-center">
+          <div class="col-9">
+            <input class="form-control text-black" data-parsley-required="true"  required="required" name="rem_report[rem_report_details_attributes][0][cro9_ori]" value="<%= @rem_report_detail.cro9_ori %>" placeholder="Acetileno (C2H2)" >                   
+          </div>
+          <div class="col-2">
+            <a class="btn btn-xs btn-light" onclick="window.open('/conditions_management/cromas/<%= rem_report_detail.id %>/edit?transformer_oil_type_id=<%= @main_model.oil_type_id %>&transformer_type_id=<%= @main_model.transformer_type_id %>&ace_display=1','Ratting','width=750,height=500,left=250,top=200') "><i class="fa-solid fa-magnifying-glass"></i></a>   
+          </div>
+        </div>        
+      </div>
+      <div class="col-2 text-black">
+        <% if rem_report_detail.cro9_ori == "-" %>  
+          <% if rem_report_detail.cro9_val.to_f < 0.4 %>
+            < 0.4
+          <% else %>
+            <%= number_with_precision(rem_report_detail.cro9_val, :precision => 1 ) %>
+          <% end %> 
+        <% else %>
+          <% if @rem_report_detail.cro9_ori.present? %>
+            <% @orientation_number_ace = (rem_report_detail.cro9_ori.strip.delete! @word_removed ).to_f  %> 
+            <% if rem_report_detail.cro9_val.to_f <= @orientation_number_ace %>
+              <% if rem_report_detail.cro9_val.to_f < 0.4 %>
+                < 0.4
+              <% else %>
+                <%= number_with_precision(rem_report_detail.cro9_val, :precision => 1 ) %>
+              <% end %>
+            <% else %>
+              <% @ace_error = 1 %>             
+              <% if rem_report_detail.cro9_val.to_f < 0.4 %>
+                < 0.4 <i class="fa-thin fa-circle-exclamation fa-beat text-danger" title="Fuera del Límite"></i>
+              <% else %>
+                <%= number_with_precision(rem_report_detail.cro9_val, :precision => 1 ) %> <i class="fa-thin fa-circle-exclamation fa-beat text-danger" title="Fuera del Límite"></i>
+              <% end %>     
+            <% end %> 
+          <% end %> 
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Tot. Gases Combustibles -->
+    <div class="row align-items-center pb-2" style="display: none">
+      <div class="col-4 text-black">Tot. Gases Combustibles</div>
+      <div class="col-2 text-black">
+          <!-- Busca el id de la columna -->
+          <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.cro_lab_detail_id, lab_category_sub_detail_id: 70 ) %>
+          <% if @lab_sub_detail.nil? %>
+            <%# RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Total G.Combustibles" ) %>
+          <% else %>           
+            <%= @lab_sub_detail.name rescue "" %>
+            <% RemReportDetail.update(@rem_report_detail.id , cro10_val: @lab_sub_detail.name) %>
+          <% end %>
+      </div>
+      <div class="col-4 text-black">
+         
+      </div>
+      <div class="col-2 text-black">
+        <%= number_with_precision(rem_report_detail.cro10_val, :precision => 1 ) %>
+      </div>
+    </div>
+
+    <!-- Total de Gases -->
+    <div class="row align-items-center pb-2 pt-2" style="display: none">
+      <div class="col-4 text-black">Total de Gases</div>
+      <div class="col-2 text-black">
+          <!-- Busca el id de la columna -->
+          <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.cro_lab_detail_id, lab_category_sub_detail_id: 71 ) %>
+          <% if @lab_sub_detail.nil? %>
+            <%# RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Total Gases" ) %>
+          <% else %>           
+            <%= @lab_sub_detail.name rescue "" %>
+            <% RemReportDetail.update(@rem_report_detail.id , cro11_val: @lab_sub_detail.name) %>
+          <% end %>
+      </div>
+      <div class="col-4 text-black">
+         
+      </div>
+      <div class="col-2 text-black">
+        <%= number_with_precision(rem_report_detail.cro11_val, :precision => 1 ) %>
+      </div>
+    </div>          
+ 
+  </div>
+
+  <div class="col-xl-6">
+    <div class="row text-black">
+      <div class="col-xl-6 pb-2">
+        <b>Fecha de Análisis </b>
+        <% if @rem_report_detail.cro_date.nil? %>
+        <input class="form-control text-black" data-parsley-required="true" value="<%=@rem_report_detail.cro_lab_detail.lab.date_rehearsal rescue "" %>" type="date" name="rem_report[rem_report_details_attributes][0][cro_date]" >
+        <% else %>
+        <%= nested_form.date_field :cro_date, class: "form-control text-black",'data-parsley-required'=>"true" %>
+        <% end %>
+      </div>
+      <div class="col-xl-6 pb-2">
+        <b>Norma</b>
+        <%= nested_form.select :cro_norm_id, @norms.collect { |t| [t.name,t.id]},{prompt: "Requerido."},class: "form-control default-select2 text-black",'data-parsley-required'=>"true" , :style=>"width: 100%",:required=> true    %>
+      </div>      
+    </div>      
+    <%# @cro_temperature = CroTemperature.where("deleted=0").order("date_temperature DESC").first %>
+    <% if @rem_report_detail.cro_lab_pre.nil? %>
+    <% @cro_temperature = CroTemperature.where("deleted=0 AND date_temperature = ?",@rem_report_detail.cro_lab_detail.lab.date_rehearsal ).order("date_temperature DESC").first rescue "" %>
+    <% end %>    
+    <div class="row text-black">
+      <div class="col-xl-4 pb-2">
+        <b>Presión Atmosférica Lab (hPa)</b>
+        <% if @rem_report_detail.cro_lab_pre.nil? %>
+        <input class="form-control text-black" data-parsley-required="true" data-parsley-type="number" required="required" placeholder="Requerido" type="text" name="rem_report[rem_report_details_attributes][0][cro_lab_pre]" value="<%= @cro_temperature.cro_lab_pre rescue "" %>" >
+        <% else %>        
+        <%= nested_form.text_field :cro_lab_pre ,class: "form-control text-black",'data-parsley-required'=>"true"  ,:required=> true, :placeholder => "Presión Atmosférica Lab (hPa)"  %>
+        <% end %>
+      </div>  
+      <div class="col-xl-4 pb-2">
+        <b>Temperatura Lab (°C)</b>
+        <% if @rem_report_detail.cro_lab_pre.nil? %>
+        <input class="form-control text-black" data-parsley-required="true" data-parsley-type="number" required="required" placeholder="Requerido" type="text" name="rem_report[rem_report_details_attributes][0][cro_lab_tem]" value="<%= @cro_temperature.cro_lab_tem rescue ""  %>" >
+        <% else %>          
+        <%= nested_form.text_field :cro_lab_tem ,class: "form-control text-black",'data-parsley-required'=>"true"  ,:required=> true , :placeholder => "Temperatura Lab (°C)" %>
+        <% end %>
+      </div>  
+      <div class="col-xl-4 pb-2">
+        <b>Humedad Relativa Lab (%HR)</b>
+        <% if @rem_report_detail.cro_lab_pre.nil? %>
+        <input class="form-control text-black" data-parsley-required="true" data-parsley-type="number" required="required" placeholder="Requerido" type="text" name="rem_report[rem_report_details_attributes][0][cro_lab_hum]" value="<%= @cro_temperature.cro_lab_hum rescue ""  %>" >
+        <% else %>          
+        <%= nested_form.text_field :cro_lab_hum ,class: "form-control text-black",'data-parsley-required'=>"true"  ,:required=> true, :placeholder => "Humedad Relativa Lab (%HR)"  %>
+        <% end %>
+      </div>      
+    </div>  
+    <div class="row text-black pt-2 pb-3">
+      <b>Análisis de Resultado <a href="https://docs.google.com/spreadsheets/d/1fMBsyPOkHovz5enz0GQu5cCaevOf_Tfre5osbQeAxYs/edit?usp=sharing" target="_blank"><i class="fa-solid fa-file-excel"></i>  </a></b>
+      <textarea id="textarea_npsp2" rows="7" class="form-control text-black" data-parsley-required="true"  required="required" name="rem_report[rem_report_details_attributes][0][cro_comment]">
+        <% if @rem_report_detail.cro_comment.nil? or @rem_report_detail.cro_comment == "" %>
+        <%= render partial: "im_management/rem_reports/partials/form_add_details_cromas_default_values" %>
+        <% else %>
+        <%= @rem_report_detail.cro_comment %>
+        <% end %>
+      </textarea>
+    </div>
+
+    <button id="button_save" name="button" type="submit" class="btn btn-primary">
+      <i class="fa-solid fa-floppy-disk"></i> Guardar Valores Cromatográficos
+    </button>    
+  </div>
+</div>
+<% end %>
+
+<script>
+function rm2() {
+ var ta2 = document.getElementById("textarea_npsp2");
+ ta2.value = ta2.value.replace(/^\s*|\s*$/g,"");   
+}
+window.onload=rm2();
+</script>     

@@ -1,0 +1,59 @@
+<%= flash_messages %>
+ 
+<table id="data-table-buttons-filter" class="table table-hover align-middle">
+  <thead>
+    <tr valign="middle" align="center" class="text-center">
+      <th>Tipo</th>
+      <% @lab_category_sub_details.each do |lab_category_sub_detail| %>
+      <th><%= simple_format(lab_category_sub_detail.name) %></th>
+      <% end %>
+      <th>Creado Por</th> 
+      <th data-orderable="false" class="sorting_disabled">Acciones</th>   
+    </tr>
+    <tr valign="middle" align="center" class="filter_row">
+      <th>Buscar</th>
+      <% @lab_category_sub_details.each do |lab_category_sub_detail| %>
+      <th>Buscar</th>
+      <% end %>        
+      <th>Buscar</th>    
+      <td></td> 
+    </tr>    
+  </thead>
+  <tbody>
+    <% @lab_details.each do |lab_detail|%>
+    <tr class="text-black text-center" valign="middle">
+      <td><%= lab_detail.lab_detail_type.name %></td>
+      <% @lab_sub_details = LabSubDetail.joins(:lab_category_sub_detail).where("lab_category_sub_details.deleted=0 AND lab_sub_details.deleted=0 AND lab_detail_id = ?",lab_detail.id ).order("lab_category_sub_details.num_pos")%>
+      <% @lab_sub_details.each do |sub_detail|%>
+      <td>
+        <% @html_tag = sub_detail.lab_category_sub_detail.lab_category_sub_detail_type_id %>
+        <!-- HTML TAGS: INPUT =1,2   SELECT: 3     DATE: 4 -->
+        <% if @html_tag.to_i == 1 or @html_tag.to_i == 2 %>
+          <%= sub_detail.str_two_values.html_safe %> 
+        <% elsif @html_tag.to_i == 3 %>
+          <% @option = LabCategorySubDetailOption.find(sub_detail.name) %>
+          <%= @option.name %> 
+        <% elsif @html_tag.to_i == 4 %>
+          <% @date = sub_detail.name.to_datetime %><%= @date.strftime("%d-%m-%Y %H:%M:%S") %>          
+        <% end %>
+          
+      </td>
+      <% end %>
+      <td><%= lab_detail.user.str_complete_name %></td>
+      <td data-orderable="false" class="sorting_disabled">
+        <div class="btn-group">
+
+     
+       
+          <a href="<%= @main_url %>/<%= params[:id].to_s %>/lab_details/<%= lab_detail.id %>/edit" class="btn btn-xs bg-warning text-white" type="button" title="Editar" ><i class='fa fa-pencil text-white'></i> </a>
+
+          <a href="<%= @main_url %>/<%= params[:id].to_s %>/lab_details/<%= lab_detail.id %>/delete" class="btn btn-xs bg-danger text-white" type="button" title="Eliminar" ><i class='fa fa-trash text-white'></i> </a>
+
+        
+ 
+        </div>
+      </td>        
+    </tr>
+    <% end %>
+  </tbody>
+</table>

@@ -1,0 +1,210 @@
+<h1>CONTENIDO DE AGUA</h1>
+
+<table class="table table-bordered table-sm text-black">
+<thead>
+ <tr>
+ 	<th class="text-center">Usar</th>
+ 	<th>Descripción</th>
+ 	<th>Valor</th>
+ </tr>	
+</thead>
+<tbody>
+  <!-- INICIO CONMUTADOR-->
+  <% if params[:transformer_type_id].to_i == 10 %>
+  <tr>
+    <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="20.0 - máximo" /></td>
+    <td>CONMUTADOR NUEVO ≤69 KV</td>
+    <td>20.0 - máximo</td>
+  </tr>
+
+  <tr>
+    <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="10.0 - máximo" /></td>
+    <td>CONMUTADOR NUEVO >69 KV</td>
+    <td>10.0 - máximo</td>
+  </tr>
+
+  <tr>
+    <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="40.0 - máximo" /></td>
+    <td>CONMUTADOR EN SERVICIO NEUTRAL </td>
+    <td>40.0 - máximo</td>
+  </tr>
+
+  <tr>
+    <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="30.0 - máximo" /></td>
+    <td>CONMUTADOR EN SERVICIO ≤69 KV </td>
+    <td>30.0 - máximo</td>
+  </tr>
+
+  <tr>
+    <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="25.0 - máximo" /></td>
+    <td>CONMUTADOR EN SERVICIO >69 KV </td>
+    <td>25.0 - máximo</td>
+  </tr>  
+  <!-- FIN CONMUTADOR-->  
+  <% else %>  
+    <!-- INICIO MINERAL-->
+    <% if params[:transformer_oil_type_id].to_i == 1 %> 
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="35.0 - máximo" /></td>
+      <td>MINERAL NUEVO</td>
+      <td>35.0 - máximo</td>
+    </tr>
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="20.0 - máximo" /></td>
+      <td>MINERAL ANTES DE ENERGIZAR ≤69 KV</td>
+      <td>20.0 - máximo</td>
+    </tr>
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="10.0 - máximo" /></td>
+      <td>MINERAL ANTES DE ENERGIZAR >69-<230KV</td>
+      <td>10.0 - máximo</td>
+    </tr>
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="10.0 - máximo" /></td>
+      <td>MINERAL ANTES DE ENERGIZAR ≥230-<345KV</td>
+      <td>10.0 - máximo</td>
+    </tr>    
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="35.0 - máximo" /></td>
+      <td>MINERAL EN SERVICIO ≤69 KV </td>
+      <td>35.0 - máximo</td>
+    </tr>
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="25.0 - máximo" /></td>
+      <td>MINERAL EN SERVICIO >69-<230KV </td>
+      <td>25.0 - máximo</td>
+    </tr>
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="20.0 - máximo" /></td>
+      <td>MINERAL EN SERVICIO ≥230</td>
+      <td>20.0 - máximo</td>
+    </tr>  
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="35.0 - máximo" /></td>
+      <td>MINERAL TRATADO ≤69 KV </td>
+      <td>35.0 - máximo</td>
+    </tr> 
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="20.0 - máximo" /></td>
+      <td>MINERAL TRATADO >69-<230KV </td>
+      <td>20.0 - máximo</td>
+    </tr> 
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="15.0 - máximo" /></td>
+      <td>MINERAL TRATADO ≥230 </td>
+      <td>15.0 - máximo</td>
+    </tr>         
+    <!-- FIN MINERAL-->
+
+    <!-- INICIO SILICONA-->
+    <% elsif params[:transformer_oil_type_id].to_i == 4 %> 
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="50.0 - máximo" /></td>
+      <td>SILICONA NUEVO</td>
+      <td>50.0 - máximo</td>
+    </tr>  
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="50.0 - máximo" /></td>
+      <td>SILICONA NUEVO EN TRAFO</td>
+      <td>50.0 - máximo</td>
+    </tr> 
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="100.0 - máximo" /></td>
+      <td>SILICONA USADO</td>
+      <td>100.0 - máximo</td>
+    </tr> 
+    
+    <!-- FIN SILICONA-->
+
+    <!-- INICIO MIDEL-->
+    <% elsif params[:transformer_oil_type_id].to_i == 7 %> 
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="200.0 - máximo" /></td>
+      <td>MIDEL NUEVO</td>
+      <td>200.0 - máximo</td>
+    </tr> 
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="400.0 - máximo" /></td>
+      <td>MIDEL USADO</td>
+      <td>400.0 - máximo</td>
+    </tr> 
+   
+    <!-- FIN MIDEL-->  
+
+    <!-- INICIO VEGETAL-->
+    <% elsif params[:transformer_oil_type_id].to_i == 5 or params[:transformer_oil_type_id].to_i == 6 %> 
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="200.0 - máximo" /></td>
+      <td>VEGETAL NUEVO</td>
+      <td>200.0 - máximo</td>
+    </tr> 
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="300.0 - máximo" /></td>
+      <td>VEGETAL ANTES DE ENERGIZAR ≤69 KV</td>
+      <td>300.0 - máximo</td>
+    </tr> 
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="150.0 - máximo" /></td>
+      <td>VEGETAL ANTES DE ENERGIZAR >69-230 KV</td>
+      <td>150.0 - máximo</td>
+    </tr> 
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="100.0 - máximo" /></td>
+      <td>VEGETAL ANTES DE ENERGIZAR ≥230 KV</td>
+      <td>100.0 - máximo</td>
+    </tr>     
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="450.0 - máximo" /></td>
+      <td>VEGETAL USADO <=69 KV </td>
+      <td>450.0 - máximo</td>
+    </tr>
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="350.0 - máximo" /></td>
+      <td>VEGETAL USADO >69-230 KV </td>
+      <td>350.0 - máximo</td>
+    </tr>
+
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="200.0 - máximo" /></td>
+      <td>VEGETAL USADO >=230 KV </td>
+      <td>200.0 - máximo</td>
+    </tr>
+    <!-- FIN VEGETAL-->
+    <% else %>
+    <!-- INICIO SIN VALOR-->
+    <tr>
+      <td class="text-center"><input type="radio" name="radiogroup" class="radiogroup" value="-" /></td>
+      <td>SIN VALOR </td>
+      <td> - </td>
+    </tr>    
+    <% end %>
+  
+
+  <% end %>
+
+
+</tbody>
+</table>
+
+
+
+<input type="hidden" name="rem_report_detail[agu_ori]" id="save_value" />
+
+ 

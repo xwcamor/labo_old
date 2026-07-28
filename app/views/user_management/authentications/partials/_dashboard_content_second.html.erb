@@ -1,0 +1,43 @@
+<div class="row"> 
+
+	<% @lab_category_detail_types = LabCategoryDetailType.where("deleted=0")%>
+	<% @lab_category_detail_types.each_with_index do |lab_category_detail_type,index|%>
+
+	<div class="col-xl-3 pb-1">
+		<div class="card text-black mb-1 mb-xl-1 border border-dark">
+			<div class="p-3 text-center">
+				<span class="display-5 counter-count">
+					<% @unconfirmed_module_type =  Lab.joins(:lab_category_detail).where("labs.deleted=0 AND labs.state= 1 AND lab_category_details.lab_category_detail_type_id = ?",lab_category_detail_type.id ) %>
+					<% if @unconfirmed_module_type.present? %>
+					<%= @unconfirmed_module_type.size %> 
+					<% else %>
+					0
+					<% end %>
+				</span>
+				<p><i class="fa-regular fa-triangle-exclamation"></i> <%= lab_category_detail_type.name %> (pendiente de bloquear)</p>
+			</div>
+		</div>           
+	</div>
+
+
+	<% end %>
+</div>  
+
+<div class="row"> 
+    <% @missing_data.each_with_index do |lab_detail,index| %>
+    
+	<div class="col-xl-3 pb-1">
+		<a href="/pr_management/templates/lab_category_details/<%= lab_detail.modulo_id %>/labs" style="text-decoration:none" >
+		<div class="card text-black mb-1 mb-xl-1 border border-dark">
+			<div class="p-3 text-center">
+				<h1>
+				<%= lab_detail.modulo_name %></h1>
+				<p><i class="fa-regular fa-triangle-exclamation"></i>  Revisar Campos Vacios</p>
+			</div>
+		</div>    
+		</a>       
+	</div>
+    
+	<% end %>
+
+</div>  

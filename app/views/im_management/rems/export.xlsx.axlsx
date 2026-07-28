@@ -1,0 +1,47 @@
+wb = xlsx_package.workbook
+styles = wb.styles
+
+# Definir estilos
+header_style = styles.add_style(
+  bg_color: "000000", 
+  fg_color: "FFFFFF", 
+  b: true, 
+  alignment: { horizontal: :center },
+  border: { style: :thin, color: "000000" }
+)
+
+centered_style = styles.add_style(
+  alignment: { horizontal: :center },
+  border: { style: :thin, color: "000000" }
+)
+
+wb.add_worksheet(name: "Registros") do |sheet|
+  # Añadir fila de encabezado con estilo
+  sheet.add_row [
+    "Fecha de Recepción", "Fecha de Entrega", "Días Restantes", 
+    "Muestra Extraída por", "Nº Orden de Servicio", "Cliente", 
+    "Autoriza el ingreso de la muestra", "Total de Muestras Generadas", 
+    "Nº Series Asignados", "Pruebas Asignadas", "Valores Asignados", 
+    "Reportes Asignados", "Prioridad", "Estado"
+  ], style: header_style
+
+  # Añadir filas de datos con estilo centrado y bordes
+  @export_results.each do |array|
+    sheet.add_row [
+      array.str_date_received.encode('UTF-8'),
+      (array.str_date_deliver.encode('UTF-8') rescue "-"),
+      (array.state == 0 ? array.days_remaining : '').to_s.encode('UTF-8'),
+      array.sampler.name.encode('UTF-8'),
+      (array.num_os.to_s.blank? ? "Pendiente" : array.num_os).encode('UTF-8'),
+      (array.customer.name.encode('UTF-8') rescue ""),
+      array.rem_user_signature.name.encode('UTF-8'),
+      array.qty_num_test.to_s.encode('UTF-8'),
+      (array.correlative_confirmed.to_i == 1 ? array.str_tr_icon_text.encode('UTF-8') : array.str_correlative_icon_text.encode('UTF-8')),
+      (array.correlative_confirmed.to_i == 1 ? array.str_tk_icon_text.encode('UTF-8') : array.str_correlative_icon_text.encode('UTF-8')),
+      (array.correlative_confirmed.to_i == 1 ? array.str_va_icon_text.encode('UTF-8') : array.str_correlative_icon_text.encode('UTF-8')),
+      array.str_type_report_icon_text.encode('UTF-8'),
+      (array.is_urgent.to_i == 0 ? "Normal" : "Urgente").encode('UTF-8'),
+      array.str_state_report.encode('UTF-8')
+    ], style: centered_style
+  end
+end

@@ -1,0 +1,75 @@
+<table id="data-table-buttons-filter" class="table  table-hover">
+  <thead>
+    <tr class="text-center">
+      <th>País</th>
+      <th>Foto</th>
+      <th>Usuario</th>
+      <th>Email</th>
+      <th>Nombres</th>
+      <th>Apellidos</th>
+      <th>Perfil</th>
+     
+      <th>Estado</th>
+      <th data-orderable="false" class="sorting_disabled">Acciones</th>
+    </tr>
+    <tr  class="text-center filter_row">
+      <th>Buscar</th>
+      <td> </td>
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <th>Buscar</th> 
+      <th>Buscar</th>     
+      <th>Buscar</th>
+      <td></td>
+    </tr>            
+  </thead>
+  <tbody>
+    <% @list_users.each do |user| %>
+    <tr class="text-center text-black">
+
+      <td><div class="flag-icon flag-icon-<%= user.country.short_name.downcase rescue ""%> "></div><span style="display: none"><%= user.country.name rescue ""%></span></td> 
+      <td>
+        <% if user.avatar_url %>
+        <%= image_tag(user.avatar_url, :size => "40x40") %>
+        <% else %>
+
+        <i class="fa fa-user-secret fa-2x"></i>
+
+        <% end %>
+      </td>
+      <td><%= user.username %></td>
+      <td><%= user.email %></td>
+      <td><%= user.name %></td>
+      <td><%= user.lastname1 %></td>
+      <td><%= user.profile.name rescue "" %></td>
+     
+      <td><%= user.str_state %></td>
+      <td>
+        <div class="widget-list-action">
+          <a href="#" data-bs-toggle="dropdown" class="text-gray-500" aria-expanded="false"><i class="fa fa-ellipsis-h fs-14px"></i></a>
+          <div class="dropdown-menu dropdown-menu-end" style="">  
+            <% if @user_permission.include?(4) %>
+            <%= link_to "<i class='fa fa-eye'></i> Ver Usuario".html_safe, [:user_management, user] ,{:title=>"Ver",class: "dropdown-item"} %>
+            <% end %>
+
+            <% if @user_permission.include?(5) %>
+            <%= link_to "<i class='fa fa-pencil'></i> Editar Usuario".html_safe, [:edit, :user_management, user] ,{:title=>"Editar",:class=>"dropdown-item"} %>
+            <% end %>     
+
+            <% if @user_permission.include?(7) %>
+            <%= link_to "<i class='fa fa-key'></i> Cambiar Contraseña".html_safe, user_management_user_change_password_path( user.id) ,{:title=>"Contraseña",:class=>"dropdown-item"} %>
+            <% end %>    
+
+            <div class="dropdown-divider"></div>
+            <% if @user_permission.include?(6) %>
+            <%= link_to "<i class='fa fa-trash'></i> Eliminar Usuario".html_safe, [:user_management, user], method: :delete, data: {confirm: "¿Estás seguro?"},class: "dropdown-item bg-danger text-white"  %>
+            <% end %>                    
+          </div>                
+
+
+        </td>
+      </tr>
+      <% end %>                  
+    </tbody>
+</table>

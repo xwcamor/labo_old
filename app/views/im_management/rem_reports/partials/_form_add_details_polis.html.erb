@@ -1,0 +1,98 @@
+<%#= @rem_report_detail.rem_report_id %>
+<%= f.fields_for :rem_report_details  do |nested_form| %>
+
+<div class="row">
+ <div class="col-xl-3">
+  <table class="table  text-black   table-bordered text-center">
+    <tbody>
+      <tr class="bg-light text-black">
+        <td><b>Grado de Polimerización</b></td>
+      </tr>
+      <tr>
+        <td>
+          <!-- Busca el id de la columna -->
+          <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.pol_lab_detail_id, lab_category_sub_detail_id: 175 ) %>
+          <% if @lab_sub_detail.nil? %>
+            <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Polimerización" ) %>
+          <% else %>            
+            <%= @pol_value= @lab_sub_detail.name rescue "" %>
+            <% RemReportDetail.update(@rem_report_detail.id , pol_val: @lab_sub_detail.name) %>
+            <!-- INICIO condiciones adicionales -->
+            <%# @lab_sub_detail.name.to_f  %>
+            <% if @lab_sub_detail.name.to_f >= 1000 %>
+             <% @ori_value = "1000 A 1200 (CONDICIÓN: NUEVO)" %>
+            <% RemReportDetail.update(@rem_report_detail.id , pol_ori: @ori_value) %>
+            <% end %>
+            <% if @lab_sub_detail.name.to_f >= 650 && @lab_sub_detail.name.to_f < 1000 %>
+             <% @ori_value = "650 A 1000 (CONDICIÓN: BUENO)" %>
+            <% RemReportDetail.update(@rem_report_detail.id , pol_ori: @ori_value) %>
+            <% end %>
+            <% if @lab_sub_detail.name.to_f >= 350 && @lab_sub_detail.name.to_f < 650 %>
+             <% @ori_value = "350 A 650 (CONDICIÓN: MEDIANAMENTE ENVEJECIDO)" %>
+            <% RemReportDetail.update(@rem_report_detail.id , pol_ori: @ori_value) %>
+            <% end %>
+            <% if @lab_sub_detail.name.to_f < 350 %>
+             <% @ori_value = "< 350 (CONDICIÓN: ENVEJECIDO)" %>
+            <% RemReportDetail.update(@rem_report_detail.id , pol_ori: @ori_value) %>
+            <% end %>     
+            <!-- FIN condiciones adicionales -->  
+          <% end %>
+        </td> 
+      </tr>
+    </tbody>
+  </table>   
+ </div>
+ <div class="col-xl-6">
+    <div class="row text-black">
+      <div class="col-xl-6">
+      <b>Norma</b>
+      <%= nested_form.select :pol_norm_id, @norms.collect { |t| [t.name,t.id]},{prompt: "Requerido."},class: "form-control default-select2 text-black",'data-parsley-required'=>"true" , :style=>"width: 100%",:required=> true    %>
+      </div>
+
+      <div class="col-xl-6">
+      <b>Fecha de Análisis </b>
+      <% if @rem_report_detail.pol_date.nil? %>
+      <input class="form-control text-black" data-parsley-required="true" value="<%=@rem_report_detail.pol_lab_detail.lab.date_rehearsal %>" type="date" name="rem_report[rem_report_details_attributes][0][pol_date]" >
+      <% else %>
+      <%= nested_form.date_field :pol_date, class: "form-control text-black",'data-parsley-required'=>"true" %>
+      <% end %>
+      </div>
+    </div>
+
+    <br>
+    <div class="row">
+      <p class="text-black"><b>Análisis de Resultado</b></p>
+      <textarea  id="textarea_npsp14"rows="5" cols="70"  class="form-control text-black" data-parsley-required="true"  required="required" name="rem_report[rem_report_details_attributes][0][pol_comment]" >
+        <% if @rem_report_detail.pol_comment.nil? or  @rem_report_detail.pol_comment == ""%>
+          <%= render partial: "im_management/rem_reports/partials/form_add_details_polis_default_values" %>
+         <% else %>
+           <%= @rem_report_detail.pol_comment %>
+         <% end %>   
+      </textarea>
+    </div>
+    <br>
+    <button id="button_save" name="button" type="submit" class="btn btn-primary">
+      <i class="fa-solid fa-floppy-disk"></i> Guardar Valores Grado de Polimerización
+    </button>        
+    <% end %>
+
+
+   
+
+ </div>
+</div>
+
+ <script>
+function rm14() {
+ var ta14 = document.getElementById("textarea_npsp14");
+ ta14.value = ta14.value.replace(/^\s*|\s*$/g,"");   
+}
+window.onload=rm14();
+</script>     
+
+
+ 
+
+
+
+

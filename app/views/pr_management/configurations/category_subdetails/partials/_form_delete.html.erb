@@ -1,0 +1,46 @@
+<table id="data-table-buttons-filter2" class="table table-hover align-middle">
+  <thead>
+    <tr valign="middle" align="center">
+      <th>Categoría</th>
+      <th>Módulo</th>      
+      <th>Nombre</th>   
+      <th>Posición</th>   
+      <th>Tipo</th>  
+      <th>¿Tiene Cálculo?</th> 
+      <th>Bloquear Edición</th>
+      <th>¿Es Constante?</th> 
+      <th>Valor de la Constante</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="main_info text-black text-center" valign="middle">
+      <td class="text-center"><%= @main_model.lab_category_detail.lab_category_detail_type.name %></td>
+      <td class="text-center"><%= @main_model.lab_category_detail.name %></td>      
+      <td class="text-center"><%= @main_model.name %></td>
+      <td class="text-center"><%= @main_model.num_pos %></td>
+      <td class="text-center"><%= @main_model.lab_category_sub_detail_type.name %></td>
+      <td class="text-center"><%= @main_model.str_has_calculation %></td>
+      <td class="text-center"><%= @main_model.str_blocked %></td>
+      <td class="text-center"><%= @main_model.str_reuse %></td>
+      <td class="text-center"><%= @main_model.reuse_value %></td>      
+    </tr>
+  </tbody>
+</table> 
+
+<% @list_array_nested = @main_model.lab_category_sub_detail_options.where("deleted=0") %>
+<% if @list_array_nested.size > 0 %>
+<table class="table table-striped" id="nested_table">
+<thead>
+  <tr class="text-center">
+    <th>Opciones (select)</th>
+  </tr>   
+</thead>
+<tbody>
+  <% @main_model.lab_category_sub_detail_options.where("deleted=0").each do |array_nested| %>
+  <tr class="text-black text-center"> 
+    <td><%= array_nested.name  %></td>
+  </tr>
+  <% end %> 
+</tbody>
+</table>
+ <% end %> 

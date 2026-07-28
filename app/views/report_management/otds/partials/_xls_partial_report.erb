@@ -1,0 +1,83 @@
+<html>
+ <head>
+   <meta charset="utf-8">
+    
+ </head>
+ <body>
+ 
+
+    <h3>REPORTE ON TIME DELIVER</h2>
+    <table border="2">
+      <thead>
+	   <tr bgcolor="D8D8D8" align="center" valign="middle">
+	      <th>Fecha de Ingreso</th>
+	      <th>Fecha de Emisión</th>
+	      <th>Fecha de Entrega</th>
+	      <th>OTD (Días)</th>
+	      <th>OTD Correcto (MAX 5 días)</th>
+	      <th>Tiempo para emitir (Días)</th>
+	      <th>Emisión Correcta (MAX 2 días)</th>
+	      <th>Tiempo de entrega (Días)</th>
+	      <th>Entrega Correcta (MAX 3 días)</th>
+	      <th>Nº Orden de Servicio</th>
+	      <th>Cliente</th> 
+	      <th>Nº Muestra</th> 
+	     
+	   </tr>	       	
+      </thead>
+      <tbody>
+      	<% @export_results.each_with_index do |array,index| %>
+ 
+	    <tr align="center" valign="middle">
+	   
+	       <td><%= array.date_rec&.strftime("%d/%m/%Y") || "Fecha no disponible" %></td>
+	        <td><%= array.date_emi&.strftime("%d/%m/%Y") || "Fecha no disponible" %></td>
+	        <td><%= array.date_ent&.strftime("%d/%m/%Y") || "Fecha no disponible" %></td>
+	        <td><%= array.otd || "Cálculo no disponible" %></td>
+	        <td>
+	          <% if array.otd_correct? %>
+	            <span style="color: green;">Sí</span>
+	          <% else %>
+	            <span style="color: red;">No</span>
+	          <% end %>
+	        </td>
+	        <td><%= array.time_to_issue || "Cálculo no disponible" %></td>
+	        <td>
+	          <% if array.issue_time_correct? %>
+	            <span style="color: green;">Sí</span>
+	          <% else %>
+	            <span style="color: red;">No</span>
+	          <% end %>
+	        </td>
+	        <td><%= array.time_to_delivery || "Cálculo no disponible" %></td>
+	        <td>
+	          <% if array.delivery_time_correct? %>
+	            <span style="color: green;">Sí</span>
+	          <% else %>
+	            <span style="color: red;">No</span>
+	          <% end %>
+	        </td>
+        
+	      <td>
+	        <% if array.rem_correlative.rem.num_os.blank? %>
+	          Pendiente
+	        <% else %>
+	          <%= array.rem_correlative.rem.num_os %>
+	        <% end %>
+	      </td>
+
+	      <td><%= array.rem_correlative.rem.customer.name  rescue ""%></td>
+	       
+ 
+	      <td><%= array.rem_correlative.str_correlative_number %></td>
+	   
+	    </tr>
+      	<% end %>
+      </tbody>
+    </table>
+   
+    
+    
+
+  </body>
+</html>

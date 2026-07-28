@@ -1,0 +1,14 @@
+
+
+lab_category_detail_id es el valor que se tiene que CAMBIAR
+
+<br><br><br><br>
+
+<% @rem_correlatives = RemCorrelative.all.order("id ASC") %>
+
+<% @rem_correlatives.each do |rem_correlative|%>
+  <%= rem_correlative.id %>-----
+  <%=  RemJob.where(rem_correlative_id: rem_correlative.id, lab_category_detail_id: 29, task_done: 0, state: 0, deleted:0 ).to_sql%>
+  <%= RemJob.create(rem_correlative_id: rem_correlative.id, lab_category_detail_id: 29, task_done: 0, state: 0, deleted:0 )%>
+<br>
+<% end %>

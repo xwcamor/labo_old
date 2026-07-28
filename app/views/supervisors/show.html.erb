@@ -1,0 +1,23 @@
+<% title "Ver Supervisor" %>
+<%= links  link_to 'Supervisores', [:supervisors] %> 
+<%= links 'Ver' %> 
+
+<!-- Modal View -->
+<div class="modal" id="modal-form" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="staticBackdropLabel">Ver Supervisor</h5>
+        <a href="#" onClick="history.go(-1)" class="btn-close" type="button" ></a>
+      </div>
+      <div class="modal-body">
+        <%= render partial: "supervisors/partials/form_show" %> 
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- START Popup View-->
+ <%= render partial: "layouts/popup_view" %> 
+<!-- END Popup View-->

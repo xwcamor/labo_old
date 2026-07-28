@@ -1,0 +1,22 @@
+<% title "Eliminar Firma" %>
+<%= links 'Eliminar' %> 
+
+<!-- Modal View -->
+<div class="modal" id="modal-form" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="staticBackdropLabel">Eliminar Personal que firma</h5>
+        <a href="/im_management/rem_signatures" class="btn-close" type="button" ></a>
+      </div>
+      <div class="modal-body">
+        <%= render partial: "/im_management/rem_signatures/partials/form_delete" %> 
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- START Popup View-->
+ <%= render partial: "layouts/popup_view" %> 
+<!-- END Popup View-->

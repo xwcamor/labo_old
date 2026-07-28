@@ -1,0 +1,66 @@
+<% @met1_value.to_f %>
+<% @met2_value.to_f %>
+<% @met3_value.to_f %>
+<% @met4_value.to_f %>
+<% @met5_value.to_f %>
+<% @met6_value.to_f %>
+<% @met7_value.to_f %>
+<% @met8_value.to_f %>
+
+<% @total_met_issues = @met1_error.to_i + @met2_error.to_i + @met3_error.to_i + @met4_error.to_i + @met5_error.to_i + @met6_error.to_i + @met7_error.to_i + @met8_error.to_i %>
+
+<% if @met1_error.to_i == 1 %><% @str_met1 = @met1_value.to_s + " ppm de Aluminio (Al), " %><% end %>
+<% if @met2_error.to_i == 1 %><% @str_met2 = @met2_value.to_s + " ppm de Cobre (Cu), " %><% end %>
+<% if @met3_error.to_i == 1 %><% @str_met3 = @met3_value.to_s + " ppm de Fierro (Fe), " %><% end %>
+<% if @met4_error.to_i == 1 %><% @str_met4 = @met4_value.to_s + " ppm de Plomo (Pb), " %><% end %>
+<% if @met5_error.to_i == 1 %><% @str_met5 = @met5_value.to_s + " ppm de Plata (Ag), " %><% end %>
+<% if @met6_error.to_i == 1 %><% @str_met6 = @met6_value.to_s + " ppm de Estaño (Sn), " %><% end %>
+<% if @met7_error.to_i == 1 %><% @str_met7 = @met7_value.to_s + " ppm de Zinc (Zn), " %><% end %>
+<% if @met8_error.to_i == 1 %><% @str_met8 = @met8_value.to_s + " ppm de Silicio (Si)," %><% end %>
+
+<%#  TIPO DE TRANSFORMADOR
+     potencia = 1 
+     distri= 2 
+     horno = 3
+     corriente = 4
+     voltaje = 5
+     instrumento = 6
+     bushing = 7
+     cables = 8
+     interruptor = 9
+     conmutador = 10
+     reactor = 11
+     termovacio = 12
+     transformador = 13
+     rectificador = 14
+     trafomix = 15
+     NULO = 16
+     AUTOTRANSFORMADOR = 17
+     Electrobomba = 18
+     Magneto = 19
+     Intercambiador = 20
+%>
+
+<%# INICIO ACEITE MINERAL %>   
+<% if @aceite > 0 %>
+  <%# INICIO TIPO: POTENCIA-DISTRIBUCION-HORNO-CONMUTADOR %>  
+  <%# if @tipo == 1 or @tipo == 2 or @tipo == 3 or @tipo == 4 or @tipo == 5 or @tipo == 6 or @tipo == 7 or @tipo == 8 or @tipo == 9 or @tipo == 10 or @tipo == 11 or @tipo == 13 %>
+<% if @total_met_issues > 0 %>
+• Según los resultados obtenidos, se detectó <%= @str_met1 %><%= @str_met2 %><%= @str_met3 %><%= @str_met4 %><%= @str_met5 %><%= @str_met6 %><%= @str_met7 %><%= @str_met8 %> como compuesto<% if @total_met_issues > 1 %>s<% end %> metálico<% if @total_met_issues > 1 %>s<% end %> en la muestra de aceite.                                                     
+<% else %>
+• Según los resultados obtenidos, no se detectó presencia de metales en la muestra de aceite. 
+<% end %>
+   
+  <%# else %>
+<%# (*) Norma de diagnóstico:  IEC 60599-2022 %>
+<%#No se tiene referencia de valores típicos. %>
+  <%# end %>
+  <%# FIN TIPO: POTENCIA-DISTRIBUCION-HORNO-CONMUTADOR %>  
+<% end %>  
+<%# FIN ACEITE MINERAL %>     
+
+
+
+
+														
+												

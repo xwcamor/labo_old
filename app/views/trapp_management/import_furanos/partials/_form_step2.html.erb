@@ -1,0 +1,206 @@
+<div class="card-header bg-info bg-opacity-75" >
+  <!-- Step progress -->
+  <ul class="step-progress my-4">
+    <li>
+      <span class="step-label text-muted"><i class='fa fa-buildings'></i> Cliente</span>
+    </li>
+    <li class="active">
+      <span class="step-label"><i class='fa-solid fa-transformer-bolt'></i> Transformadores</span>
+    </li>
+    <li>
+      <span class="step-label text-muted"><i class='fa fa-check'></i> Confirmación</span>
+    </li>
+    <li>
+      <span class="step-label text-muted"><i class='fa fa-check-double'></i> Completado</span>
+    </li>
+  </ul>
+  <!-- END : Step progress -->
+</div>
+
+<br>
+<%= form_for @query, url: step3_trapp_management_import_furanos_path(search_customer: params[:search_customer]), html: { method: 'post',id: "form_with_at_least_one_checked"}  do %> 
+<!-- Begin Responsive -->
+<div class="table-responsive">
+  <!-- Begin Table -->
+  <table  id="example" class="table  table-bordered  table-sm ">
+    <thead>
+      <tr class="text-center">
+        <td data-orderable="false" class="sorting_disabled text-black">
+          <b> TODOS</b><b class="form-switch"> <input name="select_all" value="1" id="example-select-all" type="checkbox" class="form-check-input" /></b>
+        </td>
+        <th>CLIENTE</th>
+        <th>TIPO</th>
+        <th>Nº SERIE</th>   
+        <th>FECHA DE MUESTREO</th>
+        <th>2-Furfuraldehido</th>      
+        <th>5-Hidroxi-Metil-Furfuraldehido</th>      
+        <th>2-Acetilfurano</th>      
+        <th>5-Metil-2-Furfuraldehido</th>      
+        <th>2-Furfuril Alcohol</th>      
+        <th>Grado de Polimerización</th>      
+       
+      </tr>
+      <tr  class="text-center filter_row">
+        <td data-orderable="false" class="sorting_disabled"></td>
+        <th>Buscar</th>
+        <th>Buscar</th>
+        <th>Buscar</th>
+        <th>Buscar</th>
+        <th>Buscar</th>
+        <th>Buscar</th>
+        <th>Buscar</th>
+        <th>Buscar</th>
+        <th>Buscar</th>    
+        <th>Buscar</th>    
+    
+      </tr>      
+    </thead>
+  </table>
+  <!-- End Table -->
+</div> 
+<!-- End Responsive -->    
+
+</div><!-- trick to froze footer -->
+
+<!-- Begin Footer -->
+<div class="modal-footer" style="justify-content: center;">
+  <a href="/user_management/authentications" class="btn btn-secondary"type="button" >
+    <i class="fa-solid fa-xmark"></i> Cerrar
+  </a>
+
+  <a href="/trapp_management/import_furanos/step1" class="btn btn-dark"type="button" >
+    <i class="fa-solid fa-buildings"></i> Selección de Cliente
+  </a>
+
+  <%= button_tag(:id=> "button_save", :class => "btn btn-primary", :disabled=>"disabled") do %>
+  <i class='fa-solid fa-transformer-bolt'></i> Continuar Proceso
+  <% end %>
+      
+</div>
+<!-- End Footer -->
+<% end %>
+
+<script>
+$(document).ready(function (){   
+
+    // Setup - add a text input to each footer cell
+    $('#example thead tr:eq(1) th').each( function () {
+        var title = $(this).text();
+        $(this).html( ' <input type="text" placeholder="'+title+'" class="form-control column_search"  /> ' );
+    } );
+
+   var table_demo = $('#example').DataTable({
+      <% if params[:search_customer].to_i > 0 %>
+     'ajax': '<%= json_management_trapp_import_furano_path(params[:search_customer],:format=>:json)%>',
+     <% else %>
+     'ajax': '<%= json_management_trapp_import_furanos_path(:format=>:json)%>',
+     <% end %>
+      columns: [
+        { class: "text-center" , data: 'num_serie', render: function (data) { // CRUD buttons
+          return '<p class="form-switch"><input type="checkbox" class="form-check-input" name="transformer_series[]" value="' 
+                  + data + '"></p>';
+         
+          },
+        },  
+        { class: "text-black text-center",data: 'customer_name' },        
+        { class: "text-black text-center",data: 'transformer_type' },
+        { class: "text-black text-center",data: 'num_serie' },   
+        { class: "text-black text-center",data: 'date_mue' },        
+        { class: "text-black text-center",data: 'fur_val' },
+        { class: "text-black text-center",data: 'fur2_val' },
+        { class: "text-black text-center",data: 'fur3_val' },
+        { class: "text-black text-center",data: 'fur4_val' },
+        { class: "text-black text-center",data: 'fur5_val' },
+        { class: "text-black text-center",data: 'fur6_val' }         
+      ],     
+      orderCellsTop: true, 
+      order: [[1, 'asc']],
+      fixedHeader: true,
+      allowClear: true,
+      responsive: false,
+      dom: '<"row"<"col-xl-6 d-flex d-xl-block justify-content-center  text-start text-black"f><"col-xl-6 d-block d-sm-flex d-xl-block justify-content-center text-end"<"d-block d-lg-inline-flex me-0 me-md-3"l><"d-block d-lg-inline-flex ">>>t<"row"<"col-md-6 text-black"i><"col-md-6 text-black"p>>',
+      language: {
+          url: "//cdn.datatables.net/plug-ins/1.10.16/i18n/Spanish.json", 
+          searchPlaceholder: 'Digitar la información a buscar',
+      },
+      "lengthMenu": [ [  -1], [ "Todos"] ]      
+   });
+
+    // Apply the search
+    $( '#example thead'  ).on( 'keyup', ".column_search",function () {
+   
+        table_demo
+            .column( $(this).parent().index() )
+            .search( this.value )
+            .draw();
+    } );
+
+   // Handle click on "Select all" control
+   $('#example-select-all').on('click', function(){
+      // Check/uncheck all checkboxes in the table
+      var rows = table_demo.rows({ 'search': 'applied' }).nodes();
+      $('input[type="checkbox"]', rows).prop('checked', this.checked);
+   });
+
+   // Handle click on checkbox to set state of "Select all" control
+   $('#example tbody').on('change', 'input[type="checkbox"]', function(){
+      // If checkbox is not checked
+      if(!this.checked){
+         var el = $('#example-select-all').get(0);
+         // If "Select all" control is checked and has 'indeterminate' property
+         if(el && el.checked && ('indeterminate' in el)){
+            // Set visual state of "Select all" control 
+            // as 'indeterminate'
+            el.indeterminate = true;
+         }
+      }
+   });
+    
+   $('#frm-example').on('submit', function(e){
+      var form = this;
+
+      // Iterate over all checkboxes in the table
+      table_demo.$('input[type="checkbox"]').each(function(){
+         // If checkbox doesn't exist in DOM
+         if(!$.contains(document, this)){
+            // If checkbox is checked
+            if(this.checked){
+               // Create a hidden element 
+               $(form).append(
+                  $('<input>')
+                     .attr('type', 'hidden')
+                     .attr('name', this.name)
+                     .val(this.value)
+               );
+            }
+         } 
+      });
+
+      // FOR TESTING ONLY
+      
+      // Output form data to a console
+      //$('#example-console').text($(form).serialize()); 
+      //console.log("Form submission", $(form).serialize()); 
+       
+      // Prevent actual form submission
+      //e.preventDefault();
+   });
+});
+ </script> 
+<!-- end script-->   
+
+<!-- BEGIN Style for form steps -->
+<link rel="stylesheet" href="/assets/vendors/zangdar/zangdar.min.css">
+<!-- END Style for form steps -->
+
+
+<!-- BEGIN SCRIPT FOR VALIDATE AT LEAST 1 CHECKBOX -->
+<script>
+$(function(){
+  $("#form_with_at_least_one_checked").on("change", "input", function(e){
+    status=($("#form_with_at_least_one_checked").find("input:checked").length==0)?"disabled":"";
+    $("button").prop("disabled", status);
+  })
+})
+</script>
+<!-- END SCRIPT FOR VALIDATE AT LEAST 1 CHECKBOX -->

@@ -1,0 +1,62 @@
+Protocolo de medición
+
+Puente de medición del factor de disipación
+DTL C Versión:  1.15.0.0.0.56
+Número de serie: 1701732019
+19/12/2022 16:11
+_____________________________
+
+Información sobre el ensayo
+
+Nombre de protocolo:		.......................
+Número de muestra: 		0559.100
+Medición según norma: 		ASTM D924-08 Standard
+Célula de ensayo:
+    Denominación de la célula: 		001
+    Tipo: 		IEC60247 Fig.3 (71.4pF)
+    Número de serie:	04/30/1887
+Última calibración: 	14/02/2022
+_____________________________
+
+Llenado 1
+
+19/12/2022 16:17
+Épsilon:		2.42
+tan delta
+    en 50 Hz:		0.0922 %
+    en 60 Hz:		0.0768 %
+Tensión de ensayo:		1999.4 VCA
+			999.7 VCA/mm
+Frec. del ensayo:		55 Hz
+Temperatura del ensayo:	100 °C
+
+
+Llenado 2
+
+19/12/2022 16:23
+Épsilon:		2.42
+tan delta
+    en 50 Hz:		0.0900 %
+    en 60 Hz:		0.0750 %
+Tensión de ensayo:		2000.0 VCA
+			1000.0 VCA/mm
+Frec. del ensayo:		55 Hz
+Temperatura del ensayo:	100 °C
+
+
+Resultado del ensayo
+Épsilon: 		2.42
+tan delta
+    a 50 Hz: 		0.0911 %
+    a 60 Hz: 		0.0759 %
+¡Se cumplen los criterios que establece la norma!
+Ensayo correctamente realiz.
+
+
+Humedad del aire/temperatura ambiente: 	...............................
+
+
+Tipo de líquido aislante: 	...............................
+
+
+Ensayo ejecutado por:	.......................

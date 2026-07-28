@@ -1,0 +1,67 @@
+<% title "Usuarios" %>
+<%= links  link_to 'Configuraciones', [:configuration_management,:configurations] %> 
+ 
+
+
+<div class="content__wrap">
+  <div class="row">
+    <div class="col-xl-10">
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="card-title"> Menú de Opciones</h5>
+          <p>Los siguientes botones son para limpiar los filtros de búsqueda y registrar nuevos Usuarios.</p>
+          <div class="d-flex mt-4 gap-3">
+            <a class="btn btn-lg btn-light" href="<%= user_management_users_path %>"><i class="fa fa-broom"></i> Limpiar Filtros</a>
+            <a class="btn btn-lg btn-primary" href="<%= new_user_management_user_path %>"><i class="fa fa-circle-plus"></i> Nuevo Usuario</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-2">
+      <div class="card mb-4">
+        <div class="card-body">
+         <p class="h1 display-1 text-green"><%= @list_users.size %></p>
+         <p class="h6 mb-0"><i class="fa-regular fa-database"></i> Total de Registros</p>
+       </div>
+     </div>
+   </div>
+  </div>
+
+  <section id="animations-tips" class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Filtros, exportar información y visualización de columnas.</h5>
+      <p>Los siguientes botones son para ocultar o quitar los filtros de cada columna 
+        <span class="btn btn-xs btn-light display_filter_row">Mostrar Filtros</span>
+        <span class="btn btn-xs btn-light text-black fs-10px hide_filter_row">Quitar Filtros</span>
+      </p>    
+      <div class="row">
+        <div class="col-xl-6">
+          <div class="row">
+            <div class="col-sm-4">
+              <label  class="col-form-label">Buscar</label>
+            </div>
+            <div class="col-xl-8">
+              <input type="search" class="form-control" placeholder="Digitar para buscar." autofocus=""> 
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-6">
+          <div id="buttons"></div>
+        </div>        
+      </div>
+    </div>
+  </section>
+
+  <section id="animations-tips" class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Listado de Usuarios</h5>
+      <div class="table-responsive">
+        <%= render partial: "user_management/users/partials/table" %> 
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- START script-->
+<%= render :partial =>"layouts/table_manage_buttons" %>
+<!-- END script-->

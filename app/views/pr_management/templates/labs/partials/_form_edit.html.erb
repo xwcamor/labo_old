@@ -1,0 +1,34 @@
+<!-- Begin Alert -->
+<%= flash_messages %>
+<!-- End Alert -->
+<br>
+<div class="form-group row text-black">
+  <label class="col-xl-4 col-form-label">Categoría</label>
+  <div class="col-xl-8 col-form-label">
+  	<%= @lab_category_detail.lab_category_detail_type.name %>
+  </div>
+</div>
+
+<br>
+<div class="form-group row text-black">
+  <label class="col-xl-4 col-form-label">Módulo</label>
+  <div class="col-xl-8 col-form-label">
+  	<%= @lab_category_detail.name %>
+  </div>
+</div>
+
+<br>
+<div class="form-group row text-black">
+  <label class="col-xl-4 col-form-label">Usuario Actual</label>
+  <div class="col-xl-8 col-form-label">
+  	<%= current_user.str_complete_name %>
+  </div>
+</div>
+
+<br>
+<div class="form-group row text-black">
+  <label class="col-xl-4 col-form-label">Fecha <b class="text-red">***</b></label>
+  <div class="col-xl-8 col-sm-8">
+    <%= f.date_field :date_rehearsal,  class: 'form-control text-black','data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %>
+  </div>
+</div>

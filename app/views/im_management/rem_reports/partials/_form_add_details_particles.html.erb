@@ -1,0 +1,183 @@
+<%#= @rem_report_detail.rem_report_id %>
+<%= f.fields_for :rem_report_details  do |nested_form| %>
+
+<div class="row">
+  <div class="col-xl-3">
+
+    <div class="row">
+      <div class="col-xl-6 pb-2"><b>Parámetros</b></div>
+      <div class="col-xl-6 pb-2"><b>Resultados</b></div>
+    </div>  
+
+    <div class="row">
+      <div class="col-xl-6 pb-2">
+        CODIGO ISO
+      </div>
+      <div class="col-xl-6 pb-2">
+                <!-- Busca el id de la columna -->
+                <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.par_lab_detail_id, lab_category_sub_detail_id: 128 ) %>
+                <% if @lab_sub_detail.nil? %>
+                  <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Particulas - 1" ) %>
+                <% else %>           
+                  <%= @par_value = @lab_sub_detail.name rescue "" %>
+                  <% RemReportDetail.update(@rem_report_detail.id , par_val: @lab_sub_detail.name) %>
+                <% end %>
+      </div>
+    </div>  
+
+    <div class="row">
+      <div class="col-xl-6 pb-2">
+         > 4 um
+      </div>
+      <div class="col-xl-6 pb-2">
+                <!-- Busca el id de la columna -->
+                <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.par_lab_detail_id, lab_category_sub_detail_id: 121 ) %>
+                <% if @lab_sub_detail.nil? %>
+                  <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Particulas - 2" ) %>
+                <% else %>             
+                  <%= @lab_sub_detail.name rescue "" %>
+                  <% RemReportDetail.update(@rem_report_detail.id , par2_val: @lab_sub_detail.name) %>
+                <% end %>
+      </div>
+    </div> 
+
+    <div class="row">
+      <div class="col-xl-6 pb-2">
+          > 6 um
+      </div>
+      <div class="col-xl-6 pb-2">
+                <!-- Busca el id de la columna -->
+                <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.par_lab_detail_id, lab_category_sub_detail_id: 122 ) %>
+                <% if @lab_sub_detail.nil? %>
+                  <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Particulas - 3" ) %>
+                <% else %>             
+                  <%= @lab_sub_detail.name rescue "" %>
+                  <% RemReportDetail.update(@rem_report_detail.id , par3_val: @lab_sub_detail.name) %>
+                <% end %>
+      </div>
+    </div>   
+
+    <div class="row">
+      <div class="col-xl-6 pb-2">
+          > 10 um
+      </div>
+      <div class="col-xl-6 pb-2">
+                <!-- Busca el id de la columna -->
+                <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.par_lab_detail_id, lab_category_sub_detail_id: 123 ) %>
+                <% if @lab_sub_detail.nil? %>
+                  <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Particulas - 4" ) %>
+                <% else %>             
+                  <%= @lab_sub_detail.name rescue "" %>
+                  <% RemReportDetail.update(@rem_report_detail.id , par4_val: @lab_sub_detail.name) %>
+                <% end %>
+      </div>
+    </div>   
+
+    <div class="row">
+      <div class="col-xl-6 pb-2">
+          > 14 um
+      </div>
+      <div class="col-xl-6 pb-2">
+                <!-- Busca el id de la columna -->
+                <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.par_lab_detail_id, lab_category_sub_detail_id: 124 ) %>
+                <% if @lab_sub_detail.nil? %>
+                  <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Particulas - 5" ) %>
+                <% else %>             
+                  <%= @lab_sub_detail.name rescue "" %>
+                  <% RemReportDetail.update(@rem_report_detail.id , par5_val: @lab_sub_detail.name) %>
+                <% end %>
+      </div>
+    </div>   
+
+    <div class="row">
+      <div class="col-xl-6 pb-2">
+          > 21 um
+      </div>
+      <div class="col-xl-6 pb-2">
+                <!-- Busca el id de la columna -->
+                <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.par_lab_detail_id, lab_category_sub_detail_id: 125 ) %>
+                <% if @lab_sub_detail.nil? %>
+                  <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Particulas - 6" ) %>
+                <% else %>             
+                  <%= @lab_sub_detail.name rescue "" %>
+                  <% RemReportDetail.update(@rem_report_detail.id , par6_val: @lab_sub_detail.name) %>
+                <% end %>
+      </div>
+    </div>   
+
+    <div class="row">
+      <div class="col-xl-6 pb-2">
+          > 38 um
+      </div>
+      <div class="col-xl-6 pb-2">
+                <!-- Busca el id de la columna -->
+                <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.par_lab_detail_id, lab_category_sub_detail_id: 126 ) %>
+                <% if @lab_sub_detail.nil? %>
+                  <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Particulas - 7" ) %>
+                <% else %>             
+                  <%= @lab_sub_detail.name rescue "" %>
+                  <% RemReportDetail.update(@rem_report_detail.id , par7_val: @lab_sub_detail.name) %>
+                <% end %>
+      </div>
+    </div>   
+             
+    <div class="row">
+      <div class="col-xl-6 pb-2">
+          > 70 um
+      </div>
+      <div class="col-xl-6 pb-2">
+                <!-- Busca el id de la columna -->
+                <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.par_lab_detail_id, lab_category_sub_detail_id: 127 ) %>
+                <% if @lab_sub_detail.nil? %>
+                  <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Particulas - 8" ) %>
+                <% else %>             
+                  <%= @lab_sub_detail.name rescue "" %>
+                  <% RemReportDetail.update(@rem_report_detail.id , par8_val: @lab_sub_detail.name) %>
+                <% end %>
+      </div>
+    </div>            
+ 
+  </div>
+  <div class="col-xl-6">
+
+    <div class="row text-black">
+      <div class="col-xl-6">
+      <b>Fecha de Análisis </b>
+      <% if @rem_report_detail.par_date.nil? %>
+      <input class="form-control text-black" data-parsley-required="true" value="<%=@rem_report_detail.par_lab_detail.lab.date_rehearsal %>" type="date" name="rem_report[rem_report_details_attributes][0][par_date]" >
+      <% else %>
+      <%= nested_form.date_field :par_date, class: "form-control text-black",'data-parsley-required'=>"true" %>
+      <% end %>
+      </div>
+    </div>
+
+    <br>
+    <div class="row">
+      <p class="text-black"><b>Análisis de Resultado</b></p>
+      <textarea id="textarea_npsp5" rows="10" cols="120" class="form-control text-black" data-parsley-required="true"  required="required" name="rem_report[rem_report_details_attributes][0][par_comment]" >
+        <% if @rem_report_detail.par_comment.nil? or @rem_report_detail.par_comment == "" %>
+          <%= render partial: "im_management/rem_reports/partials/form_add_details_particles_default_values" %>
+        <% else %>
+          <%= @rem_report_detail.par_comment %>
+        <% end %>    
+      </textarea>
+      <br>
+   
+
+    </div>
+    <br>
+      <button id="button_save" name="button" type="submit" class="btn btn-primary">
+        <i class="fa-solid fa-floppy-disk"></i> Guardar Valores Particulas
+      </button>     
+    <% end %>
+    
+  </div>
+</div>
+ 
+<script>
+function rm5() {
+ var ta5 = document.getElementById("textarea_npsp5");
+ ta5.value = ta5.value.replace(/^\s*|\s*$/g,"");   
+}
+window.onload=rm5();
+</script>     

@@ -1,0 +1,156 @@
+<%#= @rem_report_detail.rem_report_id %>
+<%= f.fields_for :rem_report_details  do |nested_form| %>
+
+<div class="row">
+  <div class="col-xl-3">
+
+    <div class="row">
+      <div class="col-7 pb-2">
+        <b>Parámetros</b>
+      </div>
+      <div class="col-3 pb-2">
+        <b>Resultados</b>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-7 pb-2">
+        2-Furfuraldehido 
+      </div>
+      <div class="col-3 pb-2">
+            <!-- Busca el id de la columna -->
+            <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.fur_lab_detail_id, lab_category_sub_detail_id: 80 ) %>
+            <% if @lab_sub_detail.nil? %>
+              <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Furano - 1" ) %>
+            <% else %>             
+              <%= @lab_sub_detail.name rescue "" %>
+              <% RemReportDetail.update(@rem_report_detail.id , fur_val: @lab_sub_detail.name) %>
+            <% end %>
+      </div>
+    </div>
+
+    <div class="row pt-1">
+      <div class="col-7 pb-2">
+         5-Hidroxi-Metil-Furfuraldehido 
+      </div>
+      <div class="col-3 pb-2">
+            <!-- Busca el id de la columna -->
+            <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.fur_lab_detail_id, lab_category_sub_detail_id: 81 ) %>
+            <% if @lab_sub_detail.nil? %>
+              <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Furano - 2" ) %>
+            <% else %>             
+              <%= @lab_sub_detail.name rescue "" %>
+              <% RemReportDetail.update(@rem_report_detail.id , fur2_val: @lab_sub_detail.name) %>
+            <% end %>  
+      </div>
+    </div>    
+
+
+    <div class="row pt-1">
+      <div class="col-7 pb-2">
+        2-Acetilfurano 
+      </div>
+      <div class="col-3 pb-2">
+            <!-- Busca el id de la columna -->
+            <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.fur_lab_detail_id, lab_category_sub_detail_id: 82 ) %>
+            <% if @lab_sub_detail.nil? %>
+              <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Furano - 3" ) %>
+            <% else %>             
+              <%= @lab_sub_detail.name rescue "" %>
+              <% RemReportDetail.update(@rem_report_detail.id , fur3_val: @lab_sub_detail.name) %>
+            <% end %>
+      </div>
+    </div>  
+
+    <div class="row pt-1">
+      <div class="col-7 pb-2">
+         5-Metil-2-Furfuraldehido 
+      </div>
+      <div class="col-3 pb-2">
+            <!-- Busca el id de la columna -->
+            <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.fur_lab_detail_id, lab_category_sub_detail_id: 83 ) %>
+            <% if @lab_sub_detail.nil? %>
+              <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Furano - 4" ) %>
+            <% else %>            
+              <%= @lab_sub_detail.name rescue "" %>
+              <% RemReportDetail.update(@rem_report_detail.id , fur4_val: @lab_sub_detail.name) %>
+            <% end %>
+      </div>
+    </div>  
+
+
+    <div class="row pt-1">
+      <div class="col-7 pb-2">
+         2-Furfuril Alcohol
+      </div>
+      <div class="col-3 pb-2">
+            <!-- Busca el id de la columna -->
+            <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.fur_lab_detail_id, lab_category_sub_detail_id: 84 ) %>
+            <% if @lab_sub_detail.nil? %>
+              <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Furano - 5" ) %>
+            <% else %>            
+              <%= @lab_sub_detail.name rescue "" %>
+              <% RemReportDetail.update(@rem_report_detail.id , fur5_val: @lab_sub_detail.name) %>
+            <% end %>
+      </div>
+    </div> 
+ 
+    <div class="row pt-1">
+      <div class="col-7 pb-2">
+        Grado de Polimerización Estimado (GP)
+      </div>
+      <div class="col-3 pb-2">
+            <!-- Busca el id de la columna -->
+            <% @lab_sub_detail = LabSubDetail.find_by(deleted: 0, lab_detail_id: @rem_report_detail.fur_lab_detail_id, lab_category_sub_detail_id: 85 ) %>
+            <% if @lab_sub_detail.nil? %>
+              <% RemReportDetailIssue.create(rem_report_detail_id: params[:rem_report_id], web_url_link: "https://lab.hitachipgtr.com/im_management/rem_reports/#{params[:rem_report_id]}/add_details",comment: "Furano - 6" ) %>
+            <% else %>            
+              <%= @fur_value = @lab_sub_detail.name rescue "" %>
+              <% RemReportDetail.update(@rem_report_detail.id , fur6_val: @lab_sub_detail.name) %>
+            <% end %>
+      </div>
+    </div> 
+
+
+          
+  </div>  
+  <div class="col-xl-6">
+
+    <div class="row text-black">
+      <div class="col-xl-6">
+      <b>Fecha de Análisis </b>
+      <% if @rem_report_detail.fur_date.nil? %>
+      <input class="form-control text-black" data-parsley-required="true" value="<%=@rem_report_detail.fur_lab_detail.lab.date_rehearsal %>" type="date" name="rem_report[rem_report_details_attributes][0][fur_date]" >
+      <% else %>
+      <%= nested_form.date_field :fur_date, class: "form-control text-black",'data-parsley-required'=>"true" %>
+      <% end %>
+      </div>
+    </div>
+
+    <br>
+    <div class="row">
+      <p class="text-black"><b>Análisis de Resultado</b></p>
+      <textarea id="textarea_npsp4" rows="5" cols="50" class="form-control text-black" data-parsley-required="true"  required="required" name="rem_report[rem_report_details_attributes][0][fur_comment]" >
+        <% if @rem_report_detail.fur_comment.nil? or @rem_report_detail.fur_comment == ""%>
+        <%= render partial: "im_management/rem_reports/partials/form_add_details_furanos_default_values" %>
+        <% else %>
+        <%= @rem_report_detail.fur_comment %>
+        <% end %>
+      </textarea>
+    </div>
+    <br>
+    <button id="button_save" name="button" type="submit" class="btn btn-primary">
+      <i class="fa-solid fa-floppy-disk"></i> Guardar Valores Furano
+    </button>     
+    <% end %>
+  </div>  
+</div>
+
+  
+<script>
+function rm4() {
+ var ta4 = document.getElementById("textarea_npsp4");
+ ta4.value = ta4.value.replace(/^\s*|\s*$/g,"");   
+}
+window.onload=rm4();
+</script>     

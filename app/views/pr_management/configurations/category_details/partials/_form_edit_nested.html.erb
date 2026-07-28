@@ -1,0 +1,90 @@
+<% @lab_category_sub_details = LabCategorySubDetail.where("deleted=0 and lab_category_detail_id = ?",@main_model.id).order("num_pos")%>
+
+<table class="table table-striped" id="nested_table">
+<thead>
+  <tr class="text-center">
+    <th>Posición</th>
+    <th>Nombre de la Columna</th>
+    <th>Tipo</th>
+    <th>Opciones<br> para Tipo Selección</th>
+    <th>¿Es Campo<br>Obligatorio?</th>
+    <th>¿Se usa en<br> Cálculos?</th>
+    <th>¿Bloquear <br>Edición?</th>
+    <th>¿Es <br>Constante?</th>
+    <th>Valor de <br>la Constante</th>
+    <th>Importar TXT</th>
+    <th>Buscar<br> Parámetro</th>
+    <th>Quitar<br> Parámetro</th>  
+    <th>Mostrar en Reporte</th>  
+  </tr>   
+</thead>
+<tbody>
+  <%= f.fields_for :lab_category_sub_details, @lab_category_sub_details , :wrapper => false do |nested_form| %>
+  <tr class="fields">
+    <td width="1%"><%= nested_form.text_field :num_pos,  class: 'form-control text-black','data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true  %></td>
+
+    <td><%= nested_form.text_area :name,  class: 'form-control text-black','data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true  %></td>
+
+    <td>      
+       <%= nested_form.select :lab_category_sub_detail_type_id, @category_sub_detail_types.map { |t| [t.name, t.id] }, {}, class: "default-select2 form-select text-black" ,'data-parsley-required'=>"true"  , :style=>"width: 100%"  %>
+    </td>
+
+    <td class="text-black">
+      <%= nested_form.fields_for :lab_category_sub_detail_options,nested_form.object.lab_category_sub_detail_options.where('deleted=0') do |nested_option_form| %>
+        <%= nested_option_form.text_field :num_pos,  class: 'col-md-6 text-black','data-parsley-required'=>"true" , placeholder: "Posición." ,:required=> true  %>
+        <%= nested_option_form.text_field :name,  class: 'col-md-6 text-black','data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true  %>
+        <%= nested_option_form.text_field :applicability_flag,  class: 'col-md-6 text-black', placeholder: "Acreditación."  %>
+        Eliminar? <%= nested_option_form.check_box :deleted , class: "form-check-input" %>
+        <hr>
+      <% end %>      
+      
+      <br>
+      <%= nested_form.link_to_add "<i class='fa-solid fa-plus'></i> Agregar".html_safe, :lab_category_sub_detail_options  ,:class=>"btn btn-xs btn-dark"%>  
+     
+    </td>
+
+    <td align="center">
+      <div class="form-check form-check-inline mt-2">
+        <%= nested_form.check_box :is_required , class: "form-check-input" %>  
+      </div>
+    </td>
+
+    <td align="center">
+      <div class="form-check form-check-inline mt-2">
+        <%= nested_form.check_box :is_blur , class: "form-check-input" %>  
+      </div>
+    </td>
+    <td align="center">
+      <div class="form-check form-check-inline mt-2">
+        <%= nested_form.check_box :is_blocked , class: "form-check-input" %>  
+      </div>
+    </td>
+    <td align="center">
+      <div class="form-check form-check-inline mt-2">
+        <%= nested_form.check_box :is_reuse , class: "form-check-input" %>  
+      </div>
+    </td>
+
+    <td width="10%"><%= nested_form.text_field :reuse_value,  class: 'form-control text-black', placeholder: "Opcional." %></td>
+
+    <td align="center">
+      <div class="form-check form-check-inline mt-2">
+        <%= nested_form.check_box :is_imported , class: "form-check-input" %>  
+      </div>
+    </td>
+
+    <td width="10%"><%= nested_form.text_area :imported_value,  class: 'form-control text-black', placeholder: "Opcional." %></td>
+
+    <td width="10%"><%= nested_form.text_field :imported_remove_value,  class: 'form-control text-black', placeholder: "Opcional." %></td>
+
+    <td align="center">
+      <div class="form-check form-check-inline mt-2">
+        <%= nested_form.check_box :report_use , class: "form-check-input" %>  
+      </div>
+    </td>  
+
+  </tr>
+  <% end %> 
+</tbody>
+</table>
+<%#= nested_form.radio_button :is_blur, "2", value: "2", class: "form-check-input" %> 

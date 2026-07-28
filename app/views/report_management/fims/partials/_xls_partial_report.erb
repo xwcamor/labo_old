@@ -1,0 +1,114 @@
+<html>
+ <head>
+   <meta charset="utf-8">
+   <style type="text/css">
+	td span 
+	{
+	  -ms-writing-mode: tb-rl;
+	  -webkit-writing-mode: vertical-rl;
+	  writing-mode: vertical-rl;
+	  transform: rotate(180deg);
+	  white-space: nowrap;
+	}   	
+
+   </style>
+ </head>
+ <body>
+  
+
+    <h2 bgcolor="B4D61A">FORMATO DE REGISTRO DE INGRESO DE MUESTRAS</h2>
+	<table border="2">
+	 <thead>
+	  <tr bgcolor="D8D8D8" align="center" valign="middle">
+	  	<td rowspan="2">FECHA DE RECEPCIÓN</td>
+	  	<td rowspan="2">FECHA DE ENTREGA</td>
+	  	<td rowspan="2">DIAS RESTANTES</td>
+	  	<td rowspan="2">EXTRAÍDO POR</td>
+	  	<td rowspan="2">Nº ORDEN DE SERVICIO </td>
+	    <td rowspan="2">CLIENTE</td>
+	    <td colspan="16">Nº ENVASES QUE INGRESAN</td>
+	  	<td colspan="3">ESTADO DE MUESTRAS</td>
+	  	<td rowspan="2">OBSERVACIONES</td>
+	  	<td colspan="2">PERSONAL QUE AUTORIZA EL INGRESO DE MUESTRA</td>
+ 
+	  </tr>		 	
+	  
+	  <tr bgcolor="D8D8D8" align="center">
+        <td><span>Botella para FQ</span>	</td>
+        <td style="transform: rotate( -45deg ) ;">Jeringa</td>
+        <td>Frascos PCB	</td>
+        <td>Frascos Furanos	</td>
+        <td>Frascos Azufre	</td>
+        <td>Grado de Polimerización	</td>
+        <td>Frascos Viscocidad	</td>
+        <td>Frascos Particulas	</td>
+        <td>Fracos Metales	</td>
+        <td>Frascos Inhibidor	</td>
+        <td>Frascos DBDS	</td>
+        <td>Frascos Sedimentos	</td>
+        <td>Frascos Fluidez	</td>
+        <td>Frascos Inflamante	</td>
+        <td>Frascos Pasivador	</td>
+        <td>TOTAL DE ENVASES	</td>
+	  	<td>ENVASES ADECUADOS</td>
+	  	<td>VOLUMEN ADECUADOS</td>
+	  	<td>DATOS COMPLETOS</td>
+	    <td>Nombre </td>
+	  	<td>Firma</td>
+      </tr>	
+	 </thead>
+	 <tbody>
+	   <% @export_results.each_with_index do |rem,index| %>
+   	   <tr align="center">
+	 	  <td><%= rem.str_date_received %></td>
+	 	  <td><%= rem.str_date_deliver %></td>
+  		  <td class="<%= rem.state == 0 ? rem&.urgency_class : '' %>">
+		    <%= rem.state == 0 ? rem&.days_remaining : '' %>
+		  </td>
+	 	  <td><%= rem.sampler.name.upcase %> </td>
+	 	  <td><%= rem.num_os %></td>	 	  
+	 	  <td><%= rem.customer.name.upcase rescue "" %> </td>
+	 	  <td><%= rem.num_fiq %></td>
+	 	  <td><%= rem.num_cro %></td>
+	 	  <td><%= rem.num_pcb %> </td>
+	 	  <td><%= rem.num_fur %> </td>
+	 	  <td><%= rem.num_azu %></td>
+	 	  <td><%= rem.num_pol %></td>
+	 	  <td><%= rem.num_vis %> </td>
+	 	  <td><%= rem.num_par %> </td>
+	 	  <td><%= rem.num_met %></td>
+	 	  <td><%= rem.num_inh %></td>
+	 	  <td><%= rem.num_dbd %> </td>
+	 	  <td><%= rem.num_sed %> </td>
+	 	  <td><%= rem.num_flu %></td>
+	 	  <td><%= rem.num_inf %></td>
+	 	  <td><%= rem.num_pas %> </td>
+	 	  <td><%= rem.qty_num_pack %></td>
+	 	  <td><%= rem.str_ea_val_icon_text.upcase %></td>
+	 	  <td><%= rem.str_va_val_icon_text.upcase %></td>
+	 	  <td><%= rem.str_tc_val_icon_text.upcase %></td>
+	 	  <td><%= rem.observation.upcase %></td>
+	 	  <td><%= rem.rem_user_signature.name %> </td>
+	 	  <td>
+	 	  	<img src="img_girl.jpg" alt="Girl in a jacket" width="500" height="600">
+	 	  	<div style="background: lightblue url('img_tree.gif') no-repeat fixed center; " >
+
+	        <% if rem.rem_user_signature.signature_url %>
+	        <%= image_tag(rem.rem_user_signature.signature_url, :size => "120x40") %>
+	        <% else %>
+	        <i class="fa fa-signature fa-2x"></i>
+	        <% end %>
+	 	  </td>
+	   </tr>
+	   <% end %> 
+	 </tbody>
+	</table>
+
+  
+
+  
+
+    
+
+  </body>
+</html>

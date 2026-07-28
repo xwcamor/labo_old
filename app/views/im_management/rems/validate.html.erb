@@ -1,0 +1,22 @@
+<% title "Bloquear Ingreso de Muestras" %>
+ 
+
+<!-- Modal View -->
+<div class="modal" id="modal-form" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog  mt-2">
+    <div class="modal-content ">
+      <div class="modal-header">
+        <h5 class="modal-title" id="staticBackdropLabel">Bloquear Ingreso de Muestras</h5>
+        <a href="/im_management/rems" class="btn-close" type="button" ></a>
+      </div>
+      <div class="modal-body text-black">
+        <%= render partial: "im_management/rems/partials/form_validate" %> 
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- START Popup View-->
+ <%= render partial: "layouts/popup_view" %> 
+<!-- END Popup View-->

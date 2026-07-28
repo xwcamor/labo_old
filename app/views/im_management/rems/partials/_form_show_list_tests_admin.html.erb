@@ -1,0 +1,163 @@
+
+<table id="data-table-buttons-filter2" class="table  table-hover text-black  ">
+  <thead>
+  	<tr  class="text-center">
+  	  <th>Nº Serie del Transformador</th>	
+  	  <th>Nº de Muestra</th>	
+  	  <th>Fecha de Ingreso</th>	
+  	  <th>Pruebas </th>	
+      <th>Observaciones</th> 
+      <th>Prioridad  / F. Estimada</th> 
+      <th>Crear Reporte</th> 
+      <th>Eliminar</th>
+  	</tr>
+    <tr  class="text-center">
+      <th>Nº Serie del Transformador</th> 
+      <th>Nº de Muestra</th>  
+      <th>Fecha de Ingreso</th> 
+      <th>Pruebas </th> 
+      <th>Observaciones</th> 
+      <th>Prioridad  / F. Estimada</th> 
+      <th>Crear Reporte</th> 
+      <th>Eliminar</th>
+    </tr>    
+  </thead>	
+  <tbody>
+  	<% @list_correlatives.each_with_index do |array,index| %>
+  	<tr>
+  	  <td class="text-start">
+        <% if array.transformer_id.nil? %>
+          <a href="/im_management/rem_correlatives/<%= array.id %>/edit" class="btn btn-xs bg-danger text-white" type="button" title="Asignar" ><i class='fa-solid fa-transformer-bolt text-white'></i> Pendiente Asignar Nº Serie </a>
+        <% else%>
+          <a href="/im_management/rem_correlatives/<%= array.id %>/edit" class="btn btn-xs bg-primary text-white" type="button" title="Cambiar" ><i class='fa fa-pencil text-white'></i> </a>
+           <%= array.transformer.num_serie %>           
+        <% end %> 
+  	  </td>
+
+      <td class="text-center">
+        <button class=" text-black" onclick="myFunction<%= array.id %>()"><%= array.str_correlative_number %>  </button>
+
+        <a class="btn btn-xs bg-dark text-white" title="Imprimir Sticker" href="/im_management/rem_correlatives/<%= array.id %>/print_correlative" target="popup" onclick="window.open('/im_management/rem_correlatives/<%= array.id %>/print_correlative','popup','width=600,height=400'); return false;"><i class="fa-regular fa-ticket-simple"></i></a>
+ 
+        <input type="text" class="text-black form-control-plaintext" value="<%= array.str_correlative_number %>" id="myInput<%= array.id %>" readonly="true" style="display: none">
+        <script>
+        function myFunction<%= array.id %>() {
+          // Get the text field
+          var copyText = document.getElementById("myInput<%= array.id %>");
+
+          // Select the text field
+          copyText.select();
+          copyText.setSelectionRange(0, 99999); // For mobile devices
+
+           // Copy the text inside the text field
+          navigator.clipboard.writeText(copyText.value);
+
+          // Alert the copied text
+          alert("Texto Copiado: " + copyText.value);
+        }  
+        //window.onload=myFunction();
+        </script>
+      </td>
+      <td class="text-center"><%#= @main_model.str_date_received %><%= array.str_created_at%></td>
+
+       
+
+      <td>
+        <p>
+        <% if array.rem_jobs.where("deleted=0 AND state=1").size > 0%>
+        <a href="/im_management/rem_correlatives/<%= array.id %>/edit_jobs" class="btn btn-xs bg-primary text-white" type="button" title="Pruebas" ><i class="fa-solid fa-flask-vial"></i>  </a>
+        <% else %>
+        <a href="/im_management/rem_correlatives/<%= array.id %>/edit_jobs" class="btn btn-xs bg-danger text-white" type="button" title="Pruebas" ><i class="fa-solid fa-flask-vial"></i> Pendiente Asignar Pruebas</a>
+        <% end %></p>
+
+
+
+        <% if array.rem_jobs.where("deleted=0 AND state=1").size > 0 %>
+          <% array.rem_jobs.where("state=1 AND deleted=0").each  do |rem_job| %>
+            <div class="row">
+              <div class="col-1">
+                <!-- Fecha de la muestra de creacion del correlativo -->
+                <% @check_job = LabSubDetail.joins("INNER JOIN lab_details ON lab_details.id = lab_sub_details.lab_detail_id INNER JOIN labs ON labs.id = lab_details.lab_id").where("lab_sub_details.deleted=0 AND lab_details.deleted=0 AND labs.deleted=0 AND lab_details.lab_detail_type_id = 2 AND lab_sub_details.name = ? AND labs.lab_category_detail_id = ?",array.str_correlative_number, rem_job.lab_category_detail_id )%>
+               
+                <% if @check_job.size > 0 %>
+                  <a href="/pr_management/templates/lab_category_details/<%= rem_job.lab_category_detail_id %>/labs/<%= rem_job.lab_detail.lab_id rescue "" %>?lab_detail_id=<%= rem_job.lab_detail_id  rescue ""%>" target="_blank">
+                    <i title="Prueba Creada" class="fa-solid fa-circle" style="color: #0e6303;" ></i> <% @check_job.first.lab_detail_id %>
+                    <% RemJob.where("id = ?",rem_job.id).update_all(task_done: 1,lab_detail_id:  @check_job.first.lab_detail_id ) %>
+                  </a>  
+
+                <% else %>
+                  <a href="/pr_management/templates/lab_category_details/<%= rem_job.lab_category_detail_id %>/labs" target="_blank">
+                    <i title="Falta Realizar Prueba" class="fa-solid fa-circle" style="color: #af0e0e;"></i>
+                  </a>
+                <% end %>
+              </div>
+              <div class="col-11">
+                <%= rem_job.lab_category_detail.name %>
+              </div>            
+             </div>
+          <% end %>
+        <% else %>
+          <span class="badge bg-danger" title="Pendiente">Pendiente</span> 
+        <% end %>
+      </td>
+      
+      <td>
+        <% if array.transformer_id.nil? %>
+          <i title="Pendiente" class="fa-solid fa-triangle-exclamation fa-xl" style="color: #af0e0e;" ></i>
+          Pendiente de Asignar Nº de Serie <% RemCorrelative.where("id = ?",array.id).update_all(pending_tr: 1) %>
+        <% else %>
+          <i title="Listo" class="fa-solid fa-check fa-xl" style="color: #0e6303;" ></i>
+          Nº de Serie Asignado <% RemCorrelative.where("id = ?",array.id).update_all(pending_tr: 0) %>
+        <% end %>
+        <br>        
+        <% if array.rem_jobs.where("deleted=0 AND state=1").size > 0%>
+          <i title="Listo" class="fa-solid fa-check fa-xl" style="color: #0e6303;" ></i>
+          Pruebas Asignadas  <% RemCorrelative.where("id = ?",array.id).update_all(pending_tk: 0) %> 
+        <% else %>
+          <i title="Pendiente" class="fa-solid fa-triangle-exclamation fa-xl" style="color: #af0e0e;" ></i>
+          Pendiente de Asignar Pruebas <% RemCorrelative.where("id = ?",array.id).update_all(pending_tk: 1) %>      
+        <% end %>
+        <br>      
+        <% if array.rem_jobs.where("deleted=0 AND state=1").size > 0 %>
+          <% if array.rem_jobs.where("state=1 AND deleted=0 AND task_done = 0").size > 0%>
+            <i title="Pendiente" class="fa-solid fa-triangle-exclamation fa-xl" style="color: #af0e0e;" ></i> Pendiente de Asignar Valores <% RemCorrelative.where("id = ?",array.id).update_all(pending_va: 1) %>
+          <% else %>
+            <i title="Listo" class="fa-solid fa-check fa-xl" style="color: #0e6303;" ></i> Valores Asignados <% RemCorrelative.where("id = ?",array.id).update_all(pending_va: 0) %>
+          <% end %>        
+       <% else %>
+          <i title="Pendiente" class="fa-solid fa-triangle-exclamation fa-xl" style="color: #af0e0e;" ></i> Pendiente de Asignar Valores <% RemCorrelative.where("id = ?",array.id).update_all(pending_va: 1) %>
+        <% end %>
+      </td>
+
+      <td class="text-center"><a href="/im_management/rem_correlatives/<%= array.id %>/add_details" class="btn btn-xs bg-primary text-white"><i class='fa-solid fa-star text-white' title="Añadir Detalles"></i> </a>
+      <% if array.is_urgent.to_i == 1 %>
+      <br>
+      <h3><span class="badge bg-danger">Máxima Prioridad</span></h3>
+      <% end %>
+
+      <% if array.date_urgent != nil %>
+       
+      <h3><span class="badge bg-danger"><%= array.str_date_urgent %></span></h3>
+      <% end %>
+
+      </td>
+      <td>
+        <% if array.pending_tr.to_i == 0 && array.pending_tk.to_i == 0 && array.pending_va.to_i == 0 %>
+          <% if array.rem_reports.where("deleted=0").size > 0 %>
+            <a data-confirm="Se creará Reporte usando los datos del Nº de Muestra <%= array.str_correlative_number %>" href="/im_management/rem_reports/new?transformer_id=<%= array.transformer_id %>&rem_correlative_id=<%= array.id %>" class="btn btn-xs bg-primary text-white" type="button" title="Reporte Adicional" ><i class='fa-solid fa-grid-2 text-white'></i> Crear Reporte Adicional</a>
+          <% else %>
+            <a data-confirm="Se creará Reporte usando los datos del Nº de Muestra <%= array.str_correlative_number %>" href="/im_management/rem_reports/new?transformer_id=<%= array.transformer_id %>&rem_correlative_id=<%= array.id %>" class="btn btn-xs bg-danger text-white" type="button" title="Reporte Principal" ><i class='fa-solid fa-grid-2 text-white'></i> Crear Reporte Principal</a>          
+          <% end %>
+        
+        <% else %>
+          <i title="Corregir" class="fa-solid fa-triangle-exclamation fa-xl" style="color: #af0e0e;" ></i> Corregir Observaciones
+        <% end %>
+      </td>
+
+      <td class="text-center"><a href="/im_management/rem_correlatives/<%= array.id %>/delete" class="btn btn-xs bg-danger text-white"><i class='fa-solid fa-trash text-white' title="Eliminar Detalles"></i> </a>
+      </td>
+
+  	</tr>
+  	<% end %>
+  </tbody>
+</table>

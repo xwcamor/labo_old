@@ -1,0 +1,38 @@
+<!-- Begin Alert -->
+<%= flash_messages %>
+<!-- End Alert -->
+<!-- Begin Table -->
+<table id="data-table-buttons-filter" class="table  table-hover  ">
+  <thead>
+    <tr class="text-center">
+      <th>Nº</th> 
+      <th>Nombre</th>    
+      <th data-orderable="false" class="sorting_disabled">Acciones</th>             
+    </tr>
+
+    <tr class="text-center filter_row">
+      <th>Nº</th> 
+      <th>Nombre</th>    
+      <td></td>
+    </tr>      
+  </thead>
+  <tbody>
+  <% @list_array.each_with_index do |array,index| %>
+    <tr class="text-black text-center" valign="middle">
+      <td><%= index + 1 %></td> 
+      <td><%= array.name.upcase %></td>  
+
+      <td data-orderable="false" class="sorting_disabled">
+        <div class="btn-group"> 
+          <a href="/im_management/transformer_preservations/<%= array.id %>" class="btn btn-xs bg-success text-white" type="button" title="Ver" ><i class='fa fa-eye text-white'></i>    </a>
+           
+          <a href="/im_management/transformer_preservations/<%= array.id %>/edit" class="btn btn-xs bg-warning text-white" type="button" title="Editar" ><i class='fa fa-pencil text-white'></i>    </a>
+            
+          <a href="/im_management/transformer_preservations/<%= array.id %>/delete" class="btn btn-xs bg-danger text-white" type="button" title="Eliminar" ><i class='fa fa-trash text-white'></i>    </a>
+         
+        </div>        
+      </td>        
+    </tr>
+  <% end %>                  
+  </tbody>
+</table>

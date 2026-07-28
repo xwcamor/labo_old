@@ -1,0 +1,49 @@
+<% @lab_category_detail = @main_model.lab_category_detail_id %>
+<% @lab = @main_model.lab_id %>
+<%= f.hidden_field :deleted,:value=>0 %>
+
+<div class="modal-body">
+ <% @category_sub_details = LabCategorySubDetail.where("deleted=0 AND is_imported=1 AND lab_category_detail_id = ?",@lab_category_detail ).order("num_pos ASC") %>
+ <% @category_sub_details.each_with_index do |category_sub_detail,index|%>
+ <div class="row">
+   <p class="text-black">
+     <%= category_sub_detail.name %><br>  
+     <% @word_searched = category_sub_detail.imported_value.to_s%>
+     <% @word_removed = category_sub_detail.imported_remove_value.to_s %>
+     
+     <% @data = @main_model.description.match(/#{@word_searched}*(.*)$/) %>
+     <%= @data[1] rescue "Error al encontrar la palabra ".to_s + @word_searched.to_s %>
+
+     <% if @data.nil? %>
+     <% else %>
+       <% if @word_removed.nil? or @word_removed.blank? %>
+         <% @value_saved = @data[1].strip %>
+         <input type="hidden" name="lab_file[lab_file_details_attributes][<%= index %>][name]" value="<%= @value_saved.strip %>">  
+       <% else %>
+         <% @value_saved = @data[1].strip.delete! @word_removed  %>
+         <input type="hidden" name="lab_file[lab_file_details_attributes][<%= index %>][name]" value="<%= @value_saved.strip %>">  
+       <% end %>
+     <% end %>
+
+     <input type="hidden" name="lab_file[lab_file_details_attributes][<%= index %>][lab_category_sub_detail_id]" value="<%= category_sub_detail.id %>">  
+
+   </p>    
+ </div>
+<% end %>
+</div>
+
+<div class="modal-footer">
+  <a href="/pr_management/templates/lab_category_details/<%= @main_model.lab_category_detail_id %>/labs/<%= @main_model.lab_id %>" class="btn btn-secondary" type="button" title="Cerrar">
+     <i class="fa-solid fa-close"></i> Cerrar
+  </a>
+  <% if @data.nil?  %>
+    <a href="/pr_management/templates/imports/new?lab_category_detail_id=<%= @main_model.lab_category_detail_id %>&lab_id=<%= @main_model.lab_id %>" class="btn btn-dark"type="button"  title="Usar Otro TXT">
+     <i class="fa-solid fa-file"></i> Usar Otro Archivo
+    </a>
+  <% else %>
+    <%= button_tag(:id=> "button_save", :class => "btn btn btn-primary",:'data-method' =>:delete,:'data-confirm' => "Se usarán los valores mostrados, ¿Está seguro de continuar?") do %>
+      <i class="fa-solid fa-check fa-beat"></i> Usar Datos
+    <% end %> 
+  <% end %>
+</div>
+ 

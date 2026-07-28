@@ -1,0 +1,44 @@
+<% title "Firmas" %>
+
+<div class="content__wrap">
+  <div class="row">
+    <div class="col-xl-10">
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="card-title"> Menú de Opciones</h5>
+          <p>Los siguientes botones son para limpiar los filtros de búsqueda, nuevo registro y otro modo de vista.</p>
+          <div class="d-flex mt-4 gap-3">
+            <a class="btn btn-lg btn-light" href="/im_management/rem_signatures" title="Limpiar"><i class="fa fa-broom"></i> Limpiar Filtros</a>
+            <a href="/im_management/rem_signatures/new" class="btn btn-lg btn-primary" type="button" title="Nuevo" ><i class="fa fa-circle-plus"></i> Nueva Firma </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-2">
+      <div class="card mb-4">
+        <div class="card-body text-center">
+         <p class="h1 display-1 text-primary counter-count"><%= @list_array.size %></p>
+         <p class="h6 mb-0"><i class="fa-regular fa-database"></i> Total de Registros</p>
+       </div>
+     </div>
+   </div>
+  </div>
+
+  <section id="animations-tips" class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Listado de Firmas (Total: <%= @list_array.size %>)
+      <button type="button" class="btn btn-icon btn-sm btn-hover btn-light" data-bs-toggle="button" data-view="fullcontent" data-view-target=".card" aria-pressed="false" title="Pantalla Completa">
+        <i class="icon-active fa fa-maximize"></i>
+        <i class="icon-inactive fa fa-maximize"></i>
+      </button>
+      </h5>
+      <div class="table-responsive">
+        <%= render partial: "im_management/rem_signatures/partials/table" %> 
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- START script-->
+<%= render :partial =>"layouts/table_manage_buttons_carousel_view" %>
+<!-- END script-->

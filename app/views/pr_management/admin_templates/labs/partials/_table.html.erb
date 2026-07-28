@@ -1,0 +1,146 @@
+<%= flash_messages %>
+ 
+<table id="data-table-buttons-filter" class="table table-hover align-middle">
+  <thead>
+    <tr valign="middle" align="center" class="text-center">
+      <th>Fecha </th>
+      <th>Tipo</th>
+      <% @lab_category_sub_details.each do |label| %>
+      <th><%= simple_format(label.name) %></th>
+      <% end %>
+      <th>Creado Por</th> 
+      <th>Estado</th> 
+      <th data-orderable="false" class="sorting_disabled">Acciones</th>   
+    </tr>
+    <tr valign="middle" align="center" class="filter_row">
+      <th>Buscar</th>
+      <th>Buscar</th>
+      <% @lab_category_sub_details.each do |label| %>
+      <th>Buscar</th>
+      <% end %>      
+      <th>Buscar</th>      
+      <th>Buscar</th>    
+      <td></td> 
+    </tr>    
+  </thead>
+  <tbody>
+
+  <% @list_array.each do |array|%>
+    <% @lab_details = array.lab_details.where("deleted=0") %>
+    <% if @lab_details.size > 0 %>
+      <% @lab_details.each_with_index do |lab_detail,index| %>
+      <tr class="<% if index == 0 %>main_info<% else%>sub_info<% end %> text-black text-center" valign="middle">
+        <% if index  == 0%>
+        <td data-sort='<%= array.str_date_rehearsal_table %>' >
+          <div style="display: non;"><%= array.str_date_rehearsal %></div>
+        </td>
+        <% else %>
+        <td data-sort='<%= array.str_date_rehearsal_table %>'>
+          <div style="display: none;"><%= array.str_date_rehearsal %></div></td>
+        <% end %>
+        <td>
+          <%= lab_detail.lab_detail_type.name %>
+        </td>
+
+        <% @lab_sub_details = LabSubDetail.joins(:lab_category_sub_detail).where("lab_category_sub_details.deleted=0 AND lab_sub_details.deleted=0 AND lab_detail_id = ?",lab_detail.id ).order("lab_category_sub_details.num_pos")%>
+        <% @lab_sub_details.each do |sub_detail|%>
+        <td>
+          <% @html_tag = sub_detail.lab_category_sub_detail.lab_category_sub_detail_type_id %>
+          <!-- HTML TAGS: INPUT =1,2   SELECT: 3     DATE: 4 -->
+          <% if @html_tag.to_i == 1 or @html_tag.to_i == 2 %>
+            <% if params[:lab_category_detail_id].to_i == 16 %>
+            <%= sub_detail.str_two_values.html_safe %>
+            <% else %>
+            <%= sub_detail.name %>
+            <% end %>
+          <% elsif @html_tag.to_i == 3 %>
+            <% @option = LabCategorySubDetailOption.find(sub_detail.name) %>
+            <%= @option.name %>
+          <% elsif @html_tag.to_i == 4 %>
+            <% @date = sub_detail.name.to_datetime %><%= @date.strftime("%d-%m-%Y %H:%M:%S") %>
+          <% end %>
+            
+        </td>
+        <% end %>
+            
+        <td><%= lab_detail.user.str_complete_name %></td>
+   
+        <td><% if index  == 0 %><%= lab_detail.lab.str_state %><% end %></td>           
+         
+        <td data-orderable="false" class="sorting_disabled">
+        <% if index  == 0 %> 
+          <div class="btn-group">
+           
+            <% if User.authentication(session[:user_id],35) %>
+            <a href="<%= @main_url %>/<%= array.id %>" class="btn btn-xs bg-success text-white" type="button" title="Ver" ><i class='fa fa-eye text-white'></i>    </a>
+            <% end %>
+          <% if array.state != 0 %>
+            <% if User.authentication(session[:user_id],36) %>
+            <a href="<%= @main_url %>/<%= array.id %>/edit" class="btn btn-xs bg-warning text-white" type="button" title="Editar" ><i class='fa fa-pencil text-white'></i>    </a>
+            <% end %>
+
+            <% if User.authentication(session[:user_id],37) %>
+            <a href="<%= @main_url %>/<%= array.id %>/delete" class="btn btn-xs bg-danger text-white" type="button" title="Eliminar" ><i class='fa fa-trash text-white'></i> </a>
+            <% end %> 
+          <% end %>
+          </div>      
+        <% end %>
+
+        </td>        
+      </tr>
+      <% end %>
+    <% else %>
+      <tr class="main_info text-black text-center" valign="middle">
+        <td data-sort='<%= array.str_date_rehearsal_table %>' >
+          <div style="display: non;"><%= array.str_date_rehearsal %></div>
+        </td>
+        <td></td>
+       
+        <% @lab_sub_details = LabCategorySubDetail.where("deleted=0 AND lab_category_detail_id = ?", params[:lab_category_detail_id]) %>
+        <% @lab_sub_details.each do |sub_detail|%>
+        <td></td>
+        <% end %>
+            
+        <td><%= array.user.str_complete_name %></td>
+   
+        <td><%= array.str_state %></td>           
+         
+        <td data-orderable="false" class="sorting_disabled">
+          <div class="btn-group">
+           
+            <% if User.authentication(session[:user_id],35) %>
+            <a href="<%= @main_url %>/<%= array.id %>" class="btn btn-xs bg-success text-white" type="button" title="Ver" ><i class='fa fa-eye text-white'></i> </a>
+            <% end %>
+          <% if array.state != 0 %>
+            <% if User.authentication(session[:user_id],36) %>
+            <a href="<%= @main_url %>/<%= array.id %>/edit" class="btn btn-xs bg-warning text-white" type="button" title="Editar" ><i class='fa fa-pencil text-white'></i>    </a>
+            <% end %>
+
+            <% if User.authentication(session[:user_id],37) %>
+            <a href="<%= @main_url %>/<%= array.id %>/delete" class="btn btn-xs bg-danger text-white" type="button" title="Eliminar" ><i class='fa fa-trash text-white'></i> </a>
+            <% end %> 
+          <% end %>
+          </div>
+
+        </td>        
+      </tr>      
+    <% end %>
+  <% end %>
+
+  </tbody>
+</table>
+ 
+
+<script>
+$(document).ready(function() {
+  $('tr.sub_info').hide();
+
+  $('tr.main_info').click(function() {
+    $(this).find('span').text(function(_, value) {
+      return value == '-' ? '+' : '-'
+    });
+    
+    $(this).nextUntil('tr.main_info').slideToggle(100, function() {});
+  });
+});
+</script>

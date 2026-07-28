@@ -1,0 +1,103 @@
+<!-- Begin Alert -->
+<%= flash_messages %>
+<!-- End Alert -->
+<!-- Begin Form -->
+<%= nested_form_for [ :stock_management, @main_model],:html=>{:class=>"mt-4 needs-validation",:autocomplete =>"off",:novalidate=> :true} do |f| %> 
+<!-- begin Body -->
+<div class="col-md-12">
+  
+  <div class="form-group row m-b-15">
+    <label class="col-md-2 col-sm-4 col-form-label text-black">F.Préstamo</label>
+    <div class="col-md-10 col-sm-8 text-black">
+      <%= @main_model.str_date_loan  %>
+      
+    </div>
+  </div>     
+  <br>
+  <div class="form-group row m-b-15">
+    <label class="col-md-2 col-sm-4 col-form-label text-black">Detalles del Préstamo</label>
+    <div class="col-md-10 col-sm-8 text-black">
+      <%= @main_model.description  %>
+ 
+    </div>
+  </div>    
+
+ 
+  <br>
+
+ 
+ 
+  
+  
+  <% @stock_detail_moves.each.with_index do |stock_detail_move,index| %>
+    <div class="row border border-dark">
+      <div class="row">
+        <br><br>
+        <h3>Préstamo <%= index + 1 %>:  </h3>
+        <% @pendiente_parcial = StockDetailReturn.where("deleted=0 AND stock_detail_move_id = ?",stock_detail_move.id).sum(:qty_return) %>
+        
+        <% @pendiente_total = stock_detail_move.qty.to_i - @pendiente_parcial.to_i %>
+        
+        <% if @pendiente_total.to_i > 0 %>
+        <h2 class="text-danger">Pendiente a Devolver: <%= @pendiente_total %></h2>
+        <% else %>
+        <h2 class="text-success">No hay préstamos pendientes.</h2>
+        <% end %>
+        <div class="row text-black">
+          <div class="col-xl-4">
+          <h4 class="text-primary">Equipo Prestado: <%= stock_detail_move.stock.name %> </h4>
+          </div>
+          <div class="col-xl-4">
+          <h4 class="text-primary">Cantidad Prestada: <%= stock_detail_move.qty %> </h4>
+          </div>         
+          <div class="col-xl-4">
+          <h4 class="text-primary">Comentario del Préstamo: <%= stock_detail_move.comment %> </h4>
+          </div>   
+        </div>
+        <br>
+      </div>
+      
+      <br>
+          <table  class="table table-bordered align-middle">
+            <thead>
+              <tr class="text-center">
+                  <th>Fecha de Devolución</th>
+                  <th>Cantidad Devuelta</th>
+                  <th>Comentarios de la Devolución</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% stock_detail_move.stock_detail_returns.each  do |stock_detail_return| %>
+              <tr class="text-black text-center">
+                <td><%= stock_detail_return.str_date_return %></td>
+                <td><%= stock_detail_return.qty_return %></td>
+                <td><%= stock_detail_return.comment_return %></td>
+              </tr> 
+              <% end %> 
+            
+            </tbody>
+          </table>
+
+         
+
+    </div>
+    <br>
+  <% end %>
+ 
+
+        
+
+  
+  
+</div>
+<!-- End Body -->
+<!-- Begin Footer -->
+<div class="modal-footer">
+  <a href="/stock_management/stock_details" class="btn btn-secondary"type="button" >
+    <i class="fa-solid fa-close"></i> Cerrar
+  </a>
+  
+</div>
+<!-- End Footer -->
+<% end %>
+<!-- End form -->

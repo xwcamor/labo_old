@@ -1,0 +1,210 @@
+<div class="row pb-1">
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Cliente</label>
+      <div class="col-md-9 col-sm-8">
+        <%= text_field_tag "data", @rem_correlative.transformer.customer.name, class: 'form-control text-black', readonly: "true"  %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>  
+  </div>
+
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Nº Serie</label>
+      <div class="col-md-9 col-sm-8">
+        <%= text_field_tag "data", @rem_correlative.transformer.num_serie, class: 'form-control text-black', readonly: "true"  %>
+        <%= hidden_field_tag "data", @rem_correlative.transformer_id, name: 'rem_report[transformer_id]'  %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>     
+  </div>
+
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Locación</label>
+      <div class="col-md-9 col-sm-8">
+      	<%= text_field_tag "data", @main_model.location,  class: 'form-control text-black','data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true, :name => "rem_report[location]"  %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>  
+  </div>  
+
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Fabricante</label>
+      <div class="col-md-9 col-sm-8">
+        <%= f.select :mark_id, @transformer_makers.collect { |t| [t.name,t.id]},{},class: "form-select default-select2 text-black",'data-parsley-required'=>"true", :style=>"width: 100%",:required=> true   %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>       
+  </div>  
+</div>
+ 
+<div class="row pt-1">
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Tensión (Kv)</label>
+      <div class="col-md-9 col-sm-8">
+        <%= text_field_tag "data", @main_model.num_ten,  class: 'form-control text-black','data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true, :name => "rem_report[num_ten]"  %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>   
+  </div>
+     
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Potencia (MVA)</label>
+      <div class="col-md-9 col-sm-8">
+        <%= text_field_tag "num_pot", @main_model.num_pot,  class: 'form-control text-black','data-parsley-required'=>"true"  , placeholder: "Requerido.",:required=> true, :name => "rem_report[num_pot]"  %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>       
+  </div>  
+
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Tipo de Equipo </label>
+      <div class="col-md-9 col-sm-8">
+        <%= f.select :transformer_type_id, @transformer_types.collect { |t| [t.name,t.id]},{},class: "form-select default-select2 text-black",'data-parsley-required'=>"true", :style=>"width: 100%",:required=> true   %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>   
+  </div>
+     
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Tipo de Aceite</label>
+      <div class="col-md-9 col-sm-8">
+        <%= f.select :oil_type_id, @transformer_oil_types.collect { |t| [t.name,t.id]},{},class: "form-select default-select2 text-black",'data-parsley-required'=>"true", :style=>"width: 100%",:required=> true   %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>       
+  </div>  
+</div>
+ 
+<div class="row pt-1">
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Marca de Aceite</label>
+      <div class="col-md-9 col-sm-8">
+        <%= f.select :transformer_oil_mark_id, @transformer_oil_marks.collect { |t| [t.name,t.id]},{},class: "form-select default-select2 text-black",'data-parsley-required'=>"true", :style=>"width: 100%",:required=> true   %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>   
+  </div>  
+
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Año de Fabricación</label>
+      <div class="col-md-9 col-sm-8">
+        <%= text_field_tag "age",@main_model.age,  class: 'form-control text-black','data-parsley-required'=>"true",'data-parsley-type'=>"number" , placeholder: "Requerido.",:required=> true, name: "rem_report[age]" %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>       
+  </div>
+
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Conmutador</label>
+      <div class="col-md-9 col-sm-8">
+        <%= f.select :conmutation_type_id, @transformer_switches.collect { |t| [t.name,t.id]},{},class: "form-select default-select2 text-black",'data-parsley-required'=>"true", :style=>"width: 100%",:required=> true   %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>   
+  </div>
+     
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Sistema de Expansión</label>
+      <div class="col-md-9 col-sm-8">
+        <%= f.select :transformer_preservation_id, @transformer_expansions.collect { |t| [t.name,t.id]},{},class: "form-select default-select2 text-black",'data-parsley-required'=>"true", :style=>"width: 100%",:required=> true   %>      
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>       
+  </div>  
+</div>
+ 
+<div class="row pt-1">
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Cantidad de Aceite</label>
+      <div class="col-md-9 col-sm-8">
+        <div class="row">
+          <div class="col-7">
+            <%= text_field_tag "oil_qty",@main_model.oil_qty,  class: 'form-control text-black','data-parsley-required'=>"true",'data-parsley-type'=>"number" , placeholder: "Requerido.",:required=> true, name: "rem_report[oil_qty]" %>
+          </div>
+          <div class="col-5">
+            <%= f.select :transformer_oil_unit_id, @transformer_oil_units.collect { |t| [t.name,t.id]},{},class: "form-select default-select2 text-black",'data-parsley-required'=>"true", :style=>"width: 100%",:required=> true   %>       
+          </div>
+        </div>
+        <div class="invalid-feedback">Requerido</div>
+        
+      </div>
+    </div>   
+  </div>
+     
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Punto de Muestreo</label>
+      <div class="col-md-9 col-sm-8">
+        <%= f.select :transformer_point_id, @transformer_points.collect { |t| [t.name,t.id]},{},class: "form-select default-select2 text-black",'data-parsley-required'=>"true", :style=>"width: 100%",:required=> true   %>         
+
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>       
+  </div>
+
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Temp. Aceite Transf (°C)</label>
+      <div class="col-md-9 col-sm-8">
+        <%= text_field_tag "oil_temp",@main_model.oil_temp,  class: 'form-control text-black','data-parsley-required'=>"true",'data-parsley-type'=>"number" , placeholder: "Requerido.",:required=> true , name: "rem_report[oil_temp]"%>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>   
+  </div>  
+
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Temp. ambiente campo (°C)</label>
+      <div class="col-md-9 col-sm-8">
+        <%= text_field_tag "amb_temp",@main_model.amb_temp,  class: 'form-control text-black','data-parsley-required'=>"true",'data-parsley-type'=>"number" , placeholder: "Requerido.",:required=> true , name: "rem_report[amb_temp]"%>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>       
+  </div>  
+</div>
+ 
+<div class="row pt-1">
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Humedad relativa campo (%)</label>
+      <div class="col-md-9 col-sm-8">
+        <%= text_field_tag "hum_rel",@main_model.hum_rel,  class: 'form-control text-black','data-parsley-required'=>"true",'data-parsley-type'=>"number" , placeholder: "Requerido.",:required=> true, name: "rem_report[hum_rel]" %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>   
+  </div>
+     
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Código del Cliente / TAG</label>
+      <div class="col-md-9 col-sm-8">
+        <%= text_field_tag "num_tag",@main_model.num_tag,  class: 'form-control text-black','data-parsley-required'=>"true", placeholder: "Requerido.",:required=> true, name: "rem_report[num_tag]"  %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>       
+  </div>  
+
+  <div class="col-xl-3">
+    <div class="form-group row m-b-15">
+      <label class="col-md-3 col-sm-4 col-form-label text-black">Temp. aceite campo (°C)</label>
+      <div class="col-md-9 col-sm-8">
+        <%= text_field_tag "tra_temp",@main_model.tra_temp,  class: 'form-control text-black','data-parsley-required'=>"true",'data-parsley-type'=>"number", placeholder: "Requerido.",:required=> true, name: "rem_report[tra_temp]"   %>
+        <div class="invalid-feedback">Requerido</div>
+      </div>
+    </div>       
+  </div>      
+</div> 
+ 

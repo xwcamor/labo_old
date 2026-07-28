@@ -1,0 +1,55 @@
+<!-- Begin Alert -->
+<%= flash_messages %>
+<!-- End Alert -->
+<!-- Begin Table -->
+<table id="data-table-buttons-filterx" class="table  table-bordered  table-sm ">
+  <thead>
+    <tr class="text-center">
+      <th>N° DE MUESTRA</th>      
+      <th>OS LABORATORIO</th>
+      <th>FECHA RECEPCION</th>
+      <th>FECHA DE ENTREGA DE RESULTADOS ESTIMADA</th>
+      <th>FECHA ENTREGA DE INFORME AL CLIENTE</th>
+      <th>CLIENTE</th>
+      <th>SERIE</th>
+      <th>TIPO DE FLUIDO DIELÉCTRICO</th>
+    </tr>
+    
+  </thead>
+  <tbody>
+  <% @list_array.each do |array| %>
+    <tr class="text-black text-center" valign="middle">
+
+      <td><%= array.rem_correlative.str_correlative_number rescue "" %></td>
+
+      <td>
+        <% if array.rem_correlative.rem.num_os.to_s == "" or array.rem_correlative.rem.num_os.blank? %>
+          <span class="badge bg-danger" title="Pendiente">Pendiente</span>
+        <% else %>      
+          <%= array.rem_correlative.rem.num_os %>
+        <% end %>
+      </td>
+
+      <td data-sort='<%= array.date_rec %>' ><%= array.str_date_rec  %></td>
+
+      <td data-sort='<%= array.rem_correlative.date_urgent %>'><%= array.rem_correlative.str_date_urgent rescue "" %></td>
+
+      <td data-sort='<%= array.date_ent %>' ><%= array.str_date_ent  %></td>
+
+      <td><%= array.rem_correlative.rem.customer.name rescue "" %></td>
+
+      <td><%= array.rem_correlative.transformer.num_serie  %></td>
+
+      <td><%= array.oil_type.name %></td>
+
+      
+   
+    </tr>
+  <% end %>                  
+  </tbody>
+</table>
+  
+
+<div class="d-flex justify-content-center pt-2 gap-2">
+  <%= will_paginate @list_array, :params => params,:q => @query, :class => 'pagination', :previous_label=>"<i class='fa fa-arrow-left'></i>", :next_label => "<i class='fa fa-arrow-right'></i>",inner_window: 1, outer_window: 1  %>  
+</div>

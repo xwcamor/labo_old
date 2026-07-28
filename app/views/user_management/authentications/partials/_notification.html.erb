@@ -1,0 +1,23 @@
+ 
+<button type="button" class="btn btn-xs" id="btn_notification3" style="display: none"> </button>
+ 
+
+
+<script>
+$(document).ready(function(){
+  $("#btn_notification3").click(function(){    $('.toast').toast('show');  });
+  document.getElementById('btn_notification3').click();
+});
+ 
+</script>
+
+
+
+<div  style="position: relative; min-height: 5px;">
+  <div class="toast bg-warning" style="position: absolute; top: 0; right: 0;">
+  	
+    <div class="toast-body text-white">
+     <h5 class="text-white">Actualizar las advertencias para el correcto funcionamiento</h5>
+    </div>
+  </div>
+</div>

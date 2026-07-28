@@ -1,0 +1,45 @@
+<!-- Begin Alert -->
+<%= flash_messages %>
+<!-- End Alert -->
+<!-- Begin Table -->
+<table id="data-table-buttons-filter" class="table  table-hover  ">
+  <thead>
+    <tr class="text-center">
+      <th>Nombre</th>
+      <th>Abreviatura</th> 
+      <th>Direccion</th>   
+      <th>Estado</th>  
+      <th data-orderable="false" class="sorting_disabled">Acciones</th>             
+    </tr>
+    <tr class="text-center">
+      <th>Nombre</th>
+      <th>Abreviatura</th> 
+      <th>Direccion</th>   
+      <th>Estado</th>  
+      <th data-orderable="false" class="sorting_disabled">Acciones</th>             
+    </tr>    
+  </thead>
+  <tbody  >
+  <% @list_countries.each do |country| %>
+    <tr class="text-black" valign="middle">
+ 
+      <td><%= country.name %></td>
+      <td><%= country.short_name %></td>  
+      <td><%= country.address %></td>  
+      <td><%= country.str_state %></td>  
+
+      <td data-orderable="false" class="sorting_disabled">
+        <div class="btn-group">
+        
+           
+              <a href="<%= edit_configuration_management_country_path(country) %>" class="btn btn-xs bg-warning text-white" type="button" title="Editar" ><i class='d-block fa fa-pencil'></i>   </a>
+           
+              <a href="<%= configuration_management_country_delete_path(country) %>" class="btn btn-xs bg-danger text-white" type="button" title="Eliminar" ><i class='d-block fa fa-trash'></i>   </a>
+           
+         
+        </div>        
+      </td>        
+    </tr>
+  <% end %>                  
+  </tbody>
+</table>

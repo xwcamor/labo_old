@@ -1,0 +1,23 @@
+ 
+<button type="button" class="btn btn-xs" id="btn_notification" style="display: none"> </button>
+ 
+
+
+<script>
+$(document).ready(function(){
+  $("#btn_notification").click(function(){    $('.toast').toast('show');  });
+  document.getElementById('btn_notification').click();
+});
+ 
+</script>
+
+
+
+<div  style="position: relative; min-height: 5px;">
+  <div class="toast bg-danger" style="position: absolute; top: 0; right: 0;">
+  	
+    <div class="toast-body text-white">
+     <h5 class="text-white">Actualice la página si no visualiza Crear Reporte.</h5>
+    </div>
+  </div>
+</div>

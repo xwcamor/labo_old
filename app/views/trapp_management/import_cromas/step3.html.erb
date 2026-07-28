@@ -1,0 +1,32 @@
+<% title "Paso 3" %>
+<%= links 'Paso 3' %> 
+
+<!-- Modal View -->
+<div class="modal" id="modal-form" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog modal-fullscreen">
+    <div class="modal-content ">
+      <div class="modal-header">
+        <h5 class="modal-title"><b class="text-primary"> Importar Cromatografías al TR APP</b> <br>Paso 3: Confirmación de Datos</h5> 
+        <a href="/user_management/authentications" class="btn-close" type="button" ></a>
+      </div>
+      <div class="modal-body text-black">
+        <%= render partial: "trapp_management/import_cromas/partials/form_step3" %> 
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- START Popup View-->
+ <%= render partial: "layouts/popup_view" %> 
+<!-- END Popup View-->
+
+<!-- START script-->
+<%= render :partial =>"layouts/table_manage_buttons" %>
+<!-- END script-->
+
+<!-- START script-->
+<%= render :partial =>"layouts/form_validation" %>
+<%= render :partial =>"layouts/form_select2_modal" %>
+<!-- END script--> 
+

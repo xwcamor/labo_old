@@ -1,0 +1,66 @@
+<% @input_attributes = "lab_detail[lab_sub_details_attributes]" %>
+
+<tr class="fields">
+  <% @lab_category_sub_details.each_with_index do |array,index| %>
+  <td class="text-center">
+
+    <input type="hidden" value="<%= array.id %>"
+    name="<%= @input_attributes %>[<%= array.id %>][lab_category_sub_detail_id]" >  
+
+    <% if array.lab_category_sub_detail_type_id.to_i == 1 %>    <!-- TEXO-->
+      <input class="form-control text-black" id="col<%= index + 1 %>" type="text"
+      name="<%= @input_attributes %>[<%= array.id %>][name]" 
+      <% if params[:lab_file_id].present? %> 
+        <% @file_values = LabFileDetail.where("lab_file_id = ? AND lab_category_sub_detail_id = ?",params[:lab_file_id],array.id )%>
+        <% if @file_values.size > 0 %>
+          <% @file_values.each do |file_value| %>
+            value="<%= file_value.name %>"
+          <% end %>
+        <% else %>
+          value="<%= array.reuse_value %>"
+        <% end %>
+      <% else %>
+        value="<%= array.reuse_value %>"
+      <% end %>
+
+      <% if array.is_blur.to_i == 1 %> onblur="calculate()" <% end %>
+      <% if array.is_blocked.to_i == 1 %> readonly="true" <% end %>
+      <% if array.is_required.to_i == 1 %> data-parsley-required="true" placeholder="Requerido." required="required"<% end %>
+      >
+    <% elsif array.lab_category_sub_detail_type_id.to_i == 2 %> <!-- NUMERO-->
+      <input class="form-control text-black" id="col<%= index + 1 %>" type="text"
+      name="<%= @input_attributes %>[<%= array.id %>][name]" 
+      <% if params[:lab_file_id].present? %> 
+        <% @file_values = LabFileDetail.where("lab_file_id = ? AND lab_category_sub_detail_id = ?",params[:lab_file_id],array.id )%>
+        <% if @file_values.size > 0 %>
+          <% @file_values.each do |file_value| %>
+            value="<%= file_value.name %>"
+          <% end %>
+        <% else %>
+          value="<%= array.reuse_value %>"
+        <% end %>
+      <% else %>
+        value="<%= array.reuse_value %>"
+      <% end %>
+
+      <% if array.is_blur.to_i == 1 %> onblur="calculate()"<% end %>
+      <% if array.is_blocked.to_i == 1 %> readonly="true"<% end %>
+      <% if array.is_required.to_i == 1 %> data-parsley-required="true" placeholder="Requerido." required="required"<% end %>
+      data-parsley-type="number"
+      >
+    <% elsif array.lab_category_sub_detail_type_id.to_i == 3 %> <!-- SELECT-->
+  	  <select class="text-black mt-2" 
+  	  name="<%= @input_attributes %>[<%= array.id %>][name]">
+  	    <% array.lab_category_sub_detail_options.where("deleted=0").each do |option_array| %>
+  	    <option value="<%= option_array.id %>"><%= option_array.name %></option>
+  	    <% end%>
+  	  </select>  
+    <% elsif array.lab_category_sub_detail_type_id.to_i == 4 %> <!-- DATETIME-->
+      <input class="form-control text-black" id="col<%= index + 1 %>" type="datetime-local"
+      name="<%= @input_attributes %>[<%= array.id %>][name]"
+      <% if array.is_required.to_i == 1 %> data-parsley-required="true" placeholder="Requerido." required="required"<% end %>
+      >    
+    <% end %>
+  </td>
+  <% end %>
+</tr>  

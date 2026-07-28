@@ -1,0 +1,18 @@
+<% if @user_permission.include?(34) %>
+
+<a href="<%= @main_url %>/new" class="btn btn-light" type="button" data-bs-toggle="popover" title="Agregar Nuevo Registro" data-bs-content="Crea un nuevo Registro de Ingreso de Muestras" data-bs-trigger="hover focus" data-bs-placement="top"><i class="fa fa-plus"></i> Nueva Fecha Principal </a>
+
+<% end %>
+
+<% if @search_state.present?  %>
+<%= link_to "<i class='fa fa-file-excel'></i> Exportar Registros".html_safe,{:action => "index", :format => "xls",
+search_lab_category_detail_id:  params[:lab_category_detail_id],
+search_date_ini: params[:search_date_ini],
+search_date_end: params[:search_date_end],
+search_num_test: params[:search_num_test],
+search_state:    params[:search_state],
+search_user_id:    params[:search_user_id],
+:page => params[:page] } ,{class: "btn btn-light", 'data-bs-toggle'=>"popover", :title=>"Exportar Datos", 'data-bs-content'=>"Exporta los datos en formato EXCEL.", 'data-bs-trigger'=>"hover focus", 'data-bs-placement'=>"bottom"} %>
+<% else %>
+<%= link_to "<i class='fa fa-file-excel'></i> Exportar Registros".html_safe,{:action => "index" , :format=> "xls", :page => params[:page] } ,{class: "btn btn-light", 'data-bs-toggle'=>"popover", :title=>"Exportar Datos", 'data-bs-content'=>"Exporta los datos en formato EXCEL.", 'data-bs-trigger'=>"hover focus", 'data-bs-placement'=>"bottom"}   %>
+<% end %>    

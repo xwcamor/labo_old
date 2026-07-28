@@ -1,0 +1,98 @@
+<!-- Begin Alert -->
+<%= flash_messages %>
+<!-- End Alert -->         
+
+<table id="data-table-buttons-filter" class="table  table-striped text-black">
+  <thead>
+    <tr class="text-center">
+      <th>Nº de Muestra</th>     
+      <th>Estado</th>
+    	<th>Nº de Reporte</th> 
+      <th>OS</th>
+      <th>Cliente</th>
+      <th>Nº de Serie del Transformador</th>
+      <th>Tpo de Transformador</th>   
+      <th>Tpo de Aceite</th>  
+      <th>Tensión (Kv)</th>   
+      <th>Potencia (MVA)</th>  
+      <th>F.Recepción</th>   
+      <th>F.Emisión</th>   
+      <th>F.Entrega</th>  
+      <th>Razón de Análisis</th> 
+      <th>Tipo</th>
+      <th>Acciones</th>
+      <th>Descargar Reporte</th>
+    </tr>
+
+    <tr class="text-center filter_row">
+      <th>Buscar</th> 
+      <th>Buscar</th> 
+      <th>Buscar</th> 
+      <th>Buscar</th>    
+      <th>Buscar</th> 
+      <th>Buscar</th> 
+      <th>Buscar</th> 
+      <th>Buscar</th>
+      <th>Buscar</th> 
+      <th>Buscar</th> 
+      <th>Buscar</th> 
+      <th>Buscar</th> 
+      <th>Buscar</th>       
+      <th>Buscar</th> 
+      <th>Buscar</th> 
+      <th>Buscar</th>   
+      <th>Buscar</th>   
+    </tr>      
+  </thead>
+  <tbody>
+  	<% @list_rem_reports.each_with_index do |rem_report| %>
+    <!-- INICIO CACHE rem_report -->
+    <%# cache [current_user.id, rem_report ], expires_in: 1.hour do %>
+  	<tr class="text-center  text-black">
+      <td><%= rem_report.rem_correlative.str_correlative_number %></td>    
+      <td><%= rem_report.str_state_alert %></td>
+  	  <td data-sort='<%= rem_report.id %>'><%= rem_report.num_report %></td>  
+      <td><%= rem_report.rem_correlative.rem.num_os %></td>
+      <td><%= @main_model.customer.name  rescue ""%></td>
+      <td><%= rem_report.rem_correlative.transformer.num_serie %></td>
+      <td><%= rem_report.rem_correlative.transformer.transformer_type.name %></td>
+      <td><%= rem_report.rem_correlative.transformer.oil_type.name %></td>
+      <td><%= rem_report.rem_correlative.transformer.num_ten.split('/').map(&:to_f).max rescue "" %></td>
+      <td><%= rem_report.rem_correlative.transformer.num_pot.split('/').map(&:to_f).max rescue "" %></td>
+      <td><%= rem_report.str_date_rec %></td>  
+      <td><%= rem_report.str_date_emi %></td>
+      <td><%= rem_report.str_date_ent %></td> 
+      <td><%= rem_report.rem_report_reason.name %></td>       
+      <td><%= rem_report.str_type_report rescue "" %></td>  
+      <td class="text-center">
+        <% if rem_report.state == 1 %>
+        <div class="text-nowrap text-center">
+          <a href="/im_management/rem_reports/<%= rem_report.id %>/load_add_details" class="btn btn-xs bg-primary text-white" type="button" data-bs-toggle="popover" title="Resultados y Valores de Orientación" data-bs-trigger="hover focus" data-bs-placement="left"><i class="fa fa-database text-white"></i> </a>
+
+<!--           <a href="/im_management/rem_reports/<%#= rem_report.id %>/add_signatures" class="btn btn-xs bg-info text-white" type="button" data-bs-toggle="popover" title="Asignación de Firma" data-bs-trigger="hover focus" data-bs-placement="left"><i class="fa fa-signature text-white"></i> </a> -->
+
+          <a href="/im_management/rem_reports/<%= rem_report.id %>/edit" class="btn btn-xs bg-secondary text-white" type="button" data-bs-toggle="popover" title="Editar Reporte" data-bs-trigger="hover focus" data-bs-placement="bottom"><i class="fa fa-pencil text-white"></i> </a>
+          
+          <% if rem_report.rem_signature_id.to_i > 0 %>  
+          <a href="/im_management/rem_reports/<%= rem_report.id %>/validate" class="btn btn-xs bg-dark  text-white" type="button" data-bs-toggle="popover" title="Bloquear Reporte" data-bs-trigger="hover focus" data-bs-placement="bottom" data-confirm="Se cambiará el estado del registro, ¿Está realmente seguro de continuar?"><i class="fa fa-lock-open text-white"></i> </a>
+          <% end %>
+          
+          <a href="/im_management/rem_reports/<%= rem_report.id %>/delete" class="btn btn-xs bg-danger  text-white" type="button" data-bs-toggle="popover" title="Eliminar Reporte" data-bs-trigger="hover focus" data-bs-placement="bottom" data-confirm="Se eliminará el registro, ¿Está realmente seguro de eliminar?"><i class="fa fa-trash text-white"></i> </a>
+        </div>
+        <% else %>
+          <a href="/im_management/rem_reports/<%= rem_report.id %>/validate" class="btn btn-xs bg-dark  text-white" type="button" data-bs-toggle="popover" title="Desbloquear Reporte" data-bs-trigger="hover focus" data-bs-placement="bottom" data-confirm="Se cambiará el estado del registro, ¿Está realmente seguro de continuar?"><i class="fa fa-lock text-white"></i> </a>
+        <% end %>
+        
+      </td>
+
+      <td  class="text-center"> 
+        <% if rem_report.rem_signature_id.to_i > 0 %> 
+        <a href="/im_management/rem_reports/<%= rem_report.id %>.pdf" class="btn btn-xs btn-light" type="button"  target="_blank"  data-bs-toggle="popover" title="Descargar Reporte PDF" data-bs-trigger="hover focus" data-bs-placement="bottom"><i class='fa fa-download '></i>  </a>
+        <% end %>
+      </td>   
+  	</tr>	
+    <%# end %>
+    <!-- FIN CACHE rem_report -->
+    <% end %>    
+  </tbody>
+</table>	

@@ -1,0 +1,87 @@
+<table id="data-table-buttons-filter" class="table table-hover align-middle text-black">
+  <thead>
+    <tr valign="middle" align="center" >
+      <th> Gas</th>
+      <th> Límite de Advertencia Superior (LAS)</th>
+      <th> Límite de Advertencia Inferior (LAI)</th>
+      <th> Límite de Control Superior (LCS)</th>
+      <th> Límite de Control Inferior (LCI)</th>
+      <th> Límite Central (LC)</th>
+      
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Hidrógeno (H2)</td>
+      <td><%= f.text_field :las, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :lai, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :lcs, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :lci, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :lc, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>	 
+    </tr>
+    <tr>
+      <td>Oxígeno (O2)</td>
+      <td><%= f.text_field :oxi_las, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :oxi_lai, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :oxi_lcs, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :oxi_lci, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :oxi_lc, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>  
+    </tr>
+    <tr>
+      <td>Nitrógeno (N2)</td>
+      <td><%= f.text_field :nit_las, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :nit_lai, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :nit_lcs, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :nit_lci, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :nit_lc, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>  
+    </tr>  
+    <tr>
+      <td>Metano (CH4)</td>
+      <td><%= f.text_field :met_las, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :met_lai, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :met_lcs, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :met_lci, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :met_lc, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>  
+    </tr>      
+    <tr>
+      <td>Monóxido de Carbono (CO)</td>
+      <td><%= f.text_field :mon_las, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :mon_lai, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :mon_lcs, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :mon_lci, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :mon_lc, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>  
+    </tr>
+    <tr>
+      <td>Dióxido de Carbono (CO2)</td>
+      <td><%= f.text_field :dio_las, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :dio_lai, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :dio_lcs, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :dio_lci, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :dio_lc, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>  
+    </tr>      
+    <tr>
+      <td>Etileno (C2H4)</td>
+      <td><%= f.text_field :eti_las, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :eti_lai, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :eti_lcs, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :eti_lci, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :eti_lc, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>  
+    </tr>
+    <tr>
+      <td>Etano  (C2H6)</td>
+      <td><%= f.text_field :eta_las, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :eta_lai, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :eta_lcs, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :eta_lci, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :eta_lc, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>  
+    </tr>
+    <tr>
+      <td>Acetileno (C2H2)</td>
+      <td><%= f.text_field :ace_las, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :ace_lai, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :ace_lcs, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :ace_lci, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>
+      <td><%= f.text_field :ace_lc, class: "form-control text-black",'data-parsley-required'=>"true" , placeholder: "Requerido.",:required=> true %></td>  
+    </tr>                  
+  </tbody>
+</table>

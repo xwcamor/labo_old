@@ -1,0 +1,23 @@
+﻿REPORTE DGA
+
+
+
+
+
+Sample name:        2025-0054
+Method Name         ASTM 3612.amx
+Sequence Name       MUESTRAS 2025-01-29
+Sample Type         Sample
+
+ESTD report based on area
+
+Name         Concentration PPM
+CO2         876.4
+C2H4         2.4
+C2H2         0.1
+C2H6         10.3
+H2         151.1
+O2         2557.4
+N2         49229.8
+CH4         34.6
+CO         547.0

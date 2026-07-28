@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+</head>
+<body>
+<table border="1">
+<thead>
+<tr align="center">
+<th bgcolor="D8D8D8">Fecha de Recepción</th>
+<th bgcolor="D8D8D8">Fecha de Entrega</th>
+<th bgcolor="D8D8D8">Días Restantes</th>
+<th bgcolor="D8D8D8">Muestra Extraida por</th>
+<th bgcolor="D8D8D8">Nº Orden de Servicio</th>
+<th bgcolor="D8D8D8">Cliente</th>
+<th bgcolor="D8D8D8">Autoriza el ingreso de la muestra</th>
+<th bgcolor="D8D8D8">Total de Muestras Generadas</th>
+<th bgcolor="D8D8D8">Nº Series Asignados</th>
+<th bgcolor="D8D8D8">Pruebas Asignadas</th>
+<th bgcolor="D8D8D8">Valores Asignados</th>
+<th bgcolor="D8D8D8">Reportes Asignados</th>
+<th bgcolor="D8D8D8">Prioridad</th>
+<th bgcolor="D8D8D8">Estado</th>
+</tr>
+</thead>
+<tbody>
+<% @export_results.each do |array| %>
+<tr align="center" class="text-black">
+
+<td><%= array.str_date_received %></td>  
+
+<td><%= array.str_date_deliver rescue "-" %></td>
+
+<td class="<%= array.state == 0 ? array&.urgency_class : '' %>">
+   <%= array.state == 0 ? array&.days_remaining : '' %>
+</td>
+
+<td><%= array.sampler.name %></td>
+
+<td>
+<% if array.num_os.to_s == "" or array.num_os.blank? %>
+Pendiente
+<% else %>
+<%= array.num_os %>
+<% end %>
+</td>
+
+<td><%= array.customer.name rescue "" %></td>
+
+<td><%= array.rem_user_signature.name %></td>
+
+<td><%= array.qty_num_test %></td> 
+
+<td>
+<% if array.correlative_confirmed.to_i == 1 %>
+<%= array.str_tr_icon_text %>
+<% else %>
+<%= array.str_correlative_icon_text %>
+<% end %>
+</td>
+
+<td>
+<% if array.correlative_confirmed.to_i == 1 %>
+<%= array.str_tk_icon_text %>
+<% else %>
+<%= array.str_correlative_icon_text %>
+<% end %>
+</td>
+
+<td>
+<% if array.correlative_confirmed.to_i == 1 %>
+<%= array.str_va_icon_text %>
+<% else %>
+<%= array.str_correlative_icon_text %>
+<% end %>
+</td>      
+
+<td><%= array.str_type_report_icon_text %></td>
+
+<td><% if array.is_urgent.to_i == 0 %>Normal<% else %>Urgente<% end %></td> 
+
+<td><%= array.str_state_report %></td>
+
+</tr>
+<% end %>   
+</tbody>
+</table>

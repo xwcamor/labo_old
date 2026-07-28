@@ -1,0 +1,26 @@
+LABORATOIO DE ACEITES                                             HITACHI ENERGY
+                                   ANALISIS DE FURANOS
+23-0166
+
+DAD-CH1 215 nm Results
+Name                            ESTD concentration         Area          Retention Time
+furfuril alcohol                        0.000 BDL
+
+Totals
+
+
+DAD-CH2 274 nm Results
+Name                            ESTD concentration         Area          Retention Time
+5-hidroxymethyl-2-furaldehyde             4.521           7909                  2.647
+2-furaldehyde                             6.117          14140                  4.413
+2-acetylfuran                         0.000 BDL
+5-methyl-2-furaldehyde                    0.122            186                  6.993
+
+Totals
+                                         10.761          22235
+
+
+
+
+                                                                        Page 1 of 1
+

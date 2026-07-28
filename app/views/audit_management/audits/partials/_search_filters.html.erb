@@ -1,0 +1,35 @@
+<%= search_form_for @query, url: search_audit_management_audits_path,:html=>{:class=>"needs-validation2",:autocomplete =>"off",'data-parsley-validate'=>"true" ,:autocomplete=>"off", method: 'post', remote: false }  do |f|%> 
+<div class="row">
+  <div class="col-xl-3">
+    Usuario: 
+    <%= select_tag "search_user" , "<option value=\"0\">Todos</option>".html_safe+options_for_select(@users.collect{ |e| [e.str_complete_name ,e.id] },params[:search_user].to_i ), class: "form-control default-select2 text-black", :style=>"width: 100%",:required=> true %> 
+  </div>
+
+  <div class="col-xl-3">
+    Parámetro: 
+    <%= text_field_tag "search_parameters" ,@search_parameters   , class: "form-control text-black"  %> 
+  </div>
+
+  <div class="col-xl-3">
+    F.Inicio: 
+    <%= datetime_field_tag "search_date_ini" ,@search_date_ini   , class: "form-control text-black"  %> 
+  </div>
+
+  <div class="col-xl-3">
+    F.Fin: 
+    <%= datetime_field_tag "search_date_end" ,@search_date_end   , class: "form-control text-black"  %> 
+  </div>
+
+</div>
+
+
+<div class="row text-center">
+  <div class="col-xl-4 pt-4"></div>
+  <div class="col-xl-4 pt-4">
+    <button type="submit" class="btn bg-primary text-white text-center" title="Buscar">
+      <i class='fa fa-search'></i> Realizar Búsqueda
+    </button>              
+  </div>
+  <div class="col-xl-4 pt-4"></div>
+</div>
+<% end %>

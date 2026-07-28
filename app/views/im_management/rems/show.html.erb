@@ -1,0 +1,27 @@
+<% title "Datos de Ingreso de Muestra" %>
+
+<% if @main_model.correlative_confirmed == 0 %>
+  <!-- Begin Modal View -->
+  <div class="modal" id="modal-form" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl mt-5">
+      <div class="modal-content ">
+        <div class="modal-header">
+          <h5 class="modal-title" id="staticBackdropLabel">Datos Registrados</h5>
+          <a href="/im_management/rems" class="btn-close" type="button" ></a>
+        </div>
+        <div class="modal-body text-black">
+          <%= render partial: "im_management/rems/partials/form_show_popup" %> 
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- START Popup View-->
+  <%= render partial: "layouts/popup_view" %> 
+  <%= render :partial =>"layouts/form_validation" %>
+  <!-- END Popup View-->
+<% else %>
+  <%= render partial: "im_management/rems/partials/form_show" %>
+  <!-- START script-->
+  <%= render :partial =>"layouts/table_manage_buttons" %>
+  <!-- END script--> 
+<% end %>

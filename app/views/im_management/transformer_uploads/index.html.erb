@@ -1,0 +1,27 @@
+<% title "Selección de Cliente" %>
+<%= links  link_to 'Transformadores', [:im_management,:transformer_uploads] %> 
+
+<!-- Modal View -->
+<div class="modal" id="modal-form" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="staticBackdropLabel">Paso 1 - Selección de Cliente</h5>
+        <a href="/im_management/transformers"  class="btn-close" type="button" ></a>
+      </div>
+      <div class="modal-body">
+        <%= render partial: "im_management/transformer_uploads/partials/form_index" %> 
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- START Popup View-->
+ <%= render partial: "layouts/popup_view" %> 
+<!-- END Popup View-->
+
+<!-- START script-->
+<%= render :partial =>"layouts/form_validation" %>
+<%= render :partial =>"layouts/form_select2_modal" %>
+<!-- END script--> 

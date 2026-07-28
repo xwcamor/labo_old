@@ -1,0 +1,156 @@
+<html>
+ <head>
+   <meta charset="utf-8">
+   <style type="text/css">
+	td span 
+	{
+	  -ms-writing-mode: tb-rl;
+	  -webkit-writing-mode: vertical-rl;
+	  writing-mode: vertical-rl;
+	  transform: rotate(180deg);
+	  white-space: nowrap;
+	}   	
+
+   </style>
+ </head>
+ <body>
+  
+
+    
+
+    <h3>LISTADO DE MUESTRAS</h2>
+    <table border="2">
+      <thead>
+	   <tr bgcolor="D8D8D8" align="center" valign="middle">
+	     <td>F.RECEPCIÓN</td>
+	     <td>ÓRDEN DE SERVICIO</td>
+	     <td>CLIENTE</td>
+	     <td>Nº SERIE DEL TRANSFORMADOR</td>
+	     <td>Nº DE MUESTRA</td>
+	     <td>FECHA DE INGRESO</td>
+	     <td>PRUEBAS ASIGNADAS</td>
+	     <td>FECHA DE MUESTREO</td>
+	     <td>Nº SERIE ASIGNADO</td>
+	     <td>PRUEBAS ASIGNADAS</td>
+	     <td>VALORES ASIGNADOS</td>
+	     <td>REPORTE CREADO</td>
+	     <td>IMPORTANCIA</td>
+	     <td>FECHA ESTIMADA DE REALIZACIÓN</td>
+	   </tr>	       	
+      </thead>
+      <tbody>
+      	<% @export_results.each_with_index do |rem,index| %>
+      	<% rem.rem_correlatives.each_with_index do |array,index| %>
+      	<tr align="center" valign="middle">
+      	  <td><%= array.rem.str_date_received %> </td>
+      	  	
+          <td><%= array.rem.num_os rescue "-" %> </td>
+
+          <td><%= array.rem.customer.name rescue "-" %> </td>
+
+      	  <td>
+      	  	<% if array.transformer_id.nil? %>
+      	  	   <font color="red">PENDIENTE DE ASIGNAR</font>
+      	  	<% else %>
+      	  	  <%= array.transformer.num_serie %>
+      	  	<% end %>
+      	  </td>
+
+      	  <td><%= array.str_correlative_number %> </td>
+
+      	  <td><%= array.str_created_at%></td>
+
+      	  <td>
+	        <% if array.rem_jobs.where("deleted=0 AND state=1").size > 0 %>
+	          <% array.rem_jobs.where("state=1 AND deleted=0").each  do |rem_job| %>
+	            <%= rem_job.lab_category_detail.name %><br>
+	          <% end %>
+	        <% else %>
+	           <font color="red">NO</font>
+	        <% end %>      	  	
+      	  </td>
+
+      	  <td>
+	        <% if array.rem_jobs.where("deleted=0 AND state=1").size > 0 %>
+	          <% array.rem_jobs.where("state=1 AND deleted=0").each  do |rem_job| %>
+                <!-- Fecha de la muestra de creacion del correlativo -->
+                <% @check_job = LabSubDetail.joins("INNER JOIN lab_details ON lab_details.id = lab_sub_details.lab_detail_id INNER JOIN labs ON labs.id = lab_details.lab_id").where("lab_sub_details.deleted=0 AND lab_details.deleted=0 AND labs.deleted=0 AND lab_details.lab_detail_type_id = 2 AND lab_sub_details.name = ? AND labs.lab_category_detail_id = ?",array.str_correlative_number, rem_job.lab_category_detail_id )%>
+               
+                <% if @check_job.size > 0 %>
+                   <%= rem_job.lab_detail.lab.str_date_rehearsal  rescue "-" %><br>
+                <% else %>
+                  <font color="red">NO</font><br>
+                <% end %>
+
+
+	          <% end %>
+	        <% else %>
+	           <font color="red">NO</font>
+	        <% end %>      	  	
+      	  </td>
+
+      	  <td>
+	        <% if array.transformer_id.nil? %>
+	         <font color="red">NO</font>
+	        <% else %>
+	          SI
+	        <% end %>
+	      </td>
+
+	      <td>        
+	        <% if array.rem_jobs.where("deleted=0 AND state=1").size > 0%>
+	          SI 
+	        <% else %>
+	          <font color="red">NO</font>
+	        <% end %>
+	      </td>
+
+	      <td>      
+	        <% if array.rem_jobs.where("deleted=0 AND state=1").size > 0 %>
+	          <% if array.rem_jobs.where("state=1 AND deleted=0 AND task_done = 0").size > 0%>
+	             <font color="red">NO</font>
+	          <% else %>
+	            SI
+	          <% end %>        
+	        <% else %>
+	           <font color="red">NO</font>
+	        <% end %>      	  	
+      	  </td>
+          
+          <td>
+	          <% if array.rem_reports.where("deleted=0 AND type_report=0").size > 0 %>
+	           SI 
+	          <% else %>
+	             <font color="red">NO</font>         
+	          <% end %>          	
+          </td>
+
+      	  <td>
+		    <% if array.is_urgent.to_i == 1 %>
+  		      <font color="red">MÁXIMA PRIORIDAD</font>
+		    <% else %>
+              NORMAL
+		    <% end %>      	  	
+      	  </td>
+
+      	  <td>
+		    <% if array.date_urgent != nil %>
+  		      <font color="red"><%= array.str_date_urgent  %></font>
+		    
+		    <% end %>      	  	
+      	  </td>
+      	</tr>
+      	<% end %>
+      	<% end %> 
+      </tbody>
+    </table>
+   
+    
+     
+
+  
+
+    
+
+  </body>
+</html>
