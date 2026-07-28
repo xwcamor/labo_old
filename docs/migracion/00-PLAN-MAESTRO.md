@@ -45,6 +45,29 @@ en `03-NORMAS-Y-LIMITES.md` §7. Los tres que más pesan:
 
 ---
 
+## 1.bis El motivo real de urgencia
+
+La migración no es solo modernización. El laboratorio **comparte 14 tablas**
+con la base del sistema Rails viejo de transformadores (`tr_app_development`),
+y no solo las de muestras: también `customers`, `countries`, `oil_types`,
+`marks`, `conmutation_types` y la jerarquía de sedes y subestaciones.
+
+Diez de esos modelos ni siquiera lo declaran de forma visible: heredan de una
+clase abstracta `Primary2` y parecen modelos normales del laboratorio.
+Inventario completo en `01-ANALISIS-SISTEMA-ACTUAL.md` §4.
+
+Esa base es la del **TRAPP original en Ruby**, no la de TrafoDex: MySQL contra
+PostgreSQL, `physicals` contra `fiquis`, `num_hid` contra `h2`. Cuando TrafoDex
+reemplace al sistema viejo en producción, el laboratorio no se queda con una
+integración obsoleta: **se queda sin clientes y sin catálogos**, porque nunca
+los tuvo propios.
+
+Consecuencia para el plan: la fase 1 incluye crear esas cinco tablas y
+migrarles los datos, y el laboratorio no puede quedar desacoplado después del
+corte de TrafoDex — tiene que estarlo antes.
+
+---
+
 ## 2. Riesgo conocido antes de empezar
 
 `db/schema.rb` de `labo_old` solo declara **18 de las ~50 tablas reales**. Las
@@ -96,7 +119,13 @@ módulo que compila, pasa sus pruebas y se ve bien en claro y oscuro.
   `sampling_points`, `samplers`, `containers`, `report_reasons`, `countries`.
 - `instruments` con calibración y vencimiento (nuevo; lo pide ISO 17025).
 - **Clientes** con contactos, sedes y áreas.
-- **Equipos** (`equipment`) con tensión y potencia numéricas.
+  > No es rediseñar: es **crear lo que no existe**. `customers`, `countries`,
+  > `oil_types`, `marks` y `conmutation_types` viven hoy en la base del sistema
+  > viejo de transformadores. Hay que crear las tablas **y migrarles los datos**
+  > desde `tr_app_development`.
+- **Equipos** (`equipment`) con tensión y potencia numéricas, y con los **20
+  tipos** reales del laboratorio. Hoy se mandan al otro sistema colapsados a 3
+  (todo lo que no es potencia/distribución/horno viaja como "potencia").
 - Importación de equipos desde Excel, reemplazando `Transformer.import` (que
   hoy lee columnas por letra `A..N` y revienta si falta un catálogo).
 
@@ -345,7 +374,9 @@ Nada se da por cerrado sin construir y correr las pruebas.
 
 | Riesgo | Impacto | Mitigación |
 |---|---|---|
+| El laboratorio se queda sin clientes ni catálogos cuando TrafoDex reemplace al TRAPP viejo | **crítico** | las cinco tablas prestadas se crean y se migran en la fase 1; el desacople tiene que estar listo **antes** del corte de TrafoDex, no después |
 | El esquema real de la base vieja no está versionado | alto | volcado de estructura en la fase 0, antes de diseñar el ETL |
+| Los 20 tipos de equipo colapsan a 3 al enviarse (bushings diagnosticados como transformadores de potencia) | alto | la API viaja con códigos; TrafoDex rechaza explícitamente lo que no sabe diagnosticar en vez de aceptarlo como "potencia" |
 | Los valores de orientación del código tienen errores (`#####REVISAR`, `"16"` sin unidad) | alto | la fase 2 los extrae uno por uno y el laboratorio los firma |
 | Los datos históricos tienen ceros que significan "no medido" | alto | decisión por parámetro en la fase 12, con recuento del impacto |
 | La rigidez histórica no registra el gap | medio | pregunta 1 de §1; si no hay respuesta, se migra como "método no registrado" y se excluye de comparaciones entre métodos |

@@ -288,10 +288,16 @@ pantalla modifica datos. Un GET muta el informe.
 
 ---
 
-## 4. La integración actual con TRAFODEX
+## 4. La integración actual: 14 tablas compartidas
 
-No hay API. `labo_old` abre una **segunda conexión a la base de TRAFODEX** y
-escribe directamente en sus tablas:
+No hay API. `labo_old` declara **dos bases** en `config/database.yml`
+(`primary` = `lab_app_development`, `primary2` = `tr_app_development`, en el
+mismo servidor MySQL) y usa la segunda como si fuera propia.
+
+Hay **dos mecanismos** distintos, y el segundo es el que se pasa por alto:
+
+**a) Conexión explícita** — cinco modelos con `establish_connection` y
+`table_name` calificado:
 
 ```ruby
 class ChromatographicalTrapp < ActiveRecord::Base
@@ -299,6 +305,79 @@ class ChromatographicalTrapp < ActiveRecord::Base
   self.table_name = 'tr_app_development.chromatographicals'
 end
 ```
+
+**b) Herencia de `Primary2`** — diez modelos más, sin ninguna marca visible:
+
+```ruby
+class Primary2 < ActiveRecord::Base
+  self.abstract_class = true
+  connects_to database: { writing: :primary2, reading: :primary2 }
+end
+
+class Customer  < Primary2   # ← parece un modelo normal del laboratorio
+class OilType   < Primary2   #   y NO lo es: vive en la otra base
+class Mark      < Primary2
+```
+
+### 4.1 Inventario completo
+
+| Tabla en `tr_app_development` | Modelo(s) en el labo | Qué es |
+|---|---|---|
+| `customers` | `Customer`, `CustomerTrapp` | **clientes del laboratorio** |
+| `customer_locations` | `CustomerLocation` | sedes |
+| `customer_areas` | `CustomerArea` | áreas |
+| `customer_substations` | `CustomerSubstation` | subestaciones |
+| `countries` | `Country` | países |
+| `oil_types` | `OilType` | tipos de aceite |
+| `marks` | `Mark` | marcas de equipo |
+| `conmutation_types` | `ConmutationType` | tipos de conmutador |
+| `transformers` | `TransformerTrapp` | equipos (destino del envío) |
+| `chromatographicals` | `ChromatographicalTrapp` | muestras de cromatografía |
+| `chromatographical_duvals` | `ChromatographicalDuval` | resultados de Duval |
+| `chromatographical_dga_diags` | `ChromatographicalDgaDiag` | diagnóstico DGA |
+| `physicals` | `PhysicalTrapp` | muestras de fisicoquímico |
+| `furanos` | `FuranoTrapp` | muestras de furanos |
+
+Además hay consultas SQL que cruzan las dos bases en una sola sentencia
+(hoy comentadas, pero el patrón existe):
+
+```sql
+SELECT id,name FROM tr_app_development.customers
+WHERE id IN (SELECT DISTINCT customer_id FROM lab_app_development.rems ...)
+```
+
+**La consecuencia más fuerte: el laboratorio no tiene clientes propios.**
+`Customer < Primary2` significa que el módulo de clientes del labo lee y
+escribe la tabla `customers` de la otra aplicación. Lo mismo con países,
+aceites, marcas y tipos de conmutador. Si esa base desaparece, el laboratorio
+se queda sin catálogos y sin clientes: no arranca.
+
+### 4.2 `tr_app_development` es el sistema Rails VIEJO, no TrafoDex
+
+Esto es lo que convierte el asunto en bloqueante.
+
+La base a la que apunta `primary2` es la del **TRAPP original en Ruby**
+(github.com/xwcamor/trapp), no la de TrafoDex en Laravel. La evidencia es
+inequívoca:
+
+| | `tr_app_development` (a la que escribe el labo) | TrafoDex (Laravel) |
+|---|---|---|
+| Motor | MySQL | PostgreSQL 16 |
+| Fisicoquímico | tabla `physicals` | tabla `fiquis` |
+| Gases | `num_hid`, `num_oxi`, `num_nit`, `num_met`… | `h2`, `o2`, `n2`, `ch4`… |
+| Fecha de muestra | `date_rehearsal` | `sample_date` |
+| Borrado | `deleted` (0/1) | `deleted_at` (SoftDeletes) |
+| Clientes | `num_doc`, `deleted` | `slug`, `cod`, `is_active`, `tenant_id` |
+
+TrafoDex ya migró esos datos a su propio esquema con los `Legacy*Seeder` y sus
+volcados `*_legacy.sql`.
+
+**El día que TrafoDex reemplace al TRAPP viejo en producción, el laboratorio
+deja de funcionar.** No es que la integración quede vieja: se queda sin
+clientes, sin países, sin tipos de aceite y sin marcas, porque nunca los tuvo.
+
+Por eso la migración del laboratorio no es solo una modernización: es lo que
+desacopla las dos aplicaciones antes de que ese corte ocurra.
 
 El envío (`TrappManagement::ImportCromasController#step4`) es un asistente de
 4 pasos que:
@@ -323,6 +402,22 @@ Riesgos concretos:
 
 Se envían cromatografía, fisicoquímico, furanos y equipos. El fisicoquímico y
 furanos siguen exactamente el mismo patrón.
+
+Y hay una pérdida de información en el envío. `TransformerType` mapea los 20
+tipos de equipo del laboratorio a los 3 que entiende el sistema de destino:
+
+```ruby
+def str_transformer_type_id_trapp
+  return "1" if id == 1     # Potencia
+  return "2" if id == 2     # Distribución
+  return "3" if id == 3     # Horno
+  return "1" if id > 3      # ← TODO lo demás se manda como POTENCIA
+end
+```
+
+Un bushing, un cable, un interruptor y un reactor llegan al otro sistema
+etiquetados como transformadores de potencia, y ahí se los diagnostica con los
+umbrales de potencia. No hay error ni aviso: hay un diagnóstico equivocado.
 
 ---
 

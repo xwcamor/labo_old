@@ -29,9 +29,16 @@ Nunca más `deleted integer`. Nunca más `id` en la URL.
 
 ### 1.1 Clientes y ubicaciones
 
-`customers` — se rehace, **no** se copia el de TRAFODEX. En el laboratorio el
+`customers` — el laboratorio pasa a tener los suyos. En el laboratorio el
 cliente es quien contrata el servicio y factura; puede no ser el dueño del
 equipo (una contratista que muestrea para una distribuidora).
+
+> **Ojo, no es un rediseño: es una repatriación.** Hoy el laboratorio **no
+> tiene** tabla `customers`. `Customer < Primary2` lee y escribe la tabla de la
+> otra base (ver `01` §4). Lo mismo pasa con `countries`, `oil_types`, `marks` y
+> `conmutation_types`. Esas cinco tablas hay que **crearlas y migrarles los
+> datos** desde `tr_app_development`, no solo remodelarlas. Es trabajo extra de
+> la fase 1 y de la fase 12 que no estaba contemplado.
 
 ```
 customers          id, slug, tenant_id, code, name, tax_id, country_id,
