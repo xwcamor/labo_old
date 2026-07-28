@@ -177,9 +177,31 @@ después se parsea. En `1.txt_examples/HITACHI/` están los formatos reales
 
 ## 3. Los cuatro problemas de fondo
 
-### 3.1 La tabla de ~250 columnas
+### 3.1 La tabla de 221 columnas
 
-`rem_report_details` tiene, por cada uno de ~30 parámetros, el juego completo:
+> Cifras verificadas contra el volcado de estructura de producción
+> (`esquema/lab_app_development-estructura.sql`), no estimadas.
+
+`rem_report_details` tiene exactamente **221 columnas**, repartidas así:
+
+| Sufijo | Cantidad | Qué guarda |
+|---|---|---|
+| `_val` | 66 | el valor medido |
+| `_ori` | 37 | el valor de orientación (texto: `"0.20 - máximo"`) |
+| `_display` | 29 | si el parámetro se muestra en el informe |
+| `_lab_detail_id` | 29 | FK a la fila de la hoja de trabajo |
+| `_date` | 15 | fecha del ensayo |
+| `_comment` | 15 | observación |
+| `_norm_id` | 6 | norma de aceptación (`fiq`, `cro`, `pcb`, `dbd`, `inh`, `pol`) |
+| resto | 24 | `id`, `rem_report_id`, 6 columnas de condiciones de laboratorio, `fiq_item1..13`, `deleted`, timestamps |
+
+**El dato que más dice es la asimetría: 66 valores contra 37 orientaciones.**
+Hay 29 mediciones que la tabla puede almacenar y **nunca** puede evaluar,
+porque nadie agregó la columna de límite correspondiente. No es que estén
+"dentro de norma": es que no hay norma contra la que compararlas, y el informe
+las imprime sin veredicto. La tabla ya no da abasto consigo misma.
+
+El patrón por parámetro es:
 
 ```
 {p}_val        valor medido
@@ -252,6 +274,65 @@ y el sistema solo respeta una:
 - **Norma de aceptación** — contra qué se juzga. Es `rem_report_details.fiq_norm_id`,
   que se asigna **por `oil_type_id` clavado en el modelo**, sin mirar en ningún
   momento lo que el analista registró.
+
+#### El intento que quedó a medias: `rem_conditions`
+
+En la base hay una tabla `rem_conditions` que **no aparece en las migraciones,
+no tiene modelo, no la referencia ninguna línea de código y tiene 0 filas**:
+
+```sql
+CREATE TABLE `rem_conditions` (
+  `id` int NOT NULL,
+  `transformer_oil_type`  int,
+  `lab_category_details`  int,
+  `name`                  varchar(255),
+  `cond_value`            varchar(255),
+  `deleted`               int, ...
+```
+
+Fue el intento correcto de sacar los límites del código a datos, y se abandonó.
+Se ve por qué: le faltan las dimensiones que el problema realmente tiene.
+
+| Dimensión que el límite necesita | ¿está en `rem_conditions`? |
+|---|---|
+| tipo de aceite | sí (`transformer_oil_type`) |
+| prueba | sí (`lab_category_details`) |
+| **tipo de equipo** | no |
+| **banda de tensión** | no |
+| **norma de aceptación y su edición** | no |
+| **vigencia (desde / hasta)** | no |
+| **parámetro** (una prueba puede medir varios) | no |
+| valor numérico + operador | no: `cond_value` es `varchar` |
+
+Con solo (aceite, prueba) es imposible expresar "mineral entre 69 y 230 kV",
+que es justamente el caso más común. Como la tabla no alcanzaba, el código
+siguió con los `if/elsif` y la tabla se quedó vacía. **La idea estaba bien; la
+tabla era demasiado chica para el problema.** `spec_sets` + `spec_limits`
+(ver `03-NORMAS-Y-LIMITES.md`) es esa misma tabla con las siete dimensiones que
+le faltaban.
+
+#### Y el mecanismo para llevar los datos del ensayo al informe existe, pero nadie lo lee
+
+`lab_category_sub_details.report_use` es una bandera para marcar "este campo de
+la prueba va al informe". Se puede editar en cinco pantallas de configuración.
+**Ningún informe la consulta**: las únicas referencias en el código son los
+formularios que la editan y un helper que la traduce a "Sí"/"No".
+
+Por eso el informe imprime lo que hay en las columnas fijas de
+`rem_report_details` y no lo que el analista cargó en la hoja de trabajo.
+
+#### Los dos informes se comportan distinto
+
+- **Fisicoquímico** (`_report_physicals.erb`): sí imprime la norma de método
+  por parámetro, con `norma_y_flag` leyendo el campo `Norma` que cargó el
+  analista.
+- **Cromatografía** (`_report_cromas.erb`): imprime **solo**
+  `rem_report_detail.cro_norm.name`, la norma de aceptación asignada por
+  `oil_type_id` clavado. Nunca toca lo que registró el analista.
+
+O sea: en cromatografía la norma de la prueba efectivamente **no sale en el
+informe**. En fisicoquímico sale, pero no se usa para evaluar. Son dos
+comportamientos distintos para el mismo concepto, en el mismo PDF.
 
 Por eso hoy puede salir un informe que dice "método ASTM D877" en la columna de
 norma y al lado un valor de orientación de `45.0 - mínimo` que corresponde a

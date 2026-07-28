@@ -70,17 +70,27 @@ corte de TrafoDex — tiene que estarlo antes.
 
 ## 2. Riesgo conocido antes de empezar
 
-`db/schema.rb` de `labo_old` solo declara **18 de las ~50 tablas reales**. Las
+`db/schema.rb` de `labo_old` solo declara **18 de las 47 tablas reales**. Las
 tablas centrales (`rems`, `rem_correlatives`, `rem_reports`,
 `rem_report_details`, `transformers`, `stocks`, todos los catálogos) se crearon
 fuera de las migraciones y no están versionadas.
 
-**Consecuencia**: el listado de columnas de este plan está inferido del uso en
-el código. Alcanza para diseñar, no para escribir el ETL.
+**RESUELTO para la base del laboratorio.** El volcado de estructura está en
+[`esquema/lab_app_development-estructura.sql`](esquema/lab_app_development-estructura.sql)
+(47 tablas, 100 `ALTER TABLE`, **0 filas de datos** — es `--no-data`, se puede
+versionar sin riesgo). Las cifras de este plan ya salen de ahí, no de inferencia:
 
-**Acción, en la fase 0**: obtener un `mysqldump --no-data` de producción y, por
-separado, un volcado con datos anonimizado para pruebas. Es tarea bloqueante de
-la fase 12 y conviene tenerla desde el principio.
+- `rem_report_details`: **221 columnas** (66 `_val`, 37 `_ori`, 29 `_display`,
+  29 `_lab_detail_id`, 15 `_date`, 15 `_comment`, 6 `_norm_id`, 24 varias)
+- `rem_reports`: 43 · `rems`: 41 · `norms`: 5 (solo `id`, `name`, `deleted`)
+- Confirmado que **no existen** `customers`, `countries`, `oil_types`, `marks`
+  ni `conmutation_types` en la base del laboratorio (ver §1.bis)
+- Aparece `rem_conditions`: el intento previo de sacar los límites a datos,
+  con 0 filas y sin ninguna referencia en el código (ver `01` §3.2)
+
+**Sigue pendiente**: el `mysqldump --no-data` de `tr_app_development`, para las
+cinco tablas que hay que repatriar, y un volcado con datos anonimizado para
+probar el ETL de la fase 12.
 
 ---
 
