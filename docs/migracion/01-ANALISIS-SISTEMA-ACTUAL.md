@@ -512,13 +512,26 @@ umbrales de potencia. No hay error ni aviso: hay un diagnóstico equivocado.
 | SQL interpolado | `where("... = #{self.lab.lab_category_detail_id}")` en modelos |
 | Esquema incompleto | `db/schema.rb` solo declara 18 tablas de las ~50 reales. `rems`, `rem_reports`, `rem_report_details`, `transformers`, `stocks` y todos los catálogos se crearon **fuera de las migraciones** |
 | Sin pruebas | `test/` está vacío |
+| **`db/seeds.rb` no corre** | escribe `is_blur` y `has_patron` en `lab_category_details`, columnas que **no existen** en la tabla real. `rails db:seed` revienta con `unknown attribute`. E ignora cinco columnas que sí existen: `container`, `is_grouped`, `description`, `unit_name_amchart`, `has_reuse` |
 | Multi-idioma | No existe; todo el texto está en español dentro de las vistas |
 | Multi-empresa | No existe; una instalación = un laboratorio |
 
-> **Consecuencia práctica para la migración**: el listado exacto de columnas de
-> las tablas que no están en `schema.rb` hay que sacarlo de un
-> `mysqldump --no-data` de producción. Lo de este documento está inferido del
-> uso en el código y es suficiente para diseñar, pero no para escribir el ETL.
+### 5.1 Fuentes de verdad, en orden
+
+Como nada se creó por migraciones, hay tres candidatos a "fuente" y solo uno
+sirve para cada cosa:
+
+| Para saber… | Fuente | Por qué |
+|---|---|---|
+| qué tablas y columnas hay | **el volcado de estructura** (`esquema/`) | es la base real; `db/schema.rb` cubre 18 de 47 tablas y `db/seeds.rb` no corre |
+| qué pruebas y plantillas existen | **la base, con datos** | el seed está desactualizado años (ver arriba); pendiente de conseguir |
+| los 24 cuadros de límites | **el código Ruby** (`RemReport`, `RemReportDetail`) | nunca fueron datos: la tabla `rem_conditions` quedó vacía |
+| qué límites se aplicaron de verdad | **`rem_report_details.*_ori` de los informes emitidos** | son la copia congelada de lo que salió impreso; sirven para validar lo extraído del código |
+
+`db/seeds.rb` queda como **documentación histórica**, no como fuente. Muestra
+cómo era el esquema hace unos años, y por eso ayuda a entender la evolución
+(`is_blur` se mudó a `lab_category_sub_details`, `has_patron` se convirtió en
+`has_reuse`), pero no describe el sistema actual.
 
 ---
 
